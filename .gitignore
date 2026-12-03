@@ -27,3 +27,4 @@ hardware/erc.rpt
 vendor/
 __pycache__/
 hardware/cpld/*.vvp
+hardware/cpld/build/
