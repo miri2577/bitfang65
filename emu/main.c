@@ -104,12 +104,17 @@ static void dump_screen(void) {
 static int cycles_per_frame(void) { return M.turbo ? 2000000 / 60 : 1000000 / 60; }
 
 /* Escape-Folgen in --type: \r, \n, \\ */
-static void type_text(const char *t) {
-    for (; *t; t++) {
+static const char *type_text(const char *t) {
+    /* füllt nur nach, solange der Tastaturpuffer Platz hat; liefert den Rest */
+    while (*t) {
+        uint8_t n = (uint8_t)((M.pico.khead + 1) % sizeof M.pico.kbuf);
+        if (n == M.pico.ktail) break;
         uint8_t c = (uint8_t)*t;
         if (c == '\\' && t[1]) { t++; c = *t == 'r' ? 13 : *t == 'n' ? 13 : (uint8_t)*t; }
         bf_pico_key(&M.pico, c);
+        t++;
     }
+    return t;
 }
 
 int main(int argc, char **argv) {
@@ -138,9 +143,8 @@ int main(int argc, char **argv) {
     bf_machine_reset(&M);
 
     if (headless) {
-        int typed = 0;
         for (int f = 0; f < frames; f++) {
-            if (type && !typed && f == frames / 3) { type_text(type); typed = 1; }
+            if (type && *type && f >= 30) type = type_text(type);
             bf_machine_run(&M, (uint64_t)cycles_per_frame());
             if (M.cpu.jammed) { printf("CPU angehalten bei $%04X\n", M.cpu.pc); break; }
         }

@@ -16,6 +16,7 @@ static void cls(bf_pico *s) {
     memset(s->col, s->fg, sizeof s->col);
     memset(s->gfx, s->bg, sizeof s->gfx);
     s->cx = s->cy = 0;
+    s->wrap = 0;
 }
 
 void bf_pico_init(bf_pico *s, const bf_host *host) {
@@ -55,13 +56,24 @@ static void gfx_char(bf_pico *s, int cx, int cy, uint8_t ch, uint8_t c) {
 
 static void put(bf_pico *s, uint8_t ch) {
     uint8_t c = (uint8_t)(s->fg | (s->inverse ? 0x80 : 0));
+    if (s->wrap) { s->wrap = 0; s->cx = 0; newline(s); }
     s->chr[s->cy][s->cx] = ch;
     s->col[s->cy][s->cx] = c;
     if (s->mode == 1) gfx_char(s, s->cx, s->cy, ch, c);
-    if (++s->cx >= BF_COLS) { s->cx = 0; newline(s); }
+    if (s->cx == BF_COLS - 1) s->wrap = 1;   /* wie ein Terminal: erst das nächste Zeichen bricht um */
+    else s->cx++;
 }
 
 void bf_pico_putc(bf_pico *s, uint8_t ch) {
+    if (ch < 32 || (ch >= 128 && ch < 160)) {
+        if (ch == 8 && s->wrap) {               /* Rückschritt löscht das Zeichen in der letzten Spalte */
+            s->wrap = 0;
+            s->chr[s->cy][s->cx] = ' ';
+            if (s->mode == 1) gfx_char(s, s->cx, s->cy, ' ', s->fg);
+            return;
+        }
+        s->wrap = 0;
+    }
     switch (ch) {
     case 8:
         if (s->cx > 0) s->cx--;
@@ -219,8 +231,8 @@ void bf_pico_write(bf_pico *s, uint8_t reg, uint8_t v) {
         if (s->data_fresh) { s->din_len = 0; s->data_fresh = 0; }
         if (s->din_len < (int)sizeof s->din) s->din[s->din_len++] = v;
         break;
-    case R_CURX: s->cx = v < BF_COLS ? v : BF_COLS - 1; break;
-    case R_CURY: s->cy = v < BF_ROWS ? v : BF_ROWS - 1; break;
+    case R_CURX: s->cx = v < BF_COLS ? v : BF_COLS - 1; s->wrap = 0; break;
+    case R_CURY: s->cy = v < BF_ROWS ? v : BF_ROWS - 1; s->wrap = 0; break;
     default:
         if ((reg & 15) >= R_P0 && (reg & 15) < R_P0 + 8) s->p[(reg & 15) - R_P0] = v;
         break;

@@ -32,13 +32,16 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 - [`docs/schaltung.md`](docs/schaltung.md) – jede Verbindungsentscheidung mit Begründung, Pinbelegungen, bekannte ERC-Meldungen.
 - [`docs/cpld.md`](docs/cpld.md) – Speicherkarten aller Modi, Apple-IIe-MMU, C64-PLA; Logik in [`hardware/cpld/`](hardware/cpld/) mit Testbench.
 - [`docs/timing.md`](docs/timing.md) – Bus-Timing bei 1 und 2 MHz mit Datenblattwerten.
+- [`docs/pico-schnittstelle.md`](docs/pico-schnittstelle.md) – Register $C000–$C00F zwischen 6502 und Pico (eigener Modus).
+- [`emu/`](emu/) – Emulator für den eigenen Modus; Bauen mit CMake + MSVC + SDL2, `cputest` prüft den CPU-Kern.
+- [`basic/`](basic/) – ROM des eigenen Modus: `build.sh` übersetzt Microsofts `m6502.asm` und baut mit cc65 `build/bitfang65.rom`.
 - [`tools/schgen/`](tools/schgen/) – Generator: Der Schaltplan entsteht aus `design.py` (`python -I tools/schgen/gen.py hardware`).
 
 ## Bauplan
 
 1. ✓ Konzept
 2. ✓ Schaltplan in KiCad 10 (erzeugt, ERC sauber), CPLD-Logik simuliert und gefittet (76/128 Makrozellen, Pins wie im Schaltplan), Timing gerechnet
-3. Emulator und eigenes ROM
+3. ◐ Emulator und eigenes ROM: Emulator (C/SDL2, `emu/`) läuft, 6502-Kern besteht Dormanns Funktionstest; Microsofts BASIC 1.1 aus dem MIT-Quelltext übersetzt (`tools/m10toca65.py`, `basic/`), startet mit 48 383 Bytes frei. Offen: Monitor, Erweiterungen (CLS, COLOR, PLOT, SOUND, LOAD/SAVE …), Bildschirmeditor
 4. Pico-Grundfirmware (Video, USB, SD, Menü)
 5. Layout und Bestellung
 6. Bestücken, eigener Modus

@@ -40,6 +40,7 @@ typedef struct {
     uint8_t mode;                    /* 0 Text, 1 Grafik */
     uint8_t fg, bg, border, inverse;
     uint8_t cx, cy;
+    uint8_t wrap;                    /* letzte Spalte beschrieben, Umbruch erst beim nächsten Zeichen */
     /* Tastatur */
     uint8_t kbuf[64];
     uint8_t khead, ktail;
