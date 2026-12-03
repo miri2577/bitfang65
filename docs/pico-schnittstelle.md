@@ -43,6 +43,7 @@ Ein- und Ausgabe arbeiten mit **ASCII**. Codes ab 128 sind Blockgrafik (PETSCII-
 - Zeichen: ASCII-Codes.
 - Cursortasten: 17, 145, 29, 157.
 - Weitere Codes: RETURN 13, Rückschritt 8, ESC 27, F1–F8 133–140.
+- **Editor:** Einfg 148, Umschalt+Pos1 147 (Bildschirm löschen), Pos1 19.
 - **STOP:** Strg+C bzw. Pause setzt `KSTAT` Bit 6. Es kommt **nicht** in den Puffer.
 
 ## Befehle (`CMD`)
@@ -57,6 +58,7 @@ Ein- und Ausgabe arbeiten mit **ASCII**. Codes ab 128 sind Blockgrafik (PETSCII-
 | $06 | `BOX` | wie `LINE`, P7 = 1 gefüllt | – |
 | $07 | `CIRCLE` | P0/P1 = x, P2 = y, P3 = Radius, P4 = Farbe | – |
 | $08 | `POINT` | P0/P1 = x, P2 = y | P0 = Farbe |
+| $09 | `INPUT` | – | Zeile über den Bildschirmeditor; `STATUS` Bit 7, bis RETURN gedrückt ist. Danach steht die Zeile in `DATA` (mit 0 abgeschlossen), P0 = Länge |
 | $10 | `SOUND` | P0 = Stimme 0–2, P1/P2 = Frequenz Hz, P3 = Dauer in 1/60 s, P4 = Lautstärke 0–15 | – |
 | $11 | `PLAY` | Text über `DATA`, abgeschlossen mit 0 (MSX-Schreibweise) | – |
 | $12 | `QUIET` | – | Ton aus |
@@ -84,6 +86,14 @@ Mit `DATA` schreiben beginnt ein Puffer neu, sobald ein Befehl ausgeführt wurde
 | 3 | voll |
 | 4 | Kanal belegt |
 | 5 | Dateiende |
+
+## Bildschirmeditor
+
+`INPUT` arbeitet wie der Editor des C64:
+- **Cursor und Tippen:** Der Cursor lässt sich frei bewegen, Tippen überschreibt.
+- **Rückschritt und Einfg:** Rückschritt löscht links vom Cursor und zieht den Rest der Zeile nach, Einfg fügt ein Leerzeichen ein.
+- **RETURN:** liefert die *logische* Zeile unter dem Cursor. Das sind alle Bildschirmzeilen, über die eine lange Zeile umgebrochen wurde.
+- **Fragetext:** Steht der Cursor noch in der Zeile, in der die Eingabe begann, zählt der Text erst ab der Startspalte. So bleibt das `? ` von `INPUT` draußen.
 
 ## Grafikmodus
 

@@ -110,7 +110,11 @@ static const char *type_text(const char *t) {
         uint8_t n = (uint8_t)((M.pico.khead + 1) % sizeof M.pico.kbuf);
         if (n == M.pico.ktail) break;
         uint8_t c = (uint8_t)*t;
-        if (c == '\\' && t[1]) { t++; c = *t == 'r' ? 13 : *t == 'n' ? 13 : (uint8_t)*t; }
+        if (c == '\\' && t[1] == 'x' && t[2] && t[3]) {          /* \xHH = Tastencode */
+            char h[3] = {t[2], t[3], 0};
+            c = (uint8_t)strtol(h, NULL, 16);
+            t += 3;
+        } else if (c == '\\' && t[1]) { t++; c = *t == 'r' ? 13 : *t == 'n' ? 13 : (uint8_t)*t; }
         bf_pico_key(&M.pico, c);
         t++;
     }
@@ -193,7 +197,8 @@ int main(int argc, char **argv) {
                 else if (k == SDLK_DOWN) bf_pico_key(&M.pico, 17);
                 else if (k == SDLK_LEFT) bf_pico_key(&M.pico, 157);
                 else if (k == SDLK_RIGHT) bf_pico_key(&M.pico, 29);
-                else if (k == SDLK_HOME) bf_pico_key(&M.pico, 19);
+                else if (k == SDLK_HOME) bf_pico_key(&M.pico, (e.key.keysym.mod & KMOD_SHIFT) ? 147 : 19);
+                else if (k == SDLK_INSERT) bf_pico_key(&M.pico, 148);
                 else if (k >= SDLK_F1 && k <= SDLK_F8) bf_pico_key(&M.pico, (uint8_t)(133 + (k - SDLK_F1)));
             }
         }

@@ -41,6 +41,8 @@ PATCHES = [
      "\tLDAI\t3\n\tCMPI\t3>\nSTOP:\tBCS\tSTOPC"),
     # DT (Text als Bytes) enthält ein einzelnes '"' – der Übersetzer setzt DT selbst um
     ('DEFINE\tDT(Q),<\nIRPC\tQ,<IFDIF <Q><">,<EXP "Q">>>', "DEFINE\tDT(Q),<IRPC>"),
+    # Fehlerkürzel ohne Bit 7 im letzten Zeichen (früher von 7-Bit-Terminals ignoriert, bei uns Latin-1)
+    ("DEFINE\tDCE(X),<Q=Q+2\n\tDC(X)>", "DEFINE\tDCE(X),<Q=Q+2\n\tDT(X)>"),
     # Banner
     ('IFE\tREALIO-5,<DT"STM BASIC V1.1">', 'IFE\tREALIO-5,<DT"BITFANG 65 BASIC V1.1">'),
     # RAM-Version: Platz für den Hilfsstapel im ROM nicht nötig

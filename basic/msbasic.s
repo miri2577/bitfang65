@@ -511,55 +511,72 @@ GOTK	= $C2
 ; Q := 0-2
 ERRTAB:
 ; Q := Q+2
-	.byte	$4E,$C6	; NF
+	.byte	$4E	; 'N'
+	.byte	$46	; 'F'
 ERRNF	= 0
 ; Q := Q+2
-	.byte	$53,$CE	; SN
+	.byte	$53	; 'S'
+	.byte	$4E	; 'N'
 ERRSN	= 2
 ; Q := Q+2
-	.byte	$52,$C7	; RG
+	.byte	$52	; 'R'
+	.byte	$47	; 'G'
 ERRRG	= 4
 ; Q := Q+2
-	.byte	$4F,$C4	; OD
+	.byte	$4F	; 'O'
+	.byte	$44	; 'D'
 ERROD	= 6
 ; Q := Q+2
-	.byte	$46,$C3	; FC
+	.byte	$46	; 'F'
+	.byte	$43	; 'C'
 ERRFC	= 8
 ; Q := Q+2
-	.byte	$4F,$D6	; OV
+	.byte	$4F	; 'O'
+	.byte	$56	; 'V'
 ERROV	= $A
 ; Q := Q+2
-	.byte	$4F,$CD	; OM
+	.byte	$4F	; 'O'
+	.byte	$4D	; 'M'
 ERROM	= $C
 ; Q := Q+2
-	.byte	$55,$D3	; US
+	.byte	$55	; 'U'
+	.byte	$53	; 'S'
 ERRUS	= $E
 ; Q := Q+2
-	.byte	$42,$D3	; BS
+	.byte	$42	; 'B'
+	.byte	$53	; 'S'
 ERRBS	= $10
 ; Q := Q+2
-	.byte	$44,$C4	; DD
+	.byte	$44	; 'D'
+	.byte	$44	; 'D'
 ERRDD	= $12
 ; Q := Q+2
-	.byte	$2F,$B0	; /0
+	.byte	$2F	; '/'
+	.byte	$30	; '0'
 ERRDV0	= $14
 ; Q := Q+2
-	.byte	$49,$C4	; ID
+	.byte	$49	; 'I'
+	.byte	$44	; 'D'
 ERRID	= $16
 ; Q := Q+2
-	.byte	$54,$CD	; TM
+	.byte	$54	; 'T'
+	.byte	$4D	; 'M'
 ERRTM	= $18
 ; Q := Q+2
-	.byte	$4C,$D3	; LS
+	.byte	$4C	; 'L'
+	.byte	$53	; 'S'
 ERRLS	= $1A
 ; Q := Q+2
-	.byte	$53,$D4	; ST
+	.byte	$53	; 'S'
+	.byte	$54	; 'T'
 ERRST	= $1C
 ; Q := Q+2
-	.byte	$43,$CE	; CN
+	.byte	$43	; 'C'
+	.byte	$4E	; 'N'
 ERRCN	= $1E
 ; Q := Q+2
-	.byte	$55,$C6	; UF
+	.byte	$55	; 'U'
+	.byte	$46	; 'F'
 ERRUF	= $20
 ERR:
 	.byte	$20	; ' '

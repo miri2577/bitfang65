@@ -15,6 +15,7 @@ static void cls(bf_pico *s) {
     memset(s->chr, ' ', sizeof s->chr);
     memset(s->col, s->fg, sizeof s->col);
     memset(s->gfx, s->bg, sizeof s->gfx);
+    memset(s->link, 0, sizeof s->link);
     s->cx = s->cy = 0;
     s->wrap = 0;
 }
@@ -33,6 +34,9 @@ static void scroll(bf_pico *s) {
     memmove(s->col[0], s->col[1], (BF_ROWS - 1) * BF_COLS);
     memset(s->chr[BF_ROWS - 1], ' ', BF_COLS);
     memset(s->col[BF_ROWS - 1], s->fg, BF_COLS);
+    memmove(s->link, s->link + 1, BF_ROWS - 1);
+    s->link[BF_ROWS - 1] = 0;
+    if (s->editing && s->ed_row > 0) s->ed_row--;
     if (s->mode == 1) {
         memmove(s->gfx[0], s->gfx[8], (BF_GFX_H - 8) * BF_GFX_W);
         memset(s->gfx[BF_GFX_H - 8], s->bg, 8 * BF_GFX_W);
@@ -56,7 +60,7 @@ static void gfx_char(bf_pico *s, int cx, int cy, uint8_t ch, uint8_t c) {
 
 static void put(bf_pico *s, uint8_t ch) {
     uint8_t c = (uint8_t)(s->fg | (s->inverse ? 0x80 : 0));
-    if (s->wrap) { s->wrap = 0; s->cx = 0; newline(s); }
+    if (s->wrap) { s->wrap = 0; s->cx = 0; newline(s); s->link[s->cy] = 1; }
     s->chr[s->cy][s->cx] = ch;
     s->col[s->cy][s->cx] = c;
     if (s->mode == 1) gfx_char(s, s->cx, s->cy, ch, c);
@@ -83,17 +87,104 @@ void bf_pico_putc(bf_pico *s, uint8_t ch) {
         break;
     case 10: newline(s); break;
     case 12: cls(s); break;
-    case 13: s->cx = 0; newline(s); break;
+    case 13: s->cx = 0; newline(s); s->link[s->cy] = 0; break;
     case 17: newline(s); break;
     case 145: if (s->cy > 0) s->cy--; break;
     case 29: if (++s->cx >= BF_COLS) { s->cx = 0; newline(s); } break;
-    case 157: if (s->cx > 0) s->cx--; break;
+    case 157: if (s->cx > 0) s->cx--; else if (s->cy > 0) { s->cy--; s->cx = BF_COLS - 1; } break;
     case 19: s->cx = s->cy = 0; break;
     case 18: s->inverse = 1; break;
     case 146: s->inverse = 0; break;
     default:
         if (ch >= 32) put(s, ch);
         break;
+    }
+}
+
+/* ---------------------------------------------------------------- Bildschirmeditor
+ * Wie beim C64: Cursor frei bewegen, überschreiben, RETURN übernimmt die logische Zeile unter
+ * dem Cursor (verkettete Bildschirmzeilen). Liegt der Cursor noch in der Zeile, in der die
+ * Eingabe begann, zählt erst ab der Startspalte – so bleibt ein "? " von INPUT draußen. */
+static void lline(const bf_pico *s, int row, int *first, int *last) {
+    int a = row, b = row;
+    while (a > 0 && s->link[a]) a--;
+    while (b + 1 < BF_ROWS && s->link[b + 1]) b++;
+    *first = a; *last = b;
+}
+
+static void set_cell(bf_pico *s, int r, int c, uint8_t ch) {
+    s->chr[r][c] = ch;
+    s->col[r][c] = s->fg;
+    if (s->mode == 1) gfx_char(s, c, r, ch, s->fg);
+}
+
+static void ed_delete(bf_pico *s) {          /* Rückschritt: links löschen, Rest nachziehen */
+    int a, b;
+    lline(s, s->cy, &a, &b);
+    int pos = (s->cy - a) * BF_COLS + s->cx;
+    if (pos == 0) return;
+    int len = (b - a + 1) * BF_COLS;
+    for (int p = pos - 1; p < len - 1; p++)
+        set_cell(s, a + p / BF_COLS, p % BF_COLS, s->chr[a + (p + 1) / BF_COLS][(p + 1) % BF_COLS]);
+    set_cell(s, b, BF_COLS - 1, ' ');
+    pos--;
+    s->cy = (uint8_t)(a + pos / BF_COLS);
+    s->cx = (uint8_t)(pos % BF_COLS);
+}
+
+static void ed_insert(bf_pico *s) {          /* Einfg: Leerzeichen einfügen, Zeilenende fällt weg */
+    int a, b;
+    lline(s, s->cy, &a, &b);
+    int pos = (s->cy - a) * BF_COLS + s->cx;
+    int len = (b - a + 1) * BF_COLS;
+    for (int p = len - 1; p > pos; p--)
+        set_cell(s, a + p / BF_COLS, p % BF_COLS, s->chr[a + (p - 1) / BF_COLS][(p - 1) % BF_COLS]);
+    set_cell(s, s->cy, s->cx, ' ');
+}
+
+static void ed_return(bf_pico *s) {
+    int a, b;
+    lline(s, s->cy, &a, &b);
+    int from = 0;
+    if (s->ed_row >= a && s->ed_row <= b) from = (s->ed_row - a) * BF_COLS + s->ed_col;
+    int len = (b - a + 1) * BF_COLS;
+    while (len > from && s->chr[a + (len - 1) / BF_COLS][(len - 1) % BF_COLS] == ' ') len--;
+    s->dout_len = s->dout_pos = 0;
+    for (int p = from; p < len && s->dout_len < 239; p++)
+        s->dout[s->dout_len++] = s->chr[a + p / BF_COLS][p % BF_COLS];
+    s->p[0] = (uint8_t)s->dout_len;
+    s->dout[s->dout_len++] = 0;
+    s->cy = (uint8_t)b; s->cx = 0; s->wrap = 0;
+    newline(s);
+    s->link[s->cy] = 0;
+    s->editing = 0;
+    s->status = 0x40;                        /* fertig, Zeile liegt in DATA */
+}
+
+/* eine Taste im Editor verarbeiten */
+static void ed_key(bf_pico *s, uint8_t k) {
+    switch (k) {
+    case 13: ed_return(s); break;
+    case 8: s->wrap = 0; ed_delete(s); break;
+    case 148: s->wrap = 0; ed_insert(s); break;
+    case 12: case 19: case 17: case 145: case 29: case 157: bf_pico_putc(s, k); break;
+    case 147: bf_pico_putc(s, 12); break;    /* Umschalt+Pos1 = Bildschirm löschen */
+    default:
+        if ((k >= 32 && k < 128) || k >= 160) put(s, k);
+        break;
+    }
+}
+
+static void ed_start(bf_pico *s) {
+    if (s->wrap) { s->wrap = 0; s->cx = 0; newline(s); s->link[s->cy] = 1; }
+    s->editing = 1;
+    s->ed_row = s->cy;
+    s->ed_col = s->cx;
+    s->status = 0x80;                        /* läuft, bis RETURN */
+    while (s->editing && s->khead != s->ktail) {   /* schon getippte Tasten */
+        uint8_t k = s->kbuf[s->ktail];
+        s->ktail = (uint8_t)((s->ktail + 1) % sizeof s->kbuf);
+        ed_key(s, k);
     }
 }
 
@@ -164,6 +255,7 @@ static void command(bf_pico *s, uint8_t cmd) {
     } break;
     case 0x07: circle(s, x1, y1, p[3], p[4]); break;
     case 0x08: p[0] = (x1 < BF_GFX_W && y1 < BF_GFX_H) ? s->gfx[y1][x1] : 0; break;
+    case 0x09: ed_start(s); s->data_fresh = 1; return;
     case 0x10: if (h->sound) h->sound(h->user, p[0], p[1] | (p[2] << 8), p[3], p[4]); break;
     case 0x11: if (h->play) h->play(h->user, din_str(s)); break;
     case 0x12: if (h->quiet) h->quiet(h->user); break;
@@ -240,6 +332,7 @@ void bf_pico_write(bf_pico *s, uint8_t reg, uint8_t v) {
 }
 
 void bf_pico_key(bf_pico *s, uint8_t code) {
+    if (s->editing) { ed_key(s, code); return; }
     uint8_t n = (uint8_t)((s->khead + 1) % sizeof s->kbuf);
     if (n == s->ktail) return; /* voll */
     s->kbuf[s->khead] = code;

@@ -41,6 +41,9 @@ typedef struct {
     uint8_t fg, bg, border, inverse;
     uint8_t cx, cy;
     uint8_t wrap;                    /* letzte Spalte beschrieben, Umbruch erst beim nächsten Zeichen */
+    uint8_t link[BF_ROWS];           /* 1 = Zeile setzt die vorige logische Zeile fort */
+    /* Bildschirmeditor (Befehl INPUT) */
+    uint8_t editing, ed_row, ed_col;
     /* Tastatur */
     uint8_t kbuf[64];
     uint8_t khead, ktail;
