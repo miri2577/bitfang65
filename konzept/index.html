@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitfang 65 Konzept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technisches Konzept zur Freigabe, nüchtern und dicht
+   IDEA ein Datenblatt plus Bestückungsdruck eines Bausatzes
+   PICTURE die Platine selbst, maßstäblich 200×145 mm, schwarzer Lack, Goldpads, weißer Bestückungsdruck
+   COLOUR kobaltblauer Titelstreifen, weiß, schwarz, blasse Kobaltflächen; die Platine bringt ihre eigenen Farben
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT Titelstreifen mit Fazit und Kennzahlen, darunter Platine über volle Breite, dann Datenblatt-Abschnitte */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf6);--mute:light-dark(#4a5170,#a3abc7);--cob:light-dark(#1240e0,#4d72ff);--pale:light-dark(#eef2ff,#111830);--line:light-dark(#cfd7f2,#27315a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700;text-wrap:balance;max-width:22ch}
+h2{font-size:26px;font-weight:600;margin-bottom:14px;text-wrap:balance}
+h3{font-size:18px;font-weight:600;margin:18px 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.top{background:#1240e0;color:#fff;padding-bottom:28px}
+.top p{font-size:18px;color:#e4e9ff;margin-top:14px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:rgba(255,255,255,.25);margin-top:26px;border:1px solid rgba(255,255,255,.25)}
+.kpi div{background:#1240e0;padding:12px 14px}
+.kpi b{display:block;font:600 24px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:#cdd6ff}
+.board{background:var(--pale);padding-top:24px}
+.scroll{overflow-x:auto}
+.pcb{min-width:1000px}
+.pcb svg{display:block;width:100%;height:auto}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:none}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.sec{border-top:1px solid var(--line)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.dec article{background:var(--pale);border:1px solid var(--line);padding:16px 18px}
+.dec h3{margin-top:0}
+.dec p{font-size:15px;margin:0}
+.why{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{font-weight:600;background:var(--pale);color:var(--cob)}
+tr.sum td{font-weight:700;border-bottom:2px solid var(--ink)}
+code{font-size:14px;background:var(--pale);padding:1px 5px;overflow-wrap:anywhere}
+.blk svg{display:block;width:100%;height:auto;min-width:780px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);font:600 20px/1.2 "Space Grotesk",sans-serif;color:var(--cob)}
+.steps li.done::before{content:"✓"}
+.steps b{display:block}
+ul.r{padding-left:1.1em;margin:0}
+ul.r li{margin-bottom:8px}
+.ask{background:var(--ink);color:var(--bg)}
+.ask p{font-size:17px}
+.note{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border:1px solid var(--line);background:var(--pale);white-space:nowrap}
+.tag.now{background:var(--cob);border-color:var(--cob);color:#fff}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.bar i{display:block;height:14px;background:var(--cob)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack tr.grp td::before{content:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<h1>Bitfang 65: ein 6502-Rechner für eigenes BASIC, Apple IIe und C64</h1>
+<p>Ein echter NMOS-6502 mit echten Commodore-Chips (SID, zwei CIA) und einem Yamaha YM2149. Ein RP2350B-Board liest jeden Buszugriff mit und bildet nach, was es nicht mehr zu kaufen gibt: die Videochips von Apple und C64, Diskettenlaufwerke, Tastaturmatrix und Systemmenü. Bild über HDMI und Cinch, Ton über Cinch und HDMI, WLAN über einen ESP32-C3.</p>
+<div class="kpi">
+<div><b>3 Modi</b><span>eigen, Apple IIe, C64; PET und VIC-20 später</span></div>
+<div><b>128 KB RAM</b><span>Apple IIe mit Zusatzspeicher</span></div>
+<div><b>SID + YM2149</b><span>C64-Ton und Mockingboard</span></div>
+<div><b>HDMI + Cinch</b><span>Bild und Ton</span></div>
+<div><b id="kTot">148 €</b><span>Bauteile pro Gerät, ca.</span></div>
+</div>
+</div></header>
+
+<section class="band board"><div class="in">
+<figure>
+<div class="scroll"><div class="pcb"><svg id="pcb" viewBox="-6 -9 216 158" role="img" aria-label="Bestückungsansicht der Platine Bitfang 65, 200 mal 145 Millimeter: Anschlüsse hinten, Joystick-Ports rechts, vier Reihen DIP-40-Chips, GALs und Pegelwandler, RP2350B-Board mit HDMI-Modul, SID unten rechts"></svg></div></div>
+<figcaption>Entwurf der Bestückungsseite, maßstäblich 200 × 145 mm, 2 Lagen, Durchsteckteile. Hinten: Strom, Schalter, RS-232, USB für Tastatur, Maus und Gamepad, AV (Bild, Ton L/R), ESP32-C3 für WLAN, HDMI-Modul. Rechts: zwei Joystick-Ports wie am C64. Vorne: C64-Tastaturstecker, RESET, RESTORE, MENÜ, SD-Modul stehend. Leiterbahnen nur angedeutet, das echte Layout entsteht in KiCad.</figcaption>
+</figure>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>So hängt alles zusammen</h2>
+<div class="scroll blk"><figure>
+<svg viewBox="0 0 1100 560" role="img" aria-label="Blockschaltbild: 6502, RAM, Flash und GALs am 5-Volt-Bus; CIA, VIA, ACIA und SID am Bus; der RP2350B liest den Bus über Pegelwandler mit, erzeugt Takt, Bild und Disk-Laufwerke; Tonmischer aus SID, YM2149 und Pico-Ton" font-family="Inter,sans-serif" font-size="14" fill="currentColor">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g id="blk"></g>
+</svg>
+<figcaption>Der Pico ist der „Chipsatz“: Er erzeugt den Takt, liest jeden Buszugriff mit, antwortet auf die Adressen der nachgebildeten Chips und kann die CPU anhalten (RDY), wie es der VIC-II beim C64 tut. Links vom Pegelwandler 5 V, rechts 3,3 V.</figcaption>
+</figure></div>
+</div></section>
+
+<section class="band sec"><div class="in">
+<h2>Die drei Modi</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Modus</th><th>Was läuft</th><th>Echte Chips</th><th>Vom Pico nachgebildet</th><th>ROM</th><th>Etappe</th></tr></thead><tbody id="modes"></tbody></table></div>
+<p class="note" style="margin-top:10px">Umschalten über die Taste MENÜ: Der Pico zeigt ein Menü über dem Bild, stellt die GALs um, wählt die ROM-Bank im Flash und löst einen Reset aus.</p>
+</div></section>
+
+<section class="band sec"><div class="in">
+<h2>Die Entscheidungen und warum</h2>
+<div class="dec">
+<article><h3>NMOS-6502 statt W65C02S</h3><p>Viele C64-Spiele und manche Apple-Spiele nutzen undokumentierte Befehle, die nur der originale NMOS-Kern kennt. Gebraucht als MOS 6502, Rockwell R6502 oder Synertek SY6502 für 4–6 €. Den Port des C64-Prozessors 6510 bilden GAL und Latch nach, denn ein echter 6510 würde im Apple-Modus die Adressen $00/$01 belegen.</p></article>
+<article><h3>Der Pico als Chipsatz</h3><p>Ein RP2350B-Board mit allen 48 Pins erzeugt das Bild für Apple IIe (Text 40/80, Lo-Res, Hi-Res, Double-Hi-Res), C64 (VIC-II mit Sprites und Rasterzeilen-Interrupt) und den eigenen Modus. Dazu kommen der CPU-Takt (0,985 / 1,023 / 2 MHz), Disk II und 1541 mit Abbildern von der SD-Karte, die C64-Tastaturmatrix für USB-Tastaturen und das Systemmenü.</p></article>
+<article><h3>Bus mitlesen über drei Pegelwandler</h3><p>Adresse (zweimal 8 Bit) und Daten kommen nacheinander über dieselben 8 Pins herein, weil drei 74LVC245 abwechselnd freigegeben werden. Das Projekt A2Pico arbeitet am echten Apple II genauso. Antworten gehen über einen 74HCT541 zurück auf den 5-V-Bus.<span class="why">Spart 13 Pins und ist bei 1–2 MHz zeitlich bequem.</span></p></article>
+<article><h3>Speicherumschaltung mit GALs</h3><p>Zwei ATF22V10C (neu erhältlich, der T48 brennt sie) und zwei 74HC259 als Schaltregister übernehmen, was beim Apple IIe die MMU und beim C64 der PLA-Chip macht: RAM/ROM-Bänke, Language Card, Zusatzspeicher, die Bits LORAM/HIRAM/CHAREN, I/O-Fenster. Der Pico setzt per zwei Leitungen den Modus.</p></article>
+<article><h3>Ton: SID, YM2149, Pico</h3><p>Ein SID (6581, 8580 oder ARMSID) in einer Fassung, mit eigenem Wandler für 12 bzw. 9 V. Der YM2149 hängt über den zweiten VIA genau wie auf dem Mockingboard. Der Pico steuert per PWM den Apple-Lautsprecher und später PET/VIC-20-Töne bei. Ein TL072 mischt alles auf Cinch L/R.<span class="why">Für HDMI tastet der Pico die fertige Mischung mit seinem ADC ab und sendet sie als HDMI-Ton mit.</span></p></article>
+<article><h3>Eingabe ohne PS/2</h3><p>USB-Tastatur, -Maus und -Gamepad am Pico (USB-Host über zwei Pins). Zwei Joystick-Ports im Atari-Standard am CIA 1 wie beim C64, und ein 20-poliger Stecker für eine originale C64-Tastatur. Die PS/2-Buchsen entfallen, weil die Pins am Pico aufgebraucht sind.</p></article>
+<article><h3>WLAN mit ESP32-C3</h3><p>Ein ESP32-C3 SuperMini (ca. 3 €) arbeitet als WLAN-Modem an der seriellen Schnittstelle: Mailboxen per Telnet mit Original-Terminalprogrammen. Über eine zweite Leitung zum Pico lädt er Programme und Disk-Abbilder aus dem Netz direkt auf die SD-Karte.</p></article>
+<article><h3>Speicher: SD-Karte am Pico</h3><p>Der Pico verwaltet die Karte (FAT32) und stellt sie je nach Modus anders bereit: als Disk II und ProDOS-Laufwerk für den Apple, als 1541 für den C64, als Datei-Schnittstelle für das eigene BASIC. So bleibt im 6502-ROM Platz.</p></article>
+<article><h3>3D-Druck-Gehäuse</h3><p>Flaches Gehäuse um die Platine, Anschlüsse hinten und rechts frei, Tasten vorne erreichbar. Konstruiert mit SolidCraft, sobald das Layout steht und alle Maße fest sind.</p></article>
+</div>
+</div></section>
+
+<section class="band sec"><div class="in cols">
+<div>
+<h2>Speicherkarten</h2>
+<div id="maps"></div>
+</div>
+<div>
+<h2>Pins am RP2350B</h2>
+<p>Der knappste Punkt im Entwurf, deshalb hier vorab durchgezählt.</p>
+<div id="pins"></div>
+<p class="note" style="margin-top:10px">Bleiben 2 Pins Reserve. Der Modellname des Boards wird im Schaltplanschritt festgelegt, es muss alle 48 GPIOs herausführen.</p>
+</div>
+</div></section>
+
+<section class="band sec"><div class="in cols">
+<div>
+<h2>Software und Firmware</h2>
+<h3>Eigener Modus</h3>
+<p>Monitor plus Microsofts BASIC 1.1 (MIT-Lizenz) mit Erweiterungen: <code>CLS</code>, <code>COLOR</code>, <code>LOCATE</code>, <code>PLOT</code>, <code>LINE</code>, <code>MOUSE(n)</code>, <code>SOUND</code>, <code>PLAY</code> in MSX-Schreibweise, <code>LOAD</code>, <code>SAVE</code>, <code>DIR</code>. Textmodus 40 × 25 mit C64-Palette und PETSCII-Zeichen.</p>
+<h3>Pico-Firmware</h3>
+<p>C mit dem Pico SDK: Bus-Mitlesen per PIO, Takterzeugung, je Modus ein Videomodul, HDMI per HSTX (576p50 für C64, 480p60 für Apple), Cinch PAL, Disk II, 1541, USB-Host mit TinyUSB, Menü, HDMI-Ton.</p>
+<h3>ESP32-C3</h3>
+<p>Hayes-Modem (AT-Befehle, Telnet) und Datei-Download auf die SD-Karte.</p>
+<h3>Am PC</h3>
+<p>Emulator für den eigenen Modus, damit das ROM vor der Platine fertig wird. Dazu der Konverter für BASIC-Programme anderer Rechner (C64, MSX, TRS-80 usw.), die nicht direkt laufen.</p>
+</div>
+<div>
+<h2>ROMs und Recht</h2>
+<p>Das ROM des eigenen Modus schreiben wir selbst. Für die anderen Modi gilt:</p>
+<ul class="r">
+<li><b>C64:</b> Die OpenROMs des MEGA65-Projekts sind frei. Mit ihnen laufen viele, aber nicht alle Programme. Lizenzierte Original-ROMs gibt es legal im Paket C64 Forever von Cloanto. Oder du liest sie aus einem eigenen C64 aus.</li>
+<li><b>Apple IIe:</b> Es gibt kein freies Ersatz-ROM und keine Lizenz zu kaufen. Du brauchst das Abbild aus einem eigenen Gerät. Wir schreiben dafür einen Ladeweg, das Abbild selbst liefern wir nicht mit.</li>
+<li><b>PET, VIC-20:</b> lizenzierte ROMs ebenfalls in C64 Forever.</li>
+<li><b>Programme:</b> Für Disk-Abbilder aus Archiven wie Asimov oder CSDb gilt das jeweilige Urheberrecht. Freeware, Public Domain und Demos sind unproblematisch.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band sec"><div class="in">
+<h2>Stückliste und Kosten</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Teil</th><th>Typ</th><th class="n">Anzahl</th><th class="n">ca. €</th></tr></thead><tbody id="bom"></tbody></table></div>
+<p class="note" style="margin-top:10px">Richtpreise Ende 2026, inkl. MwSt.; neue Teile von Reichelt, Mouser oder Berrybase, gebrauchte (6502, CIA, SID, YM2149) von eBay oder Retro-Händlern, Schwankung ±20 %. Gebrauchte Chips am besten zwei- bis dreifach bei verschiedenen Händlern kaufen. Nicht enthalten: USB-Netzteil 5 V / 2 A, Tastatur, Maus, Joysticks, microSD-Karte, Versand.</p>
+</div></section>
+
+<section class="band sec"><div class="in cols">
+<div>
+<h2>Bauplan</h2>
+<ol class="steps">
+<li class="done"><div><b>Konzept freigegeben</b>3.12.2026: drei Modi, SID, YM2149, SD, WLAN, HDMI-Ton, 3D-Gehäuse.</div></li>
+<li><div><b>Schaltplan in KiCad 9</b>Elektrische Regelprüfung, GAL-Gleichungen, Bus-Timing bei 1 und 2 MHz nachgerechnet, Board-Modell festgelegt.</div></li>
+<li><div><b>Emulator und eigenes ROM</b>Monitor und BASIC laufen am PC.</div></li>
+<li><div><b>Pico-Grundfirmware am nackten Board</b>Testbild HDMI und Cinch, USB-Tastatur, SD-Karte, Menü.</div></li>
+<li><div><b>Layout, Bestellung</b>Platine bei JLCPCB, gebrauchte Chips früh bestellen.</div></li>
+<li><div><b>Bestücken und eigener Modus</b>Stufenweise: Strom, Takt, CPU und ROM, RAM, seriell, Video, Ton, BASIC. Selbsttest zeigt den Stand.</div></li>
+<li><div><b>Apple-IIe-Modus</b>Speicherumschaltung, Video, Disk II, Mockingboard.</div></li>
+<li><div><b>C64-Modus</b>VIC-II-Nachbildung, 1541, Tastaturmatrix. Die längste Etappe.</div></li>
+<li><div><b>Gehäuse</b>3D-Druck mit SolidCraft.</div></li>
+<li><div><b>Später</b>HDMI-Ton, PET, VIC-20, WLAN-Download, BASIC-Konverter.</div></li>
+</ol>
+</div>
+<div>
+<h2>Risiken</h2>
+<ul class="r">
+<li><b>VIC-II-Nachbildung.</b> Der aufwendigste Teil des Projekts. Normale Spiele mit Sprites und Scrolling sind realistisch. Demos mit harten Rastertricks und Spiele mit eigenen Schnellladern werden teilweise nicht laufen. Eine Quote nennen wir erst nach Tests.</li>
+<li><b>Gebrauchte Chips.</b> Beim SID sind Fälschungen und Defekte häufig, bei YM2149 und CIA kommen sie vor. Der Selbsttest prüft jeden Chip. Für den SID ist ARMSID die sichere, aber teurere Wahl.</li>
+<li><b>Timing des Mitlesens.</b> Bei 2 MHz Turbo hat der Pico für eine Antwort etwa 200 ns. Das wird im Schaltplanschritt nachgerechnet; zur Not gibt es den Turbo nur im eigenen Modus.</li>
+<li><b>Pins am Limit.</b> 46 von 48 Pins sind belegt. Spätere Wünsche gehen über den ESP32 oder den Erweiterungsweg, nicht über den Pico.</li>
+<li><b>HDMI-Ton.</b> Er braucht eigene Datenpakete im HDMI-Signal neben dem Bild. Das ist eine eigene Firmware-Etappe; bis dahin kommt Ton über Cinch.</li>
+<li><b>Strom.</b> NMOS-Chips und SID ziehen zusammen etwa 1 A. Netzteil mit 2 A, Polyfuse auf der Platine.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band ask"><div class="in">
+<h2>Nächster Schritt: der Schaltplan</h2>
+<p>Wenn diese Fassung passt, beginnt Etappe 2 in KiCad. Einzige Änderung gegenüber den Wünschen: Die PS/2-Buchsen entfallen, weil die Pins am Pico nicht mehr reichen. USB-Tastatur und -Maus sowie der C64-Tastaturstecker ersetzen sie.</p>
+</div></section>
+
+<script>
+{
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" font-size="${s}" ${o.a?`text-anchor="${o.a}"`:''} ${o.w?`font-weight="${o.w}"`:''} fill="${o.f||'#ecebe4'}" ${o.r?`transform="rotate(${o.r} ${x} ${y})"`:''}>${txt}</text>`;
+const pad=(x,y,sq)=>(sq?`<rect x="${x-.85}" y="${y-.85}" width="1.7" height="1.7" fill="#c9a046"/>`:`<circle cx="${x}" cy="${y}" r=".85" fill="#c9a046"/>`)+`<circle cx="${x}" cy="${y}" r=".38" fill="#0a0a0a"/>`;
+const silk=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#ecebe4" stroke-width=".22"/>`;
+const dip=(x,y,n,wide,vert,ref,mark,sub)=>{
+ const L=n/2*2.54,w=wide?15.24:7.62,h=n/2,ms=wide?2.5:1.7,ss=wide?1.6:1.2;let s='';
+ if(!vert){
+  s+=silk(x-1,y-1.6,L+2,w+3.2);
+  for(let i=0;i<h;i++){const px=x+1.27+i*2.54;s+=pad(px,y+w,i==0)+pad(px,y)}
+  s+=`<rect x="${x}" y="${y+1}" width="${L}" height="${w-2}" rx=".5" fill="url(#ic)"/><path d="M${x} ${y+w/2-1.1}a1.1 1.1 0 0 1 0 2.2z" fill="#0b0b0c"/>`;
+  s+=T(x+L/2,y+w/2-(wide?.2:.05),ms,mark,{a:'middle',f:'#c9c9c9',w:600})+T(x+L/2,y+w/2+(wide?2.3:1.55),ss,sub,{a:'middle',f:'#8d8d8d'});
+  s+=T(x-1,y-2.3,1.8,ref);
+ }else{
+  s+=silk(x-1.6,y-1,w+3.2,L+2);
+  for(let i=0;i<h;i++){const py=y+1.27+i*2.54;s+=pad(x,py,i==0)+pad(x+w,py)}
+  s+=`<rect x="${x+1}" y="${y}" width="${w-2}" height="${L}" rx=".5" fill="url(#ic)"/><path d="M${x+w/2-1.1} ${y}a1.1 1.1 0 0 0 2.2 0z" fill="#0b0b0c"/>`;
+  const cx=x+w/2,cy=y+L/2;
+  s+=T(cx-.3,cy,ms,mark,{a:'middle',f:'#c9c9c9',w:600,r:-90})+T(cx+1.5,cy,ss,sub,{a:'middle',f:'#8d8d8d',r:-90});
+  s+=T(x-1.6,y-1.8,1.8,ref);
+ }
+ return s};
+const cap=(x,y)=>`<rect x="${x}" y="${y}" width="2.6" height="1.7" rx=".7" fill="#2f6fd6"/>`;
+const ecap=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r||1.8}" fill="#22397a" stroke="#9fb0de" stroke-width=".2"/>`;
+const res=(x,y)=>`<path d="M${x} ${y}h7" stroke="#bbb" stroke-width=".25"/><rect x="${x+1.3}" y="${y-.95}" width="4.4" height="1.9" rx=".8" fill="#d9c49a"/><rect x="${x+2.2}" y="${y-.95}" width=".5" height="1.9" fill="#8b4513"/>`+pad(x,y)+pad(x+7,y);
+const btn=(x,y,l)=>`<rect x="${x}" y="${y}" width="6" height="6" fill="#151515" stroke="#666" stroke-width=".2"/><circle cx="${x+3}" cy="${y+3}" r="1.7" fill="#3a3a3a"/>`+T(x+3,y+8.6,1.6,l,{a:'middle'});
+const W=200,H=145;
+let b=`<defs>
+<linearGradient id="mask" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2023"/><stop offset="1" stop-color="#0e1113"/></linearGradient>
+<linearGradient id="ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2d"/><stop offset="1" stop-color="#151517"/></linearGradient>
+<linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3e6ea"/><stop offset="1" stop-color="#9ba1a8"/></linearGradient>
+<linearGradient id="metv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ba1a8"/><stop offset="1" stop-color="#e3e6ea"/></linearGradient>
+</defs>`;
+b+=`<rect x=".9" y="1.3" width="${W}" height="${H}" rx="2" fill="#000" opacity=".25"/><rect x="0" y="0" width="${W}" height="${H}" rx="2" fill="url(#mask)" stroke="#30363b" stroke-width=".3"/>`;
+/* angedeutete Leiterbahnen */
+let tr='';
+for(const y0 of [56.2,77.2,98.2,119.6])for(let i=0;i<8;i++)tr+=`<path d="M3 ${y0+i*.3}H139"/>`;
+for(let i=0;i<10;i++){tr+=`<path d="M160.4 ${40.27+i*2.54}H162.6"/><path d="M160.4 ${70.27+i*2.54}H162.6"/>`}
+b+=`<g stroke="#2a3236" stroke-width=".2" fill="none">${tr}</g>`;
+for(const [x,y] of [[3.5,3.5],[196.5,3.5],[3.5,141.5],[196.5,141.5]])b+=`<circle cx="${x}" cy="${y}" r="2.3" fill="#c9a046"/><circle cx="${x}" cy="${y}" r="1.6" fill="var(--pale)"/>`;
+/* Hinterkante */
+b+=`<rect x="5" y="-3" width="12" height="16" rx=".6" fill="url(#met)"/><rect x="7.5" y="-2.5" width="7" height="6.5" fill="#111"/><rect x="9" y="-1.5" width="4" height="3.2" fill="#eee"/>`+T(11,15.8,1.8,'5 V USB',{a:'middle'});
+b+=`<rect x="19" y="2" width="7" height="4.2" fill="#151515" stroke="#555" stroke-width=".2"/><rect x="19.8" y="2.6" width="2.6" height="3" fill="#ddd"/>`+T(22.5,9.6,1.6,'EIN',{a:'middle'});
+b+=`<circle cx="22.5" cy="12.4" r="1.1" fill="#e02a2a"/>`;
+const db9h=(x,l)=>`<path d="M${x+3.5} .5h24l-1.6 10h-20.8z" fill="#8e959c"/><rect x="${x}" y="-3.5" width="31" height="4" fill="url(#met)"/><circle cx="${x+2.4}" cy="5" r="1.7" fill="url(#met)"/><circle cx="${x+28.6}" cy="5" r="1.7" fill="url(#met)"/><circle cx="${x+2.4}" cy="5" r=".7" fill="#222"/><circle cx="${x+28.6}" cy="5" r=".7" fill="#222"/>`+T(x+15.5,15.8,1.8,l,{a:'middle'});
+b+=db9h(29,'RS-232');
+b+=`<rect x="64" y="-3" width="14" height="15" rx=".5" fill="url(#met)"/><rect x="65.5" y="-2.6" width="11" height="4.6" fill="#111"/><rect x="66.5" y="-1.6" width="9" height="1.8" fill="#f2f2f2"/>`+T(71,15.8,1.8,'USB K/M/PAD',{a:'middle'});
+b+=`<rect x="82" y="1" width="10" height="11" rx=".6" fill="#0c0c0c"/><rect x="84.5" y="-4.5" width="5" height="2" fill="#f2c200"/><rect x="84.5" y="-2.5" width="5" height="2" fill="#f2f2f2"/><rect x="84.5" y="-.5" width="5" height="2" fill="#d62020"/>`+T(87,15.8,1.8,'AV',{a:'middle'});
+/* ESP32-C3 */
+b+=silk(97.4,1.4,23.7,19.2)+`<rect x="98" y="2" width="22.5" height="18" rx=".8" fill="#14161b"/><rect x="99" y="6" width="5" height="8" fill="#3a2b1a"/><rect x="107" y="6" width="8" height="8" fill="url(#met)"/><rect x="118.6" y="8" width="3.2" height="6" rx=".6" fill="url(#met)"/>`;
+for(let i=0;i<8;i++){b+=pad(100.2+i*2.54,3.6)+pad(100.2+i*2.54,18.6)}
+b+=T(111,10.6,1.1,'ESP32-C3',{a:'middle',f:'#333'})+T(97.4,23.6,1.8,'MOD3 WLAN-MODEM');
+/* HDMI-Modul */
+b+=silk(149.4,1.4,26.2,21.2)+`<rect x="150" y="2" width="25" height="20" rx="1" fill="#1e2858"/><path d="M154.5 -3h16v9l-2 2h-12l-2-2z" fill="url(#met)"/><rect x="156" y="-2.4" width="13" height="4" fill="#111"/>`;
+for(let i=0;i<9;i++)b+=pad(152.3+i*2.54,19.6,i==0);
+b+=T(162.5,14.6,1.8,'HDMI · DVI-MODUL',{a:'middle',w:600})+T(149.4,25.4,1.8,'MOD1');
+/* Joystick-Ports rechte Kante */
+const db9v=(y,l)=>`<path d="M199.5 ${y+3.5}v24l-10 -1.6v-20.8z" fill="#8e959c"/><rect x="199.5" y="${y}" width="4" height="31" fill="url(#metv)"/><circle cx="195" cy="${y+2.4}" r="1.7" fill="url(#met)"/><circle cx="195" cy="${y+28.6}" r="1.7" fill="url(#met)"/><circle cx="195" cy="${y+2.4}" r=".7" fill="#222"/><circle cx="195" cy="${y+28.6}" r=".7" fill="#222"/>`+T(187.6,y+15.5,1.8,l,{a:'middle',r:-90});
+b+=db9v(44,'JOY 1')+db9v(88,'JOY 2');
+/* obere Zone */
+b+=`<rect x="5" y="20" width="11" height="4.6" rx="2.3" fill="url(#met)"/>`+T(10.5,23,1.3,'1.8432',{a:'middle',f:'#333',w:600})+T(4.5,27.8,1.8,'X2 ACIA',{});
+b+=`<path d="M20 24.5a2.2 2.2 0 0 1 4.4 0z" fill="#111" stroke="#555" stroke-width=".2"/>`+T(22.2,27.6,1.3,'DS1813',{a:'middle'});
+b+=dip(30,19.4,16,false,false,'U27','MAX232','RS-232');
+b+=ecap(54,20.6)+ecap(58,20.6)+ecap(54,25.4)+ecap(58,25.4);
+b+=dip(64,20,32,true,false,'U3','SST39SF010A','FLASH 128 KB · ROM-BÄNKE');
+b+=dip(110,25,8,false,false,'U28','TL072','MISCHER');
+b+=res(124,22)+res(124,26)+res(132,22)+res(132,26)+ecap(127.5,31.4,1.4)+ecap(135.5,31.4,1.4);
+b+=T(123,35.9,1.6,'AUDIO-MIX L/R',{});
+/* Reihen */
+b+=dip(5,39,40,true,false,'U1','NMOS 6502','CPU · 0,985–2 MHz');
+b+=dip(61,39,32,true,false,'U2','AS6C1008','SRAM 128 KB');
+b+=dip(5,60,40,true,false,'U4','6526 CIA','CIA 1 · TASTATUR · JOYSTICK');
+b+=dip(61,60,40,true,false,'U5','6526 CIA','CIA 2 · IEC · TIMER');
+b+=dip(5,81,40,true,false,'U6','W65C22N','VIA 1 · VIC-20 · EIGEN');
+b+=dip(61,81,40,true,false,'U7','W65C22N','VIA 2 · MOCKINGBOARD');
+b+=dip(5,102,40,true,false,'U8','W65C51N','ACIA · SERIELL · MODEM');
+b+=dip(61,102,40,true,false,'U9','YM2149F','SOUND · 3 STIMMEN');
+for(const y of [45,66,87,108])b+=cap(57.2,y);
+b+=dip(5,124,14,false,false,'U17','SN7407N','MATRIX');
+b+=dip(26,124,14,false,false,'U18','SN7407N','IRQ · NMI · RDY');
+b+=dip(47,124,14,false,false,'U19','74HCT04','TAKT');
+b+=dip(68,124,14,false,false,'U20','74HC14','RESET');
+b+=dip(89,124,16,false,false,'U21','74HCT595','TASTATUR');
+/* GAL-Spalte */
+b+=dip(116,39,24,false,true,'U10','ATF22V10C','GAL · SPEICHER');
+b+=dip(127,39,24,false,true,'U11','ATF22V10C','GAL · I/O');
+b+=dip(116,74,16,false,true,'U12','74HC259','SCHALTER');
+b+=dip(127,74,16,false,true,'U13','74HC259','SCHALTER');
+b+=dip(116,99,20,false,true,'U14','74HC574','6510-PORT');
+b+=dip(127,99,14,false,true,'U15','74HC00','GLUE');
+/* Pegelwandler */
+b+=dip(141,39,20,false,true,'U22','74LVC245','ADR LO');
+b+=dip(151,39,20,false,true,'U23','74LVC245','ADR HI');
+b+=dip(141,69,20,false,true,'U24','74LVC245','DATEN');
+b+=dip(151,69,20,false,true,'U25','74HCT541','ANTWORT');
+/* RP2350B-Board */
+b+=silk(162.4,29.4,22.2,64.2)+`<rect x="163" y="30" width="21" height="63" rx="1" fill="#1f5f8f"/>`;
+for(let i=0;i<24;i++){b+=pad(164.6,31.6+i*2.54)+pad(182.4,31.6+i*2.54)}
+b+=`<rect x="169.5" y="28.6" width="8" height="3.4" rx="1.2" fill="url(#met)"/><rect x="170" y="55" width="7.5" height="7.5" fill="#262626"/><rect x="168.5" y="66" width="5" height="4" fill="#262626"/><circle cx="178" cy="40" r="1.4" fill="#f4f4f4"/>`;
+b+=T(173.75,59.4,1.2,'RP2350B',{a:'middle',f:'#aaa'})+T(173.75,82,2.2,'48 GPIO',{a:'middle',w:600,r:-90})+T(162.4,96.6,1.8,'MOD2 CHIPSATZ');
+/* SID + Spannungswandler */
+b+=dip(141,104,28,true,false,'U26','6581 / 8580','SID · FASSUNG');
+b+=dip(141,124,8,false,false,'U29','MC34063','12 V / 9 V');
+b+=`<circle cx="158" cy="128" r="4" fill="#2b2b2b" stroke="#b87333" stroke-width="1"/>`+ecap(166,128,1.8);
+b+=silk(170.6,126.6,8.4,2.8);for(let i=0;i<3;i++)b+=pad(171.9+i*2.54,128,i==0);
+b+=T(170.6,124.8,1.4,'6581 | 8580',{});
+/* Vorderkante */
+b+=silk(8.4,137.6,52,2.8);for(let i=0;i<20;i++)b+=pad(9.7+i*2.54,139,i==0);
+b+=T(8.4,135.9,1.8,'J4 C64-TASTATUR');
+b+=btn(66,134.4,'RESET')+btn(75,134.4,'RESTORE')+btn(84,134.4,'MENÜ');
+b+=`<rect x="95.4" y="136.8" width="17" height="4.4" fill="#22262b" stroke="#ecebe4" stroke-width=".22"/>`;
+for(let i=0;i<6;i++)b+=pad(97.2+i*2.54,139,i==0);
+b+=T(103.9,135.6,1.6,'J6 SD-KARTE',{a:'middle'});
+b+=`<circle cx="117" cy="139" r="1.1" fill="#3ccf4e"/>`+T(117,136,1.4,'DISK',{a:'middle'});
+b+=T(193,138.8,3.4,'BITFANG 65',{a:'end',w:700})+T(193,141.8,1.5,'Rev B · 6502 · Apple IIe · C64 · 12/2026',{a:'end'});
+document.getElementById('pcb').innerHTML=b;
+
+/* Blockschaltbild */
+const box=(x,y,w,h,t,s,hi)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${hi?'var(--cob)':'var(--pale)'}" stroke="${hi?'var(--cob)':'currentColor'}" stroke-width="1.2"/><text x="${x+w/2}" y="${y+(h<50?17:h/2-3)}" text-anchor="middle" font-weight="600" ${hi?'fill="#fff"':''}>${t}</text><text x="${x+w/2}" y="${y+(h<50?34:h/2+15)}" text-anchor="middle" font-size="13" ${hi?'fill="#e4e9ff"':'opacity=".75"'}>${s}</text>`;
+const ln=(d,a,dash)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" ${a?'marker-end="url(#ar)"':''} ${dash?'stroke-dasharray="5 4"':''}/>`;
+const lb=(x,y,t,an='middle')=>`<text x="${x}" y="${y}" font-size="13" text-anchor="${an}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${t}</text>`;
+let k='';
+k+=box(30,50,170,60,'CPU','NMOS 6502')+box(230,50,150,60,'RAM','128 KB')+box(410,50,150,60,'Flash','ROM-Bänke')+box(590,50,190,60,'2× GAL + Schalter','MMU / PLA-Ersatz');
+k+=`<path d="M30 160H880" stroke="currentColor" stroke-width="5"/>`+lb(30,182,'Adress-/Datenbus 5 V','start');
+for(const x of [115,305,485,685])k+=ln(`M${x} 110V158`);
+k+=box(30,220,140,60,'2× CIA','6526')+box(190,220,140,60,'2× VIA','W65C22N')+box(350,220,140,60,'ACIA','W65C51N')+box(510,220,140,60,'SID','6581/8580')+box(690,220,170,60,'Pegelwandler','3× LVC245, HCT541');
+for(const x of [100,260,420,580,775])k+=ln(`M${x} 162V218`);
+k+=box(910,200,170,110,'RP2350B','Chipsatz',1);
+k+=`<text x="995" y="282" text-anchor="middle" font-size="13" fill="#e4e9ff">Video · Takt · Disks</text><text x="995" y="299" text-anchor="middle" font-size="13" fill="#e4e9ff">Matrix · Menü</text>`;
+k+=ln('M862 250H908',1)+ln('M908 262H862',1)+lb(885,240,'3,3 V');
+k+=ln('M995 198V24H115V48',1,1)+lb(560,18,'Takt · RDY · IRQ · NMI · Reset · Modus an GALs');
+k+=box(30,360,140,60,'Joystick ×2','C64-Tastatur')+ln('M100 282V358',1);
+k+=box(190,360,140,60,'YM2149','Mockingboard')+ln('M260 282V358',1);
+k+=box(350,360,140,60,'MAX232','ESP32-C3 WLAN')+ln('M420 282V358',1);
+k+=box(510,360,200,60,'Mischer TL072','SID + YM + Pico')+ln('M580 282V358',1)+ln('M330 390H508',1);
+k+=box(510,460,200,56,'Cinch L/R','Stereo')+ln('M610 422V458',1);
+k+=ln('M712 380H880V300H908',1)+lb(795,372,'ADC → HDMI-Ton');
+k+=ln('M908 290H895V405H712',1,1)+lb(800,422,'Pico-Ton (PWM)');
+k+=box(910,334,170,44,'HDMI','DVI-Modul')+box(910,386,170,44,'Cinch Bild','PAL')+box(910,438,170,44,'USB-A','Tastatur · Maus · Pad')+box(910,490,170,44,'SD-Karte','Disk II · 1541 · Dateien');
+k+=ln('M995 312V332',1);
+document.getElementById('blk').innerHTML=k;
+
+/* Modi */
+const modes=[
+['Eigener Modus','BASIC mit Grafik, Ton, Maus und SD; konvertierte BASIC-Programme','alle','Bild, Dateien, Tastatur','eigenes, frei','<span class="tag now">Etappe 6</span>'],
+['Apple IIe','Applesoft, ProDOS- und DOS-3.3-Programme, Spiele von .dsk/.po, Mockingboard-Musik, 80 Zeichen','6502, VIA 2 + YM2149, ACIA als Super Serial Card','Video (inkl. Double Hi-Res), Disk II, Tastatur, Lautsprecher, Paddles per Gamepad','eigenes Abbild nötig','<span class="tag">Etappe 7</span>'],
+['C64','BASIC- und Maschinensprache-Programme von .prg/.d64, SID-Musik, Joysticks','6502, SID, 2× CIA','VIC-II, Farb-RAM, 1541, Tastaturmatrix','OpenROMs frei, Original lizenziert','<span class="tag">Etappe 8</span>'],
+['PET','BASIC und Spiele der PET-Reihe','6502, VIA 1','Video 40/80 Zeichen, Tastatur, PIA-Teil','Original lizenziert','<span class="tag">später</span>'],
+['VIC-20','Spiele und Programme des VIC-20','6502, 2× VIA','VIC 6561 mit Ton','Original lizenziert','<span class="tag">später</span>']];
+document.getElementById('modes').innerHTML=modes.map(r=>`<tr><td data-l="Modus"><b>${r[0]}</b></td><td data-l="Was läuft">${r[1]}</td><td data-l="Echte Chips">${r[2]}</td><td data-l="Pico">${r[3]}</td><td data-l="ROM">${r[4]}</td><td data-l="Etappe">${r[5]}</td></tr>`).join('');
+
+/* Speicherkarten */
+const maps=[['Eigener Modus',[['$0000–$BFFF','RAM 48 KB'],['$C000–$C0FF','I/O: Pico, VIA, ACIA, YM'],['$C100–$CFFF','frei'],['$D000–$FFFF','ROM 12 KB: BASIC, Monitor']]],
+['Apple IIe',[['$0000–$BFFF','RAM, Haupt- oder Zusatzbank'],['$C000–$C0FF','Schalter, Tastatur, Lautsprecher, Slot-I/O'],['$C100–$CFFF','Slot-ROMs: 2 Seriell, 4 Mockingboard, 6 Disk II'],['$D000–$FFFF','ROM oder Language-Card-RAM']]],
+['C64',[['$0000–$9FFF','RAM (Port $00/$01 per Latch)'],['$A000–$BFFF','BASIC-ROM oder RAM'],['$D000–$D3FF','VIC-II (Pico)'],['$D400–$D7FF','SID'],['$D800–$DBFF','Farb-RAM (RAM-Bank 2)'],['$DC00 / $DD00','CIA 1 / CIA 2'],['$E000–$FFFF','KERNAL-ROM oder RAM']]]];
+document.getElementById('maps').innerHTML=maps.map(m=>`<h3>${m[0]}</h3><table><tbody>${m[1].map(r=>`<tr><td style="white-space:nowrap;width:9.5em"><code>${r[0]}</code></td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`).join('');
+
+/* Pinbudget */
+const pins=[['Bus (gemultiplext)',12],['Bildausgabe HDMI',8],['Steuerung CPU',5],['Bild Cinch',4],['SD-Karte',4],['Tastaturmatrix',3],['Modus an GALs',2],['Ton-ADC',2],['USB-Host',2],['ESP32-Link',2],['Antwort-Freigabe',1],['Ton-PWM',1]];
+const pt=pins.reduce((a,p)=>a+p[1],0);
+document.getElementById('pins').innerHTML=pins.map(p=>`<div class="bar"><span>${p[0]}</span><i style="width:${p[1]/12*100}%"></i><span>${p[1]}</span></div>`).join('')+`<div class="bar" style="font-weight:700;border-top:1px solid var(--line);padding-top:6px"><span>Belegt</span><span></span><span>${pt}/48</span></div>`;
+
+/* Stückliste */
+const bom=[['Kern (gebraucht)'],
+['CPU','NMOS 6502 (MOS, Rockwell, Synertek)',1,5.00],['Zeitgeber, Joystick, Floppy-Port','6526 CIA',2,6.00],['Soundchip C64','SID 6581/8580 oder ARMSID',1,35.00],['Soundchip Mockingboard','YM2149F, DIP-40',1,4.50],
+['Kern (neu)'],
+['Ein-/Ausgabe, Timer','W65C22N6TPG-14',2,9.00],['Seriell','W65C51N6TPG-14',1,8.00],['SRAM 128 KB','AS6C1008-55PCN',1,4.20],['Flash 128 KB','SST39SF010A-70-4C-PHE',1,2.40],
+['Fertigmodule'],
+['Chipsatz: Video, Takt, Disks','RP2350B-Board, alle 48 GPIOs',1,8.00],['HDMI-Buchse mit Platine','DVI-Breakout, z. B. Adafruit 4984',1,6.00],['WLAN-Modem','ESP32-C3 SuperMini',1,3.00],['SD-Kartenleser','microSD-Breakout 3,3 V',1,1.00],
+['Logik, Takt, Ton'],
+['Speicherumschaltung','ATF22V10C-7PX (GAL)',2,2.00],['Schaltregister','74HC259',2,.50],['6510-Port','74HC574',1,.50],['Pegelwandler 5 → 3,3 V','SN74LVC245AN',3,.90],['Antwort 3,3 → 5 V','74HCT541',1,.60],['Tastaturmatrix','74HCT595',1,.50],['Open-Collector-Treiber','SN7407N',2,.60],['Taktpuffer, Reset, Glue','74HCT04, 74HC14, 74HC00',3,.45],['Reset-Baustein','DS1813-5',1,1.40],['Quarz ACIA','1,8432 MHz HC-49',1,.50],['RS-232-Treiber','MAX232N',1,.90],['Tonmischer','TL072CP',1,.60],['12/9 V für SID','MC34063 + Spule + Diode',1,2.00],
+['Anschlüsse'],
+['Strombuchse','USB-B, THT',1,.60],['USB-Host','USB-A, THT',1,.60],['Seriell','DB9 Stecker, gewinkelt',1,1.00],['Joystick-Ports','DB9 Stecker, gewinkelt',2,1.00],['Bild und Ton','AV-Buchse 3-fach gestapelt',1,1.50],['C64-Tastatur','Stiftleiste 1×20',1,.50],['Schalter, 3 Taster, 2 LEDs','THT',1,1.50],['Stift- und Buchsenleisten','Module, Jumper',1,3.50],
+['Passiv und Fassungen'],
+['IC-Fassungen','7×40, 2×32, 28, 2×24, 4×20, 4×16, 5×14, 2×8',1,7.00],['Kondensatoren, Widerstände, Polyfuse 2 A','100 nF, Elkos, Mischer-Netz',1,5.00]];
+const eur=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+let sum=0;
+const rows=bom.map(r=>{if(r.length==1)return `<tr class="grp"><td colspan="4">${r[0]}</td></tr>`;const t=r[2]*r[3];sum+=t;return `<tr><td data-l="Teil">${r[0]}</td><td data-l="Typ">${r[1]}</td><td data-l="Anzahl" class="n">${r[2]}</td><td data-l="ca. €" class="n">${eur(t)}</td></tr>`});
+const extra=(a,b2,c)=>`<tr><td data-l="Teil">${a}</td><td data-l="Typ">${b2}</td><td data-l="Anzahl" class="n">1</td><td data-l="ca. €" class="n">${eur(c)}</td></tr>`;
+const pcbc=38;
+rows.push(`<tr class="sum"><td data-l="">Bauteile pro Gerät</td><td data-l=""></td><td data-l=""></td><td data-l="ca. €" class="n">${eur(sum)}</td></tr>`);
+rows.push(extra('Platinen, 5 Stück','JLCPCB, 200 × 145 mm, 2 Lagen, inkl. Versand und Zoll',pcbc));
+rows.push(extra('Gehäuse','3D-Druck, Filament',5));
+rows.push(`<tr class="sum"><td data-l="">Erstes Gerät gesamt</td><td data-l=""></td><td data-l=""></td><td data-l="ca. €" class="n">${eur(sum+pcbc+5)}</td></tr>`);
+rows.push(extra('Werkzeug: Programmer','XGecu T48 (Flash und GALs), einmalig',50));
+document.getElementById('bom').innerHTML=rows.join('');
+document.getElementById('kTot').textContent=Math.round(sum)+' €';
+}
+</script>
+</body>
+</html>

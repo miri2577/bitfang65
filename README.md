@@ -1,0 +1,44 @@
+# Bitfang 65
+
+Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte Commodore-Chips (SID, 2× CIA), ein Yamaha YM2149 – und ein RP2350B als „Chipsatz“, der nachbildet, was es nicht mehr zu kaufen gibt.
+
+**Ziel:** möglichst viele 8-Bit-Programme auf einem Gerät – eigenes BASIC, Apple IIe und C64, später PET und VIC-20.
+
+> Stand: **Konzept freigegeben (Dezember 2026)**. Als Nächstes folgt der Schaltplan in KiCad 9.
+
+## Eckdaten
+
+| | |
+|---|---|
+| CPU | NMOS 6502, 0,985 / 1,023 / 2 MHz (vom Pico erzeugt) |
+| Speicher | 128 KB SRAM (AS6C1008), 128 KB Flash mit ROM-Bänken (SST39SF010A) |
+| Modi | eigener Modus mit MS BASIC 1.1, Apple IIe, C64; PET und VIC-20 später |
+| Bild | HDMI (DVI-Modul) und Cinch PAL, erzeugt vom RP2350B |
+| Ton | SID 6581/8580 (oder ARMSID), YM2149 als Mockingboard, Pico-PWM; Mischung auf Cinch L/R und über HDMI |
+| Ein-/Ausgabe | 2× CIA 6526, 2× W65C22, W65C51 (RS-232 + WLAN-Modem über ESP32-C3) |
+| Eingabe | USB-Tastatur/-Maus/-Gamepad, 2 Joystick-Ports (Atari-Standard), Stecker für Original-C64-Tastatur |
+| Speicher extern | SD-Karte am Pico: Disk II / ProDOS (Apple), 1541 (C64), Dateien (eigener Modus) |
+| Logik | 2× ATF22V10C (MMU/PLA-Ersatz), 74HC259, 74LVC245/74HCT541 als Pegelwandler |
+| Platine | 200 × 145 mm, 2 Lagen, Durchsteckteile, 3D-Druck-Gehäuse |
+| Kosten | ca. 148 € Bauteile pro Gerät, ca. 38 € für 5 Platinen, Programmer XGecu T48 einmalig ca. 50 € |
+
+## Inhalt
+
+- [`konzept/index.html`](konzept/index.html) – das vollständige Konzept mit Platinenbild, Blockschaltbild, Speicherkarten, Pin-Budget, Stückliste, Bauplan und Risiken. Im Browser öffnen.
+
+## Bauplan
+
+1. ✓ Konzept
+2. Schaltplan in KiCad 9
+3. Emulator und eigenes ROM
+4. Pico-Grundfirmware (Video, USB, SD, Menü)
+5. Layout und Bestellung
+6. Bestücken, eigener Modus
+7. Apple-IIe-Modus
+8. C64-Modus (VIC-II-Nachbildung)
+9. Gehäuse
+10. Später: HDMI-Ton, PET, VIC-20, WLAN-Download, BASIC-Konverter
+
+## ROMs
+
+Dieses Repository enthält **keine** urheberrechtlich geschützten ROM-Abbilder. Für den C64-Modus gibt es die freien OpenROMs des MEGA65-Projekts oder lizenzierte Original-ROMs (z. B. C64 Forever). Für den Apple-IIe-Modus wird ein Abbild aus einem eigenen Gerät benötigt.
