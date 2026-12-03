@@ -18,3 +18,11 @@ roms/
 build/
 *.o
 __pycache__/
+
+# KiCad-Arbeitsdateien
+*.kicad_prl
+fp-info-cache
+hardware/erc.rpt
+# Herstellerunterlagen (fremde Lizenz)
+vendor/
+__pycache__/

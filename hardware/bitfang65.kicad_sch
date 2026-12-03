@@ -1,0 +1,272 @@
+(kicad_sch
+	(version 20250114)
+	(generator "bitfang65_schgen")
+	(generator_version "9.0")
+	(uuid "d9030ca9-3ca6-55f4-9213-fedbfba03ed4")
+	(paper "A4")
+	(title_block
+		(title "Bitfang 65 – Übersicht")
+		(date "2026-12-03")
+		(rev "C")
+		(company "github.com/miri2577/bitfang65")
+		(comment 1 "Erzeugt mit tools/schgen aus design.py – nicht von Hand ändern")
+	)
+	(lib_symbols)
+	(sheet
+		(at 25.4 40.64)
+		(size 50.8 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3d599d3f-1c44-551e-83d0-d5d4ea4c2a97")
+		(property "Sheetname" "CPU, CPLD, Speicher"
+			(at 25.4 39.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "cpu.kicad_sch"
+			(at 25.4 61.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bitfang65"
+				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 86.36 40.64)
+		(size 50.8 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "932b8641-6106-5f76-acfa-792d8fb1bcb8")
+		(property "Sheetname" "Chipsatz RP2350B"
+			(at 86.36 39.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pico.kicad_sch"
+			(at 86.36 61.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bitfang65"
+				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 147.32 40.64)
+		(size 50.8 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5c616eaa-ca77-5c0b-b4b7-63190682550f")
+		(property "Sheetname" "Ein-/Ausgabe"
+			(at 147.32 39.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "io.kicad_sch"
+			(at 147.32 61.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bitfang65"
+				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 40.64)
+		(size 50.8 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0ef7d37d-4744-54fe-a759-41a27fe39f3d")
+		(property "Sheetname" "Ton"
+			(at 208.28 39.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ton.kicad_sch"
+			(at 208.28 61.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bitfang65"
+				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 71.12)
+		(size 50.8 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "56ca7608-5929-5c1b-b8ed-7a976a414236")
+		(property "Sheetname" "Bild, SD, USB"
+			(at 25.4 70.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "bild.kicad_sch"
+			(at 25.4 92.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bitfang65"
+				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 86.36 71.12)
+		(size 50.8 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "238428e4-4769-5c7a-8f78-3d2935d7b521")
+		(property "Sheetname" "Versorgung, Erweiterung"
+			(at 86.36 70.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "strom.kicad_sch"
+			(at 86.36 92.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "bitfang65"
+				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

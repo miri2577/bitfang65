@@ -11,27 +11,31 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 | | |
 |---|---|
 | CPU | NMOS 6502, 0,985 / 1,023 / 2 MHz (vom Pico erzeugt) |
-| Speicher | 512 KB SRAM (AS6C4008), 512 KB Flash mit ROM-Bänken (SST39SF040); 128-KB-Typen passen per Jumper |
+| Speicher | 512 KB SRAM (AS6C4008), 512 KB Flash mit ROM-Bänken (SST39SF040); 128-KB-Typen passen (RAM per Jumper) |
 | Modi | eigener Modus mit MS BASIC 1.1, Apple IIe, C64; PET und VIC-20 später |
-| Bild | HDMI (DVI-Modul) und Cinch PAL, erzeugt vom RP2350B |
+| Chipsatz | WeAct Studio RP2350B Core (48 GPIO): Takt, Video, Disk II/1541, USB-Host, Menü |
+| Bild | HDMI (Adafruit DVI Breakout) und Cinch PAL, erzeugt vom RP2350B |
 | Ton | YM2149 als Mockingboard, Pico-PWM; zwei SID-Fassungen zum Nachrüsten (6581/8580/ARMSID/SwinSID/FPGASID, SID 2 als Stereo-SID); Mischung auf Cinch L/R und über HDMI |
 | Ein-/Ausgabe | 2× CIA 6526, 2× W65C22, W65C51 (RS-232 + WLAN-Modem über ESP32-C3) |
 | Eingabe | USB-Tastatur/-Maus/-Gamepad, 2 Joystick-Ports (Atari-Standard), Stecker für Original-C64-Tastatur |
 | Speicher extern | SD-Karte am Pico: Disk II / ProDOS (Apple), 1541 (C64), Dateien (eigener Modus) |
-| Logik | 2× ATF22V10C (MMU/PLA-Ersatz), 74HC259, 74LVC245/74HCT541 als Pegelwandler |
+| Logik | CPLD ATF1508AS (MMU/PLA-Ersatz, Chip-Selects), 3× 74LVC245 als Pegelwandler |
 | Platine | 220 × 150 mm, 4 Lagen, Durchsteckteile, alle Chips gesockelt, 3D-Druck-Gehäuse |
 | Reserven | Erweiterungsport 2×25 (kompletter Bus, 5/3,3/12 V), MCP23017 mit 16 Zusatzpins am Pico, 3-A-Versorgung |
-| Kosten | ca. 127 € Bauteile pro Gerät ohne SID, ca. 60 € für 5 Platinen, je SID ca. 35 €, Programmer XGecu T48 einmalig ca. 50 € |
+| Kosten | ca. 131 € Bauteile pro Gerät ohne SID, ca. 60 € für 5 Platinen, je SID ca. 35 €, Programmer XGecu T48 einmalig ca. 50 € |
 
 ## Inhalt
 
 - **Konzept online:** https://miri2577.github.io/bitfang65/ – Platinenbild, Blockschaltbild, Speicherkarten, Pin-Budget, Stückliste, Bauplan und Risiken.
 - [`konzept/index.html`](konzept/index.html) – dieselbe Seite als Datei.
+- [`hardware/bitfang65-schaltplan.pdf`](hardware/bitfang65-schaltplan.pdf) – Schaltplan (KiCad 10, 6 Blätter), Projekt in [`hardware/`](hardware/).
+- [`docs/schaltung.md`](docs/schaltung.md) – jede Verbindungsentscheidung mit Begründung, Pinbelegungen, bekannte ERC-Meldungen.
+- [`tools/schgen/`](tools/schgen/) – Generator: Der Schaltplan entsteht aus `design.py` (`python -I tools/schgen/gen.py hardware`).
 
 ## Bauplan
 
 1. ✓ Konzept
-2. Schaltplan in KiCad 9
+2. ◐ Schaltplan in KiCad 10 (erzeugt, ERC sauber; offen: CPLD-Logik, Timing-Rechnung)
 3. Emulator und eigenes ROM
 4. Pico-Grundfirmware (Video, USB, SD, Menü)
 5. Layout und Bestellung

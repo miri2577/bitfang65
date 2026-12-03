@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "bitfang65")(type "KiCad")(uri "${KIPRJMOD}/bitfang65.kicad_sym")(options "")(descr "Bitfang 65"))
+)
