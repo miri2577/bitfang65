@@ -1,6 +1,6 @@
 # Bitfang 65
 
-Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte Commodore-Chips (SID, 2× CIA), ein Yamaha YM2149 – und ein RP2350B als „Chipsatz“, der nachbildet, was es nicht mehr zu kaufen gibt.
+Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte Commodore-Chips (2× CIA, SID nachrüstbar), ein Yamaha YM2149 – und ein RP2350B als „Chipsatz“, der nachbildet, was es nicht mehr zu kaufen gibt.
 
 **Ziel:** möglichst viele 8-Bit-Programme auf einem Gerät – eigenes BASIC, Apple IIe und C64, später PET und VIC-20.
 
@@ -11,16 +11,17 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 | | |
 |---|---|
 | CPU | NMOS 6502, 0,985 / 1,023 / 2 MHz (vom Pico erzeugt) |
-| Speicher | 128 KB SRAM (AS6C1008), 128 KB Flash mit ROM-Bänken (SST39SF010A) |
+| Speicher | 512 KB SRAM (AS6C4008), 512 KB Flash mit ROM-Bänken (SST39SF040); 128-KB-Typen passen per Jumper |
 | Modi | eigener Modus mit MS BASIC 1.1, Apple IIe, C64; PET und VIC-20 später |
 | Bild | HDMI (DVI-Modul) und Cinch PAL, erzeugt vom RP2350B |
-| Ton | SID 6581/8580 (oder ARMSID), YM2149 als Mockingboard, Pico-PWM; Mischung auf Cinch L/R und über HDMI |
+| Ton | YM2149 als Mockingboard, Pico-PWM; zwei SID-Fassungen zum Nachrüsten (6581/8580/ARMSID/SwinSID/FPGASID, SID 2 als Stereo-SID); Mischung auf Cinch L/R und über HDMI |
 | Ein-/Ausgabe | 2× CIA 6526, 2× W65C22, W65C51 (RS-232 + WLAN-Modem über ESP32-C3) |
 | Eingabe | USB-Tastatur/-Maus/-Gamepad, 2 Joystick-Ports (Atari-Standard), Stecker für Original-C64-Tastatur |
 | Speicher extern | SD-Karte am Pico: Disk II / ProDOS (Apple), 1541 (C64), Dateien (eigener Modus) |
 | Logik | 2× ATF22V10C (MMU/PLA-Ersatz), 74HC259, 74LVC245/74HCT541 als Pegelwandler |
-| Platine | 200 × 145 mm, 2 Lagen, Durchsteckteile, 3D-Druck-Gehäuse |
-| Kosten | ca. 148 € Bauteile pro Gerät, ca. 38 € für 5 Platinen, Programmer XGecu T48 einmalig ca. 50 € |
+| Platine | 220 × 150 mm, 4 Lagen, Durchsteckteile, alle Chips gesockelt, 3D-Druck-Gehäuse |
+| Reserven | Erweiterungsport 2×25 (kompletter Bus, 5/3,3/12 V), MCP23017 mit 16 Zusatzpins am Pico, 3-A-Versorgung |
+| Kosten | ca. 127 € Bauteile pro Gerät ohne SID, ca. 60 € für 5 Platinen, je SID ca. 35 €, Programmer XGecu T48 einmalig ca. 50 € |
 
 ## Inhalt
 
