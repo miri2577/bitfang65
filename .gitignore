@@ -26,3 +26,4 @@ hardware/erc.rpt
 # Herstellerunterlagen (fremde Lizenz)
 vendor/
 __pycache__/
+hardware/cpld/*.vvp

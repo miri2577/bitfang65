@@ -113,11 +113,13 @@ R('3k3', '/NMI', '+5V')
 R('4k7', 'SO', '+5V')
 R('4k7', '/RESET', '+5V')
 
-# 74HCT04: Takt und Pegelanpassung ESP → ACIA
-P('U21', '74xx:74HCT04', '74HCT04', {1: '/PHI0_OUT', 2: 'PHI0', 3: 'PHI2', 4: '/PHI2', 5: '/PHI2', 6: 'PHI2B',
+# 74ACT04: Takt (schnell: PHI2B höchstens ~20 ns hinter PHI2, siehe docs/timing.md) und Pegel ESP → ACIA
+P('U21', '74xx:74HCT04', '74ACT04', {1: '/PHI0_OUT', 2: 'PHI0_DRV', 3: 'PHI2', 4: '/PHI2', 5: '/PHI2', 6: 'PHI2B_DRV',
                                        9: 'ESP_TX', 8: '/ESP_TX', 11: '/ESP_TX', 10: 'ESP_TX5', 13: 'GND', 12: None,
                                        7: 'GND', 14: '+5V'}, FP['DIP14'])
 dec()
+R('33', 'PHI0_DRV', 'PHI0')      # Serienwiderstände gegen Überschwingen der ACT-Flanken
+R('33', 'PHI2B_DRV', 'PHI2B')
 
 P('U25', 'bitfang65:DS1813', 'DS1813-5', {2: '+5V', 3: 'GND', 1: '/RESET'})
 P('SW', 'Switch:SW_Push', 'RESET', {1: '/RESET', 2: 'GND'}, 'Button_Switch_THT:SW_PUSH_6mm')
@@ -127,7 +129,7 @@ cpld = {3: '+5V', 43: '+5V'}
 cpld.update({p: '+5V' for p in (13, 26, 38, 53, 66, 78)})
 cpld.update({p: 'GND' for p in (7, 19, 32, 42, 47, 59, 72, 82)})
 cpld.update({14: 'CPLD_TDI', 23: 'CPLD_TMS', 62: 'CPLD_TCK', 71: 'CPLD_TDO'})
-cpld.update({83: 'PHI2B', 2: '/PHI2', 1: '/RESET', 84: '/INH'})
+cpld.update({83: 'PHI2B', 2: '/PHI0_OUT', 1: '/RESET', 84: '/INH'})   # GCLK2: Takt endet vor PHI2
 io = [4, 5, 6, 8, 9, 10, 11, 12, 15, 16, 17, 18, 20, 21, 22, 24, 25, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 39,
       40, 41, 44, 45, 46, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 60, 61, 63, 64, 65, 67, 68, 69, 70, 73, 74, 75,
       76, 77, 79, 80, 81]

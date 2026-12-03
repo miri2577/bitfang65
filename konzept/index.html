@@ -282,7 +282,7 @@ b+=dip(61,102,40,true,false,'U10','YM2149F','SOUND · 3 STIMMEN');
 for(const y of [45,66,87,108])b+=cap(57.2,y);
 b+=dip(5,124,14,false,false,'U19','SN7407N','MATRIX');
 b+=dip(26,124,14,false,false,'U20','SN7407N','IRQ · NMI · RDY');
-b+=dip(47,124,14,false,false,'U21','74HCT04','TAKT');
+b+=dip(47,124,14,false,false,'U21','74ACT04','TAKT');
 b+=dip(68,124,14,false,false,'U22','74HC4066','PADDLES');
 b+=dip(89,124,16,false,false,'U18','74HCT595','TASTATUR');
 /* CPLD in PLCC-84-Fassung */
@@ -373,7 +373,7 @@ const bom=[['Kern (gebraucht)'],
 ['Fertigmodule'],
 ['Chipsatz: Video, Takt, Disks','WeAct Studio RP2350B Core',1,8.00],['HDMI-Buchse mit Platine','DVI-Breakout, z. B. Adafruit 4984',1,6.00],['WLAN-Modem','ESP32-C3 SuperMini',1,3.00],['SD-Kartenleser','microSD-Breakout 3,3 V',1,1.00],['Pin-Erweiterung','MCP23017, DIP-28',1,1.50],
 ['Logik, Takt, Ton'],
-['Speicherumschaltung, Chip-Selects','ATF1508AS-10JU84 (CPLD, PLCC-84)',1,9.00],['Pegelwandler 5 → 3,3 V','SN74LVC245AN',3,.90],['Paddle-Umschalter','74HC4066',1,.50],['Tastaturmatrix','74HCT595',1,.50],['Open-Collector-Treiber','SN7407N',2,.60],['Taktpuffer, Pegel ESP → ACIA','74HCT04',1,.45],['Reset-Baustein','DS1813-5',1,1.40],['Takt ACIA','Oszillator 1,8432 MHz, DIP-8',1,1.20],['RS-232-Treiber','MAX232N',1,.90],['Tonmischer','TL072CP',1,.60],['12/9 V für SID','MC34063 + Spule + Diode',1,2.00],
+['Speicherumschaltung, Chip-Selects','ATF1508AS-10JU84 (CPLD, PLCC-84)',1,9.00],['Pegelwandler 5 → 3,3 V','SN74LVC245AN',3,.90],['Paddle-Umschalter','74HC4066',1,.50],['Tastaturmatrix','74HCT595',1,.50],['Open-Collector-Treiber','SN7407N',2,.60],['Taktpuffer, Pegel ESP → ACIA','74ACT04 (schnell)',1,.60],['Reset-Baustein','DS1813-5',1,1.40],['Takt ACIA','Oszillator 1,8432 MHz, DIP-8',1,1.20],['RS-232-Treiber','MAX232N',1,.90],['Tonmischer','TL072CP',1,.60],['12/9 V für SID','MC34063 + Spule + Diode',1,2.00],
 ['Anschlüsse'],
 ['Strombuchse','USB-B, THT',1,.60],['USB-Host','USB-A, THT',1,.60],['Seriell','DB9 Stecker, gewinkelt',1,1.00],['Joystick-Ports','DB9 Stecker, gewinkelt',2,1.00],['Bild und Ton','AV-Buchse 3-fach gestapelt',1,1.50],['C64-Tastatur','Stiftleiste 1×20',1,.50],['Schalter, 3 Taster, 2 LEDs','THT',1,1.50],['Stift- und Buchsenleisten','Module, Jumper',1,4.50],['Erweiterungsport','Stiftleiste 2×25',1,1.00],
 ['Passiv und Fassungen'],

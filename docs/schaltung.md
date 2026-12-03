@@ -20,8 +20,9 @@ Stand: Etappe 2, 3.12.2026. Punkte mit **[prüfen]** werden vor der Fertigung am
 
 ## 2. Takt und Reset
 
-- Der Pico erzeugt den CPU-Takt per PIO an **GP9**, invertiert. Ein Gatter des 74HCT04 macht daraus `PHI0` für den 6502 (Pin 37). Die Frequenz hängt vom Modus ab: 0,985 MHz (C64 PAL), 1,023 MHz (Apple), 1,0 MHz (eigener Modus), Turbo 2 MHz nur im eigenen Modus.
-- 6502 `PHI2` (Pin 39) → zwei 74HCT04-Gatter → `PHI2B`. `PHI2B` versorgt CIAs, VIAs, ACIA, SIDs, CPLD, YM2149-CLOCK und den Erweiterungsport. `/PHI2` (Zwischenstufe) geht zusätzlich an den CPLD.
+- Der Pico erzeugt den CPU-Takt per PIO an **GP9**, invertiert. Ein Gatter des 74ACT04 (U21) macht daraus `PHI0` (33 Ω in Serie) für den 6502 (Pin 37). Die Frequenz hängt vom Modus ab: 0,985 MHz (C64 PAL), 1,023 MHz (Apple), 1,0 MHz (eigener Modus), Turbo 2 MHz nur im eigenen Modus.
+- 6502 `PHI2` (Pin 39) → zwei 74ACT04-Gatter → 33 Ω → `PHI2B`. Ein 74HCT04 wäre zu langsam: `PHI2B` muss 0–20 ns nach PHI2 fallen (siehe `docs/timing.md`). `PHI2B` versorgt CIAs, VIAs, ACIA, SIDs, CPLD, YM2149-CLOCK und den Erweiterungsport.
+- `/PHI0_OUT` geht zusätzlich direkt an den CPLD (GCLK2): Er beendet dort Schreibimpulse und übernimmt die Register etwa 40 ns vor dem Ende von PHI2 (siehe `docs/timing.md`).
 - Für Turbo **6502A oder 6502B** kaufen. CIAs und SIDs werden im Turbo vom CPLD nicht angesprochen.
 - `/RESET`: DS1813-5 (Open Drain, 4,7 kΩ Pull-up, entprellt die RESET-Taste) plus SN7407-Kanal, gesteuert vom MCP23017 GPA4. Geht an 6502, CIAs, VIAs, ACIA, SIDs, YM2149 (über VIA2 PB2 zusätzlich), CPLD, Erweiterungsport.
 - `/IRQ` wird verdrahtet-ODER zusammengeführt, mit 3,3 kΩ Pull-up. Quellen: CIA1 /IRQ, VIA1 /IRQ, VIA2 /IRQ, ACIA /IRQ, SN7407 (Pico GP26), Erweiterungsport.
@@ -86,7 +87,7 @@ Modus-Codes: 0 eigen, 1 Apple IIe, 2 C64, 3 PET, 4 VIC-20, 5–7 frei.
 ## 4. CPLD ATF1508AS-10JU84 (PLCC-84, 5 V)
 
 - JTAG: TDI 14, TMS 23, TCK 62, TDO 71 (bestätigt durch das KiCad-Symbol). Zusätzlich ein 10-poliger JTAG-Stecker J13 (Altera-Belegung) für einen externen Programmer als Rückfallebene.
-- Eingänge (31): A0–A15, R/W, PHI2B, /PHI2, /INH, /RESET, MODE0–2, D0–D2 (C64-Port $01, Flash-Schreibfreigabe), SID2_ADR0–1, frei 1.
+- Eingänge (31): A0–A15, R/W, PHI2B, /PHI0_OUT, /INH, /RESET, MODE0–2, D0–D2 (C64-Port $01, Flash-Schreibfreigabe), SID2_ADR0–1, frei 1.
 - Ausgänge (25): RAM /CE /OE /WE A16–A18; Flash /CE /OE /WE A14–A18; /CS für CIA1, CIA2, VIA1, VIA2, ACIA, SID1, SID2; /EXP0–3.
 - Belegt: 4 Eingangspins + 54 von 60 freien I/O, 6 bleiben Reserve. Die Pinzuordnung im Schaltplan ist vorläufig
   und wird beim Routen (Etappe 3) an die Lage angepasst.
@@ -112,7 +113,7 @@ Modus-Codes: 0 eigen, 1 Apple IIe, 2 C64, 3 PET, 4 VIC-20, 5–7 frei.
 | YM2149F (U10) | über VIA2 | BC2 an `+5V`, A8 an `+5V`, /A9 an GND, SEL offen (kein Teiler), CLOCK = PHI2B; Kanäle A/B/C mit je 1 kΩ nach GND |
 
 - CIA-Pins CNT und SP bekommen 3,3 kΩ Pull-ups wie beim C64.
-- Seriell: Die ACIA TxD geht an MAX232 T1IN und über einen 2,2k/3,3k-Teiler an den ESP RX. RxD wählt Jumper JP10 zwischen MAX232 R1OUT und ESP TX; der ESP-Weg läuft über zwei 74HCT04-Gatter, damit 3,3 V als 5-V-Pegel ankommen. /CTS kommt von MAX232 R2OUT oder per Jumper JP11 von GND.
+- Seriell: Die ACIA TxD geht an MAX232 T1IN und über einen 2,2k/3,3k-Teiler an den ESP RX. RxD wählt Jumper JP10 zwischen MAX232 R1OUT und ESP TX; der ESP-Weg läuft über zwei 74ACT04-Gatter, damit 3,3 V als 5-V-Pegel ankommen. /CTS kommt von MAX232 R2OUT oder per Jumper JP11 von GND.
 
 ## 7. Tastatur, Joysticks, Paddles
 

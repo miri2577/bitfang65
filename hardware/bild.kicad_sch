@@ -1696,8 +1696,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "68c47e40-550e-52bb-96a3-b51f368efd67")
-		(property "Reference" "R51"
+		(uuid "657ef07c-adbe-5dfe-b740-5ea97303eeea")
+		(property "Reference" "R53"
 			(at 30.48 48.26 0)
 			(effects
 				(font
@@ -1743,15 +1743,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "fb94f3f5-b25f-59bc-b562-94073d70119c")
+			(uuid "fd8f29fc-846a-5218-a5f3-e06c1b7366a5")
 		)
 		(pin "2"
-			(uuid "bd8ab5f6-0b53-5bf4-a066-a0924861a26f")
+			(uuid "61a8b64c-a4c1-56c1-86eb-69b3d460aad2")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R51")
+					(reference "R53")
 					(unit 1)
 				)
 			)
@@ -1766,7 +1766,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2ff452d3-70ba-5a03-896c-17fc2aeaaaa8")
+		(uuid "dced7e8f-37f9-55cd-a179-ee7d1951076c")
 	)
 	(global_label "HSTX_CKP"
 		(shape passive)
@@ -1778,7 +1778,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e347533b-1eb0-5601-953d-aaad77365a53")
+		(uuid "252a008b-c8ed-5c1b-a4ba-65fe64a41751")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.48 46.99 90)
 			(effects
@@ -1798,7 +1798,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b14c2bde-6295-50f1-8034-0247bd2188ac")
+		(uuid "70a999d1-3e1a-56f6-9c34-527342e5075d")
 	)
 	(label "DVI_CKP"
 		(at 30.48 59.69 270)
@@ -1809,7 +1809,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "769cc96e-b88d-5d64-94fe-d66fb449d0c1")
+		(uuid "57e7efc4-1ead-5054-9348-71b40a82b152")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1819,8 +1819,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "abb641fa-8c25-5f1b-9213-781064ed155b")
-		(property "Reference" "R52"
+		(uuid "eee4058a-324f-56ee-8292-c81435f6d808")
+		(property "Reference" "R54"
 			(at 48.26 48.26 0)
 			(effects
 				(font
@@ -1866,15 +1866,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5599e275-b894-5fc2-8194-19a5fbef40c7")
+			(uuid "b1a1dd22-463f-5218-84ca-fd77b5392813")
 		)
 		(pin "2"
-			(uuid "5e46e708-b4e4-5297-abf7-f591bcbfb4c6")
+			(uuid "4ffbf238-cdcf-5035-9c9a-5670f449d468")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R52")
+					(reference "R54")
 					(unit 1)
 				)
 			)
@@ -1889,7 +1889,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e3bd584b-c759-5fb0-8446-58abed1db224")
+		(uuid "c5194c5d-aa10-54a6-972e-6c9b2dab2c5a")
 	)
 	(global_label "HSTX_CKN"
 		(shape passive)
@@ -1901,7 +1901,7 @@
 			)
 			(justify left)
 		)
-		(uuid "48d7f9dc-4785-5cdc-a4ba-e4fae2a96755")
+		(uuid "bec15662-e9af-5994-a9a5-30e4402058f0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 48.26 46.99 90)
 			(effects
@@ -1921,7 +1921,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "209c11a8-1995-5adb-b6c3-eb50d5910bec")
+		(uuid "4170bbf3-e193-57b5-ac32-211fb49468e8")
 	)
 	(label "DVI_CKN"
 		(at 48.26 59.69 270)
@@ -1932,7 +1932,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7a7f7115-4ed7-5e0b-87df-2a4745c2615a")
+		(uuid "76f329a2-c5a2-54ad-bde4-770ed8679607")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1942,8 +1942,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "657ef07c-adbe-5dfe-b740-5ea97303eeea")
-		(property "Reference" "R53"
+		(uuid "ad7bfb1b-c0c5-5aeb-b6d7-cf4f749475ae")
+		(property "Reference" "R55"
 			(at 66.04 48.26 0)
 			(effects
 				(font
@@ -1989,15 +1989,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "fd8f29fc-846a-5218-a5f3-e06c1b7366a5")
+			(uuid "cfa26330-76ce-5aea-ac84-a3e9285801a9")
 		)
 		(pin "2"
-			(uuid "61a8b64c-a4c1-56c1-86eb-69b3d460aad2")
+			(uuid "ec13bbac-858b-57f1-a7be-2711554f63d6")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R53")
+					(reference "R55")
 					(unit 1)
 				)
 			)
@@ -2012,7 +2012,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dced7e8f-37f9-55cd-a179-ee7d1951076c")
+		(uuid "37af28b5-a172-5326-8881-8f3d3ab89271")
 	)
 	(global_label "HSTX_D0P"
 		(shape passive)
@@ -2024,7 +2024,7 @@
 			)
 			(justify left)
 		)
-		(uuid "252a008b-c8ed-5c1b-a4ba-65fe64a41751")
+		(uuid "e30f2769-c6eb-5752-80d5-2889ee023e84")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.04 46.99 90)
 			(effects
@@ -2044,7 +2044,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "70a999d1-3e1a-56f6-9c34-527342e5075d")
+		(uuid "274b72d9-2643-5e0b-82f3-a6100d9a53f4")
 	)
 	(label "DVI_D0P"
 		(at 66.04 59.69 270)
@@ -2055,7 +2055,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "57e7efc4-1ead-5054-9348-71b40a82b152")
+		(uuid "a5f81c4f-5be1-56c6-955c-2b602294cd56")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2065,8 +2065,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "eee4058a-324f-56ee-8292-c81435f6d808")
-		(property "Reference" "R54"
+		(uuid "455d670c-bef4-509f-95eb-983c87cd6869")
+		(property "Reference" "R56"
 			(at 83.82 48.26 0)
 			(effects
 				(font
@@ -2112,15 +2112,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "b1a1dd22-463f-5218-84ca-fd77b5392813")
+			(uuid "8a21fd07-3e2c-51a3-9fcf-9d783796b037")
 		)
 		(pin "2"
-			(uuid "4ffbf238-cdcf-5035-9c9a-5670f449d468")
+			(uuid "93be259e-9d9c-55f8-bfe2-70e1b1b67f05")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R54")
+					(reference "R56")
 					(unit 1)
 				)
 			)
@@ -2135,7 +2135,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c5194c5d-aa10-54a6-972e-6c9b2dab2c5a")
+		(uuid "755a6eb0-99de-5e47-9f98-17fa3ff3d062")
 	)
 	(global_label "HSTX_D0N"
 		(shape passive)
@@ -2147,7 +2147,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bec15662-e9af-5994-a9a5-30e4402058f0")
+		(uuid "6a09cfd0-891a-5619-99dc-7d1cf3b2c4d5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 83.82 46.99 90)
 			(effects
@@ -2167,7 +2167,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4170bbf3-e193-57b5-ac32-211fb49468e8")
+		(uuid "a61bfb47-5aba-508f-9fce-6de9a7453bb0")
 	)
 	(label "DVI_D0N"
 		(at 83.82 59.69 270)
@@ -2178,7 +2178,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "76f329a2-c5a2-54ad-bde4-770ed8679607")
+		(uuid "26bdcd59-b95b-575b-9276-0ec62fd441a2")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2188,8 +2188,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ad7bfb1b-c0c5-5aeb-b6d7-cf4f749475ae")
-		(property "Reference" "R55"
+		(uuid "c4823a89-248e-5dee-8e61-b1035ebfad22")
+		(property "Reference" "R57"
 			(at 101.6 48.26 0)
 			(effects
 				(font
@@ -2235,15 +2235,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "cfa26330-76ce-5aea-ac84-a3e9285801a9")
+			(uuid "b9d44887-4b5c-5c69-98e2-a3337f376fe4")
 		)
 		(pin "2"
-			(uuid "ec13bbac-858b-57f1-a7be-2711554f63d6")
+			(uuid "10582e08-12db-5cab-9780-56c40c5bc16b")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R55")
+					(reference "R57")
 					(unit 1)
 				)
 			)
@@ -2258,7 +2258,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "37af28b5-a172-5326-8881-8f3d3ab89271")
+		(uuid "4e9d7ab5-fff0-58ac-a061-7344ee48add7")
 	)
 	(global_label "HSTX_D1P"
 		(shape passive)
@@ -2270,7 +2270,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e30f2769-c6eb-5752-80d5-2889ee023e84")
+		(uuid "b462e384-3b53-502d-93b9-81761243976c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 101.6 46.99 90)
 			(effects
@@ -2290,7 +2290,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "274b72d9-2643-5e0b-82f3-a6100d9a53f4")
+		(uuid "6e506e45-9ba2-5e94-8840-224d9c096fb8")
 	)
 	(label "DVI_D1P"
 		(at 101.6 59.69 270)
@@ -2301,7 +2301,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a5f81c4f-5be1-56c6-955c-2b602294cd56")
+		(uuid "d572d065-ab39-5c6d-91c3-82b692399fcf")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2311,8 +2311,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "455d670c-bef4-509f-95eb-983c87cd6869")
-		(property "Reference" "R56"
+		(uuid "ffd4b987-b93d-5feb-a528-c80b1d2b282d")
+		(property "Reference" "R58"
 			(at 116.84 48.26 0)
 			(effects
 				(font
@@ -2358,15 +2358,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "8a21fd07-3e2c-51a3-9fcf-9d783796b037")
+			(uuid "5d1dc9f3-f284-5096-b8a8-026719225c07")
 		)
 		(pin "2"
-			(uuid "93be259e-9d9c-55f8-bfe2-70e1b1b67f05")
+			(uuid "86a82a4c-1fd2-5949-a2b5-871432bc642a")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R56")
+					(reference "R58")
 					(unit 1)
 				)
 			)
@@ -2381,7 +2381,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "755a6eb0-99de-5e47-9f98-17fa3ff3d062")
+		(uuid "4eb82138-4d1b-54c2-84e3-be0bb0d33938")
 	)
 	(global_label "HSTX_D1N"
 		(shape passive)
@@ -2393,7 +2393,7 @@
 			)
 			(justify left)
 		)
-		(uuid "6a09cfd0-891a-5619-99dc-7d1cf3b2c4d5")
+		(uuid "93bbff92-a5d8-5426-9852-9cdc0ff17411")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 116.84 46.99 90)
 			(effects
@@ -2413,7 +2413,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a61bfb47-5aba-508f-9fce-6de9a7453bb0")
+		(uuid "ba630ea6-94e9-5271-bcb5-e25830998783")
 	)
 	(label "DVI_D1N"
 		(at 116.84 59.69 270)
@@ -2424,7 +2424,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "26bdcd59-b95b-575b-9276-0ec62fd441a2")
+		(uuid "8786c750-b834-5a76-ab34-fb2f8f0df7f4")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2434,8 +2434,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c4823a89-248e-5dee-8e61-b1035ebfad22")
-		(property "Reference" "R57"
+		(uuid "003c9923-77c0-530a-a824-b6dba76d31da")
+		(property "Reference" "R59"
 			(at 134.62 48.26 0)
 			(effects
 				(font
@@ -2481,15 +2481,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9d44887-4b5c-5c69-98e2-a3337f376fe4")
+			(uuid "135c0523-12b5-56f3-adf5-8b689fe7864d")
 		)
 		(pin "2"
-			(uuid "10582e08-12db-5cab-9780-56c40c5bc16b")
+			(uuid "43840b68-3212-570d-9b6f-24235573e1b5")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R57")
+					(reference "R59")
 					(unit 1)
 				)
 			)
@@ -2504,7 +2504,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4e9d7ab5-fff0-58ac-a061-7344ee48add7")
+		(uuid "9f6b16b5-7c26-5aa6-bb42-3bfe37f0a364")
 	)
 	(global_label "HSTX_D2P"
 		(shape passive)
@@ -2516,7 +2516,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b462e384-3b53-502d-93b9-81761243976c")
+		(uuid "90696fbb-ab92-5794-910e-e0a01821c537")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 134.62 46.99 90)
 			(effects
@@ -2536,7 +2536,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6e506e45-9ba2-5e94-8840-224d9c096fb8")
+		(uuid "0cbfac7d-edc0-5344-97c3-6bfb751d83f2")
 	)
 	(label "DVI_D2P"
 		(at 134.62 59.69 270)
@@ -2547,7 +2547,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d572d065-ab39-5c6d-91c3-82b692399fcf")
+		(uuid "4b21fc68-b1d7-52dc-b537-14f28c49d198")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2557,8 +2557,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ffd4b987-b93d-5feb-a528-c80b1d2b282d")
-		(property "Reference" "R58"
+		(uuid "03a99b04-7f84-5a6b-9ea6-c2b28686da6a")
+		(property "Reference" "R60"
 			(at 152.4 48.26 0)
 			(effects
 				(font
@@ -2604,15 +2604,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5d1dc9f3-f284-5096-b8a8-026719225c07")
+			(uuid "6fbdd2a6-c054-5a6a-8741-7c4cc7680fa2")
 		)
 		(pin "2"
-			(uuid "86a82a4c-1fd2-5949-a2b5-871432bc642a")
+			(uuid "273ea3da-9a90-5d6e-9adc-f71f3359877d")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R58")
+					(reference "R60")
 					(unit 1)
 				)
 			)
@@ -2627,7 +2627,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4eb82138-4d1b-54c2-84e3-be0bb0d33938")
+		(uuid "3bab958e-665c-549d-8dba-81175c0952cc")
 	)
 	(global_label "HSTX_D2N"
 		(shape passive)
@@ -2639,7 +2639,7 @@
 			)
 			(justify left)
 		)
-		(uuid "93bbff92-a5d8-5426-9852-9cdc0ff17411")
+		(uuid "e548d4a5-bccc-5dee-a6ce-3ecf0b442ee1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 152.4 46.99 90)
 			(effects
@@ -2659,7 +2659,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ba630ea6-94e9-5271-bcb5-e25830998783")
+		(uuid "7efe7b6e-5319-5e17-91cb-6f2a6d706e10")
 	)
 	(label "DVI_D2N"
 		(at 152.4 59.69 270)
@@ -2670,7 +2670,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8786c750-b834-5a76-ab34-fb2f8f0df7f4")
+		(uuid "e586e99a-eef6-5696-8a82-d345824bb427")
 	)
 	(symbol
 		(lib_id "bitfang65:DVI_Breakout")
@@ -3097,8 +3097,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "003c9923-77c0-530a-a824-b6dba76d31da")
-		(property "Reference" "R59"
+		(uuid "7a9a0e9b-ed8c-5601-8c90-8a37faadb499")
+		(property "Reference" "R61"
 			(at 231.14 43.18 0)
 			(effects
 				(font
@@ -3144,15 +3144,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "135c0523-12b5-56f3-adf5-8b689fe7864d")
+			(uuid "3b597069-7980-5d11-a2f8-e59fa300c0f3")
 		)
 		(pin "2"
-			(uuid "43840b68-3212-570d-9b6f-24235573e1b5")
+			(uuid "dc95f05e-3b03-5700-84f4-51e4c6556bc1")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R59")
+					(reference "R61")
 					(unit 1)
 				)
 			)
@@ -3167,7 +3167,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f6b16b5-7c26-5aa6-bb42-3bfe37f0a364")
+		(uuid "f4c9a005-9400-52d4-8b65-71e35305c65e")
 	)
 	(global_label "VID3"
 		(shape passive)
@@ -3179,7 +3179,7 @@
 			)
 			(justify left)
 		)
-		(uuid "90696fbb-ab92-5794-910e-e0a01821c537")
+		(uuid "ba78908a-586d-5cca-abe1-6dcfa60524d5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 231.14 41.91 90)
 			(effects
@@ -3199,7 +3199,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0cbfac7d-edc0-5344-97c3-6bfb751d83f2")
+		(uuid "49bedf2a-1acc-532c-a060-8809e6851daf")
 	)
 	(label "CVBS"
 		(at 231.14 54.61 270)
@@ -3210,7 +3210,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4b21fc68-b1d7-52dc-b537-14f28c49d198")
+		(uuid "2f600f2e-1acd-5096-bc9f-26d8cd805c06")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3220,8 +3220,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "03a99b04-7f84-5a6b-9ea6-c2b28686da6a")
-		(property "Reference" "R60"
+		(uuid "4b9e6179-4f50-55e5-ba65-0c023122b6b6")
+		(property "Reference" "R62"
 			(at 248.92 43.18 0)
 			(effects
 				(font
@@ -3267,15 +3267,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "6fbdd2a6-c054-5a6a-8741-7c4cc7680fa2")
+			(uuid "5d89e496-5b9e-5d6c-b6cc-1d534f3e590b")
 		)
 		(pin "2"
-			(uuid "273ea3da-9a90-5d6e-9adc-f71f3359877d")
+			(uuid "fc106cce-783f-5643-aeee-1e79fd136974")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R60")
+					(reference "R62")
 					(unit 1)
 				)
 			)
@@ -3290,7 +3290,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3bab958e-665c-549d-8dba-81175c0952cc")
+		(uuid "68fd555f-8899-5599-8a39-fa414feee7ad")
 	)
 	(global_label "VID2"
 		(shape passive)
@@ -3302,7 +3302,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e548d4a5-bccc-5dee-a6ce-3ecf0b442ee1")
+		(uuid "8821fedf-ca47-5155-ad21-e8fc547a5241")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 248.92 41.91 90)
 			(effects
@@ -3322,7 +3322,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7efe7b6e-5319-5e17-91cb-6f2a6d706e10")
+		(uuid "7dfb3709-1345-5545-bdb5-446f0129bd2e")
 	)
 	(label "CVBS"
 		(at 248.92 54.61 270)
@@ -3333,7 +3333,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e586e99a-eef6-5696-8a82-d345824bb427")
+		(uuid "c2a9a50d-2747-5a68-8631-3177b9d6ec69")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3343,8 +3343,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7a9a0e9b-ed8c-5601-8c90-8a37faadb499")
-		(property "Reference" "R61"
+		(uuid "b5edb8ca-478d-56c8-b7ee-bc3ad751d79b")
+		(property "Reference" "R63"
 			(at 266.7 43.18 0)
 			(effects
 				(font
@@ -3390,15 +3390,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "3b597069-7980-5d11-a2f8-e59fa300c0f3")
+			(uuid "6b95df21-0b2f-591b-9563-7cac9382a5e1")
 		)
 		(pin "2"
-			(uuid "dc95f05e-3b03-5700-84f4-51e4c6556bc1")
+			(uuid "998239a3-31c5-5431-895c-2ca0c6f70a8f")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R61")
+					(reference "R63")
 					(unit 1)
 				)
 			)
@@ -3413,7 +3413,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f4c9a005-9400-52d4-8b65-71e35305c65e")
+		(uuid "5bd9e927-6dbf-5788-a1d6-4d1dade6aaca")
 	)
 	(global_label "VID1"
 		(shape passive)
@@ -3425,7 +3425,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ba78908a-586d-5cca-abe1-6dcfa60524d5")
+		(uuid "7d8aadb7-c1d5-56f6-a322-ecb0ce8cd4a0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 266.7 41.91 90)
 			(effects
@@ -3445,7 +3445,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "49bedf2a-1acc-532c-a060-8809e6851daf")
+		(uuid "f6c8eab0-3674-533e-a120-6ab7b7d01e29")
 	)
 	(label "CVBS"
 		(at 266.7 54.61 270)
@@ -3456,7 +3456,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2f600f2e-1acd-5096-bc9f-26d8cd805c06")
+		(uuid "31ad038b-74af-5e98-b008-41c9f74a3d12")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3466,8 +3466,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4b9e6179-4f50-55e5-ba65-0c023122b6b6")
-		(property "Reference" "R62"
+		(uuid "0956e134-c960-56f1-adce-1b16456c758d")
+		(property "Reference" "R64"
 			(at 284.48 43.18 0)
 			(effects
 				(font
@@ -3513,15 +3513,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "5d89e496-5b9e-5d6c-b6cc-1d534f3e590b")
+			(uuid "8a77a250-c14e-5057-a2a0-768a5ab8484e")
 		)
 		(pin "2"
-			(uuid "fc106cce-783f-5643-aeee-1e79fd136974")
+			(uuid "19a1d3fe-4e09-5d94-97d6-ef748309a1b2")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R62")
+					(reference "R64")
 					(unit 1)
 				)
 			)
@@ -3536,7 +3536,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "68fd555f-8899-5599-8a39-fa414feee7ad")
+		(uuid "af4539df-fcd7-566d-bbb0-38a6c33c7231")
 	)
 	(global_label "VID0"
 		(shape passive)
@@ -3548,7 +3548,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8821fedf-ca47-5155-ad21-e8fc547a5241")
+		(uuid "1cc7545f-51ca-5a56-9269-6720be239b7e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 284.48 41.91 90)
 			(effects
@@ -3568,7 +3568,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7dfb3709-1345-5545-bdb5-446f0129bd2e")
+		(uuid "fb8bfe92-1d30-5a5a-a089-61ee86ca1106")
 	)
 	(label "CVBS"
 		(at 284.48 54.61 270)
@@ -3579,7 +3579,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c2a9a50d-2747-5a68-8631-3177b9d6ec69")
+		(uuid "1a939318-7333-5f1a-a0e6-0e7132449f28")
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
@@ -3985,8 +3985,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b5edb8ca-478d-56c8-b7ee-bc3ad751d79b")
-		(property "Reference" "R63"
+		(uuid "67c1813e-7a88-5acf-bacc-0b6e568fbc55")
+		(property "Reference" "R65"
 			(at 30.48 91.44 0)
 			(effects
 				(font
@@ -4032,15 +4032,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "6b95df21-0b2f-591b-9563-7cac9382a5e1")
+			(uuid "05e8e1ab-59c9-559b-a31a-eef766d6f4ad")
 		)
 		(pin "2"
-			(uuid "998239a3-31c5-5431-895c-2ca0c6f70a8f")
+			(uuid "6b799ea2-66da-5e09-b76c-ddc5d90f69f8")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R63")
+					(reference "R65")
 					(unit 1)
 				)
 			)
@@ -4055,7 +4055,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5bd9e927-6dbf-5788-a1d6-4d1dade6aaca")
+		(uuid "0d79e3a8-c1f1-52ec-9700-252e3da3053c")
 	)
 	(global_label "SD_CS"
 		(shape passive)
@@ -4067,7 +4067,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7d8aadb7-c1d5-56f6-a322-ecb0ce8cd4a0")
+		(uuid "ba0979d7-6655-50d1-9a2a-d9c6c99b64e0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.48 90.17 90)
 			(effects
@@ -4087,7 +4087,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f6c8eab0-3674-533e-a120-6ab7b7d01e29")
+		(uuid "378e33d0-c536-594c-a523-e88c2d338aa2")
 	)
 	(global_label "+3V3"
 		(shape passive)
@@ -4099,7 +4099,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d37bddc7-5398-5225-b6e2-29063a1df503")
+		(uuid "3fadbcb6-6a83-5d49-b01c-1748d733d1e3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.48 102.87 270)
 			(effects
@@ -4251,8 +4251,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0956e134-c960-56f1-adce-1b16456c758d")
-		(property "Reference" "R64"
+		(uuid "ca2000d4-637b-5f38-954f-4b312c47b0ca")
+		(property "Reference" "R66"
 			(at 63.5 93.98 0)
 			(effects
 				(font
@@ -4298,15 +4298,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "8a77a250-c14e-5057-a2a0-768a5ab8484e")
+			(uuid "96e02fef-62ef-5eb7-9974-5118fd77682d")
 		)
 		(pin "2"
-			(uuid "19a1d3fe-4e09-5d94-97d6-ef748309a1b2")
+			(uuid "476bf729-573b-5a01-8f3d-c2d65dfaf4bc")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R64")
+					(reference "R66")
 					(unit 1)
 				)
 			)
@@ -4321,7 +4321,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "af4539df-fcd7-566d-bbb0-38a6c33c7231")
+		(uuid "ff7f779c-01ab-5982-aa8c-5ebb81345a6a")
 	)
 	(global_label "USB_DP_P"
 		(shape passive)
@@ -4333,7 +4333,7 @@
 			)
 			(justify left)
 		)
-		(uuid "1cc7545f-51ca-5a56-9269-6720be239b7e")
+		(uuid "eddedb8b-2b91-5e86-bcb5-e97f83d92d53")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 63.5 92.71 90)
 			(effects
@@ -4353,7 +4353,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fb8bfe92-1d30-5a5a-a089-61ee86ca1106")
+		(uuid "12d7f721-8a0c-52e7-b64e-02566b6f1441")
 	)
 	(label "USB_DP"
 		(at 63.5 105.41 270)
@@ -4364,7 +4364,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "1a939318-7333-5f1a-a0e6-0e7132449f28")
+		(uuid "2be0f4d0-903d-5955-932d-b899594469c6")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -4374,8 +4374,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "67c1813e-7a88-5acf-bacc-0b6e568fbc55")
-		(property "Reference" "R65"
+		(uuid "eca215e8-deb1-561c-a712-ad0787c6a2b2")
+		(property "Reference" "R67"
 			(at 81.28 93.98 0)
 			(effects
 				(font
@@ -4421,15 +4421,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "05e8e1ab-59c9-559b-a31a-eef766d6f4ad")
+			(uuid "045e111e-cac7-5044-922b-3e703d51eac2")
 		)
 		(pin "2"
-			(uuid "6b799ea2-66da-5e09-b76c-ddc5d90f69f8")
+			(uuid "9489df55-77a3-5571-a645-2d1b6c786f2d")
 		)
 		(instances
 			(project "bitfang65"
 				(path "/d9030ca9-3ca6-55f4-9213-fedbfba03ed4/56ca7608-5929-5c1b-b8ed-7a976a414236"
-					(reference "R65")
+					(reference "R67")
 					(unit 1)
 				)
 			)
@@ -4444,7 +4444,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0d79e3a8-c1f1-52ec-9700-252e3da3053c")
+		(uuid "52456cb4-57e3-5546-8ff3-cbcfcb2748cc")
 	)
 	(global_label "USB_DM_P"
 		(shape passive)
@@ -4456,7 +4456,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ba0979d7-6655-50d1-9a2a-d9c6c99b64e0")
+		(uuid "8f240ec5-c5dd-5dbf-92fe-793ceabdefd9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 81.28 92.71 90)
 			(effects
@@ -4476,7 +4476,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "378e33d0-c536-594c-a523-e88c2d338aa2")
+		(uuid "9e895e2f-a84c-5993-9ec0-ff745371ffc8")
 	)
 	(label "USB_DM"
 		(at 81.28 105.41 270)
@@ -4487,7 +4487,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "39f44427-7975-51ef-b6c2-dd1c06d14167")
+		(uuid "74071471-4c00-5a2a-812b-fede712da43c")
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")

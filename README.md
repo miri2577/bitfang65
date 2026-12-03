@@ -30,12 +30,14 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 - [`konzept/index.html`](konzept/index.html) – dieselbe Seite als Datei.
 - [`hardware/bitfang65-schaltplan.pdf`](hardware/bitfang65-schaltplan.pdf) – Schaltplan (KiCad 10, 6 Blätter), Projekt in [`hardware/`](hardware/).
 - [`docs/schaltung.md`](docs/schaltung.md) – jede Verbindungsentscheidung mit Begründung, Pinbelegungen, bekannte ERC-Meldungen.
+- [`docs/cpld.md`](docs/cpld.md) – Speicherkarten aller Modi, Apple-IIe-MMU, C64-PLA; Logik in [`hardware/cpld/`](hardware/cpld/) mit Testbench.
+- [`docs/timing.md`](docs/timing.md) – Bus-Timing bei 1 und 2 MHz mit Datenblattwerten.
 - [`tools/schgen/`](tools/schgen/) – Generator: Der Schaltplan entsteht aus `design.py` (`python -I tools/schgen/gen.py hardware`).
 
 ## Bauplan
 
 1. ✓ Konzept
-2. ◐ Schaltplan in KiCad 10 (erzeugt, ERC sauber; offen: CPLD-Logik, Timing-Rechnung)
+2. ◐ Schaltplan in KiCad 10 (erzeugt, ERC sauber), CPLD-Logik simuliert, Timing gerechnet; offen: CPLD-Fit mit Microchip-Fitter
 3. Emulator und eigenes ROM
 4. Pico-Grundfirmware (Video, USB, SD, Menü)
 5. Layout und Bestellung
