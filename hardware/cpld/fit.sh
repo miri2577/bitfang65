@@ -29,7 +29,7 @@ dfflibmap -liberty $ATF15XX/cells.lib
 abc -liberty $ATF15XX/cells.lib
 iopadmap -bits -inpad INBUF Q:A -outpad BUF A:Q -toutpad TRI ENA:A:Q -tinoutpad bibuf EN:Q:A:PAD
 clean
-hierarchy
+hierarchy -top bitfang65_cpld -purge_lib
 splitnets -format _
 rename -wire -suffix _reg t:*DFF*
 rename -wire -suffix _comb
@@ -38,11 +38,13 @@ write_edif -lsbidx $N.edif"
 
 grep '^//PIN:' "$N.v" | sed 's#^//PIN: ##' > "$N.pin"
 rm -f "$N.fit"
-WF="$(cygpath -w "$FITTER")"
-"$FITTER/fit1508.exe" -i "$N.edif" -ifmt edif -o "$N.jed" -lib "$WF\\aprim.lib" \
-    -tech ATF1508AS -device PLCC84 -tpd 10 \
-    -preassign keep -tdi_pullup on -tms_pullup on -output_fast off -xor_synthesis on > fitter.log 2>&1 || true
+# Der Fitter (2007) sucht atmel.std neben sich und versteht keine Unix-Pfade wie /e/Tools/...
+# Deshalb liegen Fitter, atmel.std und aprim.lib im Build-Ordner, direkt dort gestartet.
+cp "$FITTER/fit1508.exe" "$FITTER/atmel.std" "$FITTER/aprim.lib" .
+./fit1508.exe -i $N.edif -ifmt edif -o $N.jed -lib aprim.lib -tech ATF1508AS -device PLCC84 -tpd 10 -preassign keep -tdi_pullup on -tms_pullup on -output_fast off -xor_synthesis on > fitter.log 2>&1 || true
 
 [ -f "$N.fit" ] || { echo "Kein Fitter-Bericht, siehe build/fitter.log"; tail -20 fitter.log; exit 1; }
 grep -E '^Total|^\$Device|^[A-H]:' "$N.fit" || true
-[ -f "$N.jed" ] && echo "JED: $HERE/build/$N.jed"
+[ -f "$N.jed" ] || { echo "Keine JED-Datei"; exit 1; }
+echo "JED: $HERE/build/$N.jed"
+"$PY" -I "$ROOT/tools/cpld_pins.py" --check "$N.fit"

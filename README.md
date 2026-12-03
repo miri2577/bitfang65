@@ -37,7 +37,7 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 ## Bauplan
 
 1. ✓ Konzept
-2. ◐ Schaltplan in KiCad 10 (erzeugt, ERC sauber), CPLD-Logik simuliert, Timing gerechnet; offen: CPLD-Fit mit Microchip-Fitter
+2. ◐ Schaltplan in KiCad 10 (erzeugt, ERC sauber), CPLD-Logik simuliert und gefittet (78/128 Makrozellen, Pins wie im Schaltplan), Timing gerechnet
 3. Emulator und eigenes ROM
 4. Pico-Grundfirmware (Video, USB, SD, Menü)
 5. Layout und Bestellung

@@ -107,9 +107,27 @@ cd hardware/cpld && iverilog -g2012 -o tb.vvp tb_cpld.v bitfang65_cpld.v && vvp 
 
 Beide Modi werden in Etappe 10 genauer ausgearbeitet. Die VIAs des VIC-20 bildet dort der Pico nach.
 
-## Umfang und Synthese
+## Fit und JED-Datei
 
-- **Yosys (generisch):** 27 Flipflops und 25 Ausgänge, also etwa 52 von 128 Makrozellen plus Zwischenlogik.
-- **Gebaut ist der Fit noch nicht.** Der passende Weg: Yosys → EDIF → Microchip-Fitter `fit1508.exe` (aus WinCUPL), wie im Projekt *atf15xx_yosys*. Ergebnis ist eine JED-Datei.
-- **Brennen:** Diese JED-Datei spielt der Pico per JTAG ein. Ersatzweise geht es über den JTAG-Stecker J13.
-- **Pinbelegung:** steht im Schaltplan und wird beim Fit als Zwangsbelegung übergeben.
+Gebaut mit `hardware/cpld/fit.sh`: Yosys → EDIF → Microchip-Fitter `fit1508.exe` (Version 1918, aus ProChip 5.0.1) nach dem Ablauf von [atf15xx_yosys](https://github.com/hoglet67/atf15xx_yosys).
+- **Ergebnis:** [`bitfang65_cpld.jed`](../hardware/cpld/bitfang65_cpld.jed), Bericht [`bitfang65_cpld.fit`](../hardware/cpld/bitfang65_cpld.fit). ATF1508AS-10 im PLCC84, JTAG an.
+- **Belegung:**
+
+  | Größe | Belegt | Anteil |
+  |---|---|---|
+  | Makrozellen | 78 von 128 | 60 % |
+  | Flipflops | 27 | |
+  | Produktterme | 285 | |
+  | I/O-Pins | 54 von 64 | |
+  | dedizierte Eingänge | 4 von 4 | |
+
+  Zusammen mit Foldback-Logik sind 114 von 128 Zellen belegt (89 %). Für den Ausbau von PET und VIC-20 ist das knapp. Notfalls wandert deren Ein-/Ausgabe ganz in den Pico.
+- **Pinbelegung:** `tools/cpld_pins.py` erzeugt sie aus `design.py`, und `fit.sh` prüft sie nach dem Fit gegen den Bericht. Ergebnis: 54 von 54 Pins wie im Schaltplan.
+
+**Werkzeuge einrichten (einmalig):**
+- OSS CAD Suite holen.
+- `git clone https://github.com/hoglet67/atf15xx_yosys`.
+- Aus `ProChip5_setup.exe` mit `innoextract -I app\Prochip\pldfit` die Dateien `fit1508.exe`, `aprim.lib` und `atmel.std` nach `atf15xx_yosys/vendor/` kopieren. Die SHA1-Summen stehen im README von atf15xx_yosys.
+- Falle: Der Fitter muss mit `atmel.std` im Arbeitsordner laufen. Sonst meldet er nur „Checking Extra wiring failed“.
+
+**Brennen:** Die JED-Datei spielt der Pico per JTAG ein. Ersatzweise geht es über den JTAG-Stecker J13 mit ATDH1150USB oder OpenOCD/FT232H (SVF aus der JED).
