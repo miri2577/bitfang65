@@ -87,6 +87,8 @@ Mit `DATA` schreiben beginnt ein Puffer neu, sobald ein Befehl ausgeführt wurde
 | 4 | Kanal belegt |
 | 5 | Dateiende |
 
+Bei `PLOT`, `LINE`, `BOX` und `CIRCLE` bedeutet Farbe 255 die aktuelle Vordergrundfarbe.
+
 ## Bildschirmeditor
 
 `INPUT` arbeitet wie der Editor des C64:

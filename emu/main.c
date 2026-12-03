@@ -122,7 +122,7 @@ static const char *type_text(const char *t) {
 }
 
 int main(int argc, char **argv) {
-    const char *rom = NULL, *type = NULL;
+    const char *rom = NULL, *type = NULL, *shot = NULL;
     int headless = 0, frames = 300, scale = 3;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--headless")) headless = 1;
@@ -130,6 +130,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--type") && i + 1 < argc) type = argv[++i];
         else if (!strcmp(argv[i], "--sd") && i + 1 < argc) sd_dir = argv[++i];
         else if (!strcmp(argv[i], "--scale") && i + 1 < argc) scale = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--shot") && i + 1 < argc) shot = argv[++i];
         else rom = argv[i];
     }
     bf_host host = {0};
@@ -153,6 +154,19 @@ int main(int argc, char **argv) {
             if (M.cpu.jammed) { printf("CPU angehalten bei $%04X\n", M.cpu.pc); break; }
         }
         dump_screen();
+        if (shot) {                                   /* Bild als PPM (P6) */
+            static uint32_t fb[BF_FB_W * BF_FB_H];
+            bf_pico_render(&M.pico, fb, 0);
+            FILE *f = fopen(shot, "wb");
+            if (f) {
+                fprintf(f, "P6\n%d %d\n255\n", BF_FB_W, BF_FB_H);
+                for (int i = 0; i < BF_FB_W * BF_FB_H; i++) {
+                    uint8_t rgb[3] = {(uint8_t)(fb[i] >> 16), (uint8_t)(fb[i] >> 8), (uint8_t)fb[i]};
+                    fwrite(rgb, 1, 3, f);
+                }
+                fclose(f);
+            }
+        }
         save_flash();
         return 0;
     }

@@ -228,6 +228,9 @@ static const char *din_str(bf_pico *s) {
     return (const char *)s->din;
 }
 
+/* Farbe 255 = aktuelle Vordergrundfarbe */
+static uint8_t pcol(const bf_pico *s, uint8_t c) { return c == 255 ? s->fg : c; }
+
 static void command(bf_pico *s, uint8_t cmd) {
     bf_host *h = &s->host;
     uint8_t *p = s->p;
@@ -241,10 +244,11 @@ static void command(bf_pico *s, uint8_t cmd) {
         if (p[2] != 255) s->border = p[2] & 15;
         break;
     case 0x03: s->mode = p[0] ? 1 : 0; cls(s); break;
-    case 0x04: pset(s, x1, y1, p[3]); break;
-    case 0x05: line(s, x1, y1, p[3] | (p[4] << 8), p[5], p[6]); break;
+    case 0x04: pset(s, x1, y1, pcol(s, p[3])); break;
+    case 0x05: line(s, x1, y1, p[3] | (p[4] << 8), p[5], pcol(s, p[6])); break;
     case 0x06: {
         int x2 = p[3] | (p[4] << 8), y2 = p[5];
+        p[6] = pcol(s, p[6]);
         if (p[7]) {
             for (int y = y1 < y2 ? y1 : y2; y <= (y1 < y2 ? y2 : y1); y++)
                 line(s, x1, y, x2, y, p[6]);
@@ -253,7 +257,7 @@ static void command(bf_pico *s, uint8_t cmd) {
             line(s, x2, y2, x1, y2, p[6]); line(s, x1, y2, x1, y1, p[6]);
         }
     } break;
-    case 0x07: circle(s, x1, y1, p[3], p[4]); break;
+    case 0x07: circle(s, x1, y1, p[3], pcol(s, p[4])); break;
     case 0x08: p[0] = (x1 < BF_GFX_W && y1 < BF_GFX_H) ? s->gfx[y1][x1] : 0; break;
     case 0x09: ed_start(s); s->data_fresh = 1; return;
     case 0x10: if (h->sound) h->sound(h->user, p[0], p[1] | (p[2] << 8), p[3], p[4]); break;

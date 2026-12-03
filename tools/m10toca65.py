@@ -15,6 +15,12 @@ import sys
 
 # ------------------------------------------------------------------ Patchliste
 # (alter Text, neuer Text) – jeder alte Text muss genau einmal vorkommen.
+# Eigene Befehle (basic/ext.s): Schlüsselwort → Routine
+EXT_WORDS = ["CLS", "COLOR", "LOCATE", "MODE", "PLOT", "LINE", "BOX", "CIRCLE", "SOUND", "PLAY", "QUIET",
+             "LOAD", "SAVE", "DIR", "KILL"]
+EXT_HANDLER = ["XCLS", "XCOLOR", "XLOCAT", "XMODE", "XPLOT", "XLINE", "XBOX", "XCIRCL", "XSOUND", "XPLAY",
+               "XQUIET", "XLOAD", "XSAVE", "XDIR", "XKILL"]
+
 PATCHES = [
     # Schalter: eigener Rechner "STM" (REALIO=5) als Grundlage, ROM ab $D000, Programmtext ab $0300
     ("REALIO=4\t\t\t;5=STM", "REALIO=5\t\t\t;5=STM (BITFANG 65)"),
@@ -24,7 +30,7 @@ PATCHES = [
     ("RAMLOC= ^O40000\t\t\t;USED ONLY IF ROMSW=1", "RAMLOC= ^O1400\t\t\t;USED ONLY IF ROMSW=1 ($0300)"),
     ("IFE\tREALIO-4,<\n\tRORSW==1\n\tNULCMD==0",
      "IFE\tREALIO-5,<\n\tBUFPAG==2\n\tBUF=BUFPAG*256\n\tBUFLEN==240\n\tSTKEND=507\n"
-     "\tNULCMD==0\n\tGETCMD==1\n\tCLMWID==10\n\tOUTCH=BFOUT\n\tCZGETL=BFGET>\n"
+     "\tNULCMD==0\n\tGETCMD==1\n\tCLMWID==10\n\tLNGERR==1\n\tRESPTR=^O360\n\tOUTCH=BFOUT\n\tCZGETL=BFGET>\n"
      "IFE\tREALIO-4,<\n\tRORSW==1\n\tNULCMD==0"),
     # Kein Fragen nach Speichergröße und Zeilenbreite: Programmtext $0300, Speicherende $C000 (48 KB)
     ("\tLDWDI\tMEMORY\n", "IFE\tREALIO-5,<\n\tLDWDI\tRAMLOC\n\tSTWD\tTXTTAB\n\tLDWDI\t^O140000\n"
@@ -43,6 +49,18 @@ PATCHES = [
     ('DEFINE\tDT(Q),<\nIRPC\tQ,<IFDIF <Q><">,<EXP "Q">>>', "DEFINE\tDT(Q),<IRPC>"),
     # Fehlerkürzel ohne Bit 7 im letzten Zeichen (früher von 7-Bit-Terminals ignoriert, bei uns Latin-1)
     ("DEFINE\tDCE(X),<Q=Q+2\n\tDC(X)>", "DEFINE\tDCE(X),<Q=Q+2\n\tDT(X)>"),
+    # Eigene Befehle (basic/ext.s) vor NEW einreihen, damit SCRATK (NEW) der letzte Befehl bleibt
+    ("\tADR(SCRATH-1)\n",
+     "IFE\tREALIO-5,<\n" + "".join("\tADR(%s-1)\n" % h for h in EXT_HANDLER) + ">\n\tADR(SCRATH-1)\n"),
+    ('\tDCI"NEW"\n',
+     "IFE\tREALIO-5,<\n" + "".join('\tDCI"%s"\n' % k for k in EXT_WORDS) + '>\n\tDCI"NEW"\n'),
+    # Schlüsselworttabelle > 256 Bytes: CRUNCH und LIST lesen sie über den Zeiger RESPTR ($F0)
+    ('MUSTCR: STY\tBUFPTR\t\t;SAVE BUFFER POINTER.\n\tLDYI\t0\t\t;LOAD RESLST POINTER.\n\tSTY\tCOUNT\t\t;ALSO CLEAR COUNT.\n\tDEY\n\tSTX\tTXTPTR\t\t;SAVE TEXT POINTER FOR LATER USE.\n\tDEX\nRESER:\tINY\nRESPUL: INX\nRESCON: LDA\tBUFOFS,X\n\tSEC\t\t\t;PREPARE TO SUBSTARCT.\n\tSBC\tRESLST,Y\t;CHARACTERS EQUAL?\n\tBEQ\tRESER\t\t;YES, CONTINUE SEARCH.\n\tCMPI\t128\t\t;NO BUT MAYBE THE END IS HERE.\n\tBNE\tNTHIS\t\t;NO, TRULY UNEQUAL.\n\tORA\tCOUNT\n',
+     'MUSTCR: STY\tBUFPTR\n\tLDAI\tRESLST&255\n\tSTA\tRESPTR\n\tLDAI\tRESLST/256\n\tSTA\tRESPTR+1\n\tLDYI\t0\n\tSTY\tCOUNT\n\tSTX\tTXTPTR\n\tDEX\n\tJMP\tRESPUL\nRESER:\tINC\tRESPTR\n\tBNE\tRESPUL\n\tINC\tRESPTR+1\nRESPUL: INX\nRESCON: LDA\tBUFOFS,X\n\tLDYI\t0\n\tSEC\n\tSBCDY\tRESPTR\n\tBEQ\tRESER\n\tCMPI\t128\n\tBNE\tNTHIS\n\tORA\tCOUNT\n'),
+    ('NTHIS:\tLDX\tTXTPTR\t\t;RESTORE TEXT POINTER.\n\tINC\tCOUNT\t\t;INCREMENT RES WORD COUNT.\nNTHIS1: INY\n\tLDA\tRESLST-1,Y,\t;GET RES CHARACTER.\n\tBPL\tNTHIS1\t\t;END OF ENTRY?\n\tLDA\tRESLST,Y,\t;YES. IS IT THE END?\n\tBNE\tRESCON\t\t;NO, TRY THE NEXT WORD.\n',
+     'NTHIS:\tLDX\tTXTPTR\n\tINC\tCOUNT\nNTHIS1: LDYI\t0\n\tLDADY\tRESPTR\n\tINC\tRESPTR\n\tBNE\tNTHIS2\n\tINC\tRESPTR+1\nNTHIS2: TAY\n\tBPL\tNTHIS1\n\tLDYI\t0\n\tLDADY\tRESPTR\n\tBNE\tRESCON\n'),
+    ("\tLDYI\t255\t\t;LOOK AT RES'D WORD LIST.\nRESRCH: DEX\t\t\t;IS THIS THE RES'D WORD?\n\tBEQ\tPRIT3\t\t;YES, GO TOSS IT UP..\nRESCR1: INY\n\tLDA\tRESLST,Y,\t;END OF ENTRY?\n\tBPL\tRESCR1\t\t;NO, CONTINUE PASSING.\n\tBMI\tRESRCH\nPRIT3:\tINY\n\tLDA\tRESLST,Y\n\tBMI\tPRIT4\t\t;END OF RESERVED WORD.\n\tJSR\tOUTDO\t\t;PRINT IT.\n\tBNE\tPRIT3\t\t;END OF ENTRY? NO, TYPE REST.\n",
+     '\tLDAI\t<RESLST-1>&255\n\tSTA\tRESPTR\n\tLDAI\t<RESLST-1>/256\n\tSTA\tRESPTR+1\n\tLDYI\t0\nRESRCH: DEX\n\tBEQ\tPRIT3\nRESCR1: INC\tRESPTR\n\tBNE\tRESCR2\n\tINC\tRESPTR+1\nRESCR2: LDADY\tRESPTR\n\tBPL\tRESCR1\n\tBMI\tRESRCH\nPRIT3:\tINC\tRESPTR\n\tBNE\tPRIT5\n\tINC\tRESPTR+1\nPRIT5:\tLDADY\tRESPTR\n\tBMI\tPRIT4\n\tJSR\tOUTDO\n\tBNE\tPRIT3\n'),
     # Banner
     ('IFE\tREALIO-5,<DT"STM BASIC V1.1">', 'IFE\tREALIO-5,<DT"BITFANG 65 BASIC V1.1">'),
     # RAM-Version: Platz für den Hilfsstapel im ROM nicht nötig
@@ -57,8 +75,9 @@ EXPORTS = ["INIT", "READY", "START", "TRMPOS", "TXTTAB", "VARTAB", "MEMSIZ", "FR
            "FLOATC", "GIVAYF", "AYINT", "FACEXP", "FACHO", "FACLO", "FACMO", "FACSGN", "MAKINT",
            "ISCNTC", "LINGET", "FNDLIN", "LOWTR", "STREND", "ARYTAB", "PRTFLG", "INPFLG", "VALTYP",
            "INTFLG", "DSCTMP", "FRESTR", "STRINI", "PUTNEW", "STRSPA", "FRETMS", "FREFAC", "QINT",
-           "MOVFM", "MOVMF", "FOUT", "FIN", "CONINT", "GTBYTC", "CHKCLS", "CHKOPN", "SYNCHR"]
-IMPORTS = ["BFOUT", "BFGET", "BFIN", "BFINLN"]
+           "MOVFM", "MOVMF", "FOUT", "FIN", "CONINT", "GTBYTC", "CHKCLS", "CHKOPN", "SYNCHR",
+           "POKER", "LNKPRG", "RUNC", "TYPERR", "OUTQST", "OMERR"]
+IMPORTS = ["BFOUT", "BFGET", "BFIN", "BFINLN"] + EXT_HANDLER
 
 MNEM = set("""ADC AND ASL BCC BCS BEQ BIT BMI BNE BPL BRK BVC BVS CLC CLD CLI CLV CMP CPX CPY DEC DEX DEY
 EOR INC INX INY JMP JSR LDA LDX LDY LSR NOP ORA PHA PHP PLA PLP ROL ROR RTI RTS SBC SEC SED SEI STA STX
