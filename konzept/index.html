@@ -373,7 +373,7 @@ const bom=[['Kern (gebraucht)'],
 ['Anschlüsse'],
 ['Strombuchse','USB-B, THT',1,.60],['USB-Host','USB-A, THT',1,.60],['Seriell','DB9 Stecker, gewinkelt',1,1.00],['Joystick-Ports','DB9 Stecker, gewinkelt',2,1.00],['Bild und Ton','AV-Buchse 3-fach gestapelt',1,1.50],['C64-Tastatur','Stiftleiste 1×20',1,.50],['Schalter, 3 Taster, 2 LEDs','THT',1,1.50],['Stift- und Buchsenleisten','Module, Jumper',1,3.50],
 ['Passiv und Fassungen'],
-['IC-Fassungen','7×40, 2×32, 28, 2×24, 4×20, 4×16, 5×14, 2×8',1,7.00],['Kondensatoren, Widerstände, Polyfuse 2 A','100 nF, Elkos, Mischer-Netz',1,5.00]];
+['IC-Fassungen','7×40, 2×32, 28, 2×24, 5×20, 4×16, 5×14, 2×8',1,7.00],['Kondensatoren, Widerstände, Polyfuse 2 A','100 nF, Elkos, Mischer-Netz',1,5.00]];
 const eur=v=>v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
 let sum=0;
 const rows=bom.map(r=>{if(r.length==1)return `<tr class="grp"><td colspan="4">${r[0]}</td></tr>`;const t=r[2]*r[3];sum+=t;return `<tr><td data-l="Teil">${r[0]}</td><td data-l="Typ">${r[1]}</td><td data-l="Anzahl" class="n">${r[2]}</td><td data-l="ca. €" class="n">${eur(t)}</td></tr>`});

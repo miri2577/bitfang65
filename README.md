@@ -24,7 +24,8 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 
 ## Inhalt
 
-- [`konzept/index.html`](konzept/index.html) – das vollständige Konzept mit Platinenbild, Blockschaltbild, Speicherkarten, Pin-Budget, Stückliste, Bauplan und Risiken. Im Browser öffnen.
+- **Konzept online:** https://miri2577.github.io/bitfang65/ – Platinenbild, Blockschaltbild, Speicherkarten, Pin-Budget, Stückliste, Bauplan und Risiken.
+- [`konzept/index.html`](konzept/index.html) – dieselbe Seite als Datei.
 
 ## Bauplan
 
@@ -42,3 +43,10 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 ## ROMs
 
 Dieses Repository enthält **keine** urheberrechtlich geschützten ROM-Abbilder. Für den C64-Modus gibt es die freien OpenROMs des MEGA65-Projekts oder lizenzierte Original-ROMs (z. B. C64 Forever). Für den Apple-IIe-Modus wird ein Abbild aus einem eigenen Gerät benötigt.
+
+## Lizenz
+
+- **Hardware** (Schaltplan, Platinenlayout, Gehäuse, Konzept-Dokumentation): [CERN-OHL-S-2.0](LICENSE-HARDWARE). Wer die Hardware verändert und weitergibt, muss die geänderten Quellen ebenfalls offenlegen.
+- **Software** (ROM-Quelltexte, Pico- und ESP32-Firmware, Werkzeuge): [MIT](LICENSE-SOFTWARE).
+
+Fremde ROM-Abbilder sind von diesen Lizenzen nicht erfasst und nicht Teil des Repositorys.
