@@ -41,7 +41,7 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 
 1. ✓ Konzept
 2. ✓ Schaltplan in KiCad 10 (erzeugt, ERC sauber), CPLD-Logik simuliert und gefittet (76/128 Makrozellen, Pins wie im Schaltplan), Timing gerechnet
-3. ◐ Emulator und eigenes ROM: Emulator (C/SDL2, `emu/`) läuft, 6502-Kern besteht Dormanns Funktionstest; Microsofts BASIC 1.1 aus dem MIT-Quelltext übersetzt (`tools/m10toca65.py`, `basic/`), startet mit 48 383 Bytes frei. dazu Bildschirmeditor wie beim C64 und eigene Befehle für Grafik, Ton und SD-Karte ([`docs/basic.md`](docs/basic.md)). Offen: Monitor, Selbsttest-ROM
+3. ◐ Emulator und eigenes ROM: Emulator (C/SDL2, `emu/`) läuft, 6502-Kern besteht Dormanns Funktionstest; Microsofts BASIC 1.1 aus dem MIT-Quelltext übersetzt (`tools/m10toca65.py`, `basic/`), startet mit 48 383 Bytes frei. dazu Bildschirmeditor wie beim C64 und eigene Befehle für Grafik, Ton und SD-Karte ([`docs/basic.md`](docs/basic.md)), Maschinensprache-Monitor mit Assembler ([`docs/monitor.md`](docs/monitor.md)). Offen: Selbsttest-ROM
 4. Pico-Grundfirmware (Video, USB, SD, Menü)
 5. Layout und Bestellung
 6. Bestücken, eigener Modus

@@ -17,9 +17,9 @@ import sys
 # (alter Text, neuer Text) – jeder alte Text muss genau einmal vorkommen.
 # Eigene Befehle (basic/ext.s): Schlüsselwort → Routine
 EXT_WORDS = ["CLS", "COLOR", "LOCATE", "MODE", "PLOT", "LINE", "BOX", "CIRCLE", "SOUND", "PLAY", "QUIET",
-             "LOAD", "SAVE", "DIR", "KILL"]
+             "LOAD", "SAVE", "DIR", "KILL", "MON", "SYS"]
 EXT_HANDLER = ["XCLS", "XCOLOR", "XLOCAT", "XMODE", "XPLOT", "XLINE", "XBOX", "XCIRCL", "XSOUND", "XPLAY",
-               "XQUIET", "XLOAD", "XSAVE", "XDIR", "XKILL"]
+               "XQUIET", "XLOAD", "XSAVE", "XDIR", "XKILL", "XMON", "XSYS"]
 
 PATCHES = [
     # Schalter: eigener Rechner "STM" (REALIO=5) als Grundlage, ROM ab $D000, Programmtext ab $0300
@@ -76,7 +76,7 @@ EXPORTS = ["INIT", "READY", "START", "TRMPOS", "TXTTAB", "VARTAB", "MEMSIZ", "FR
            "ISCNTC", "LINGET", "FNDLIN", "LOWTR", "STREND", "ARYTAB", "PRTFLG", "INPFLG", "VALTYP",
            "INTFLG", "DSCTMP", "FRESTR", "STRINI", "PUTNEW", "STRSPA", "FRETMS", "FREFAC", "QINT",
            "MOVFM", "MOVMF", "FOUT", "FIN", "CONINT", "GTBYTC", "CHKCLS", "CHKOPN", "SYNCHR",
-           "POKER", "LNKPRG", "RUNC", "TYPERR", "OUTQST", "OMERR"]
+           "POKER", "LNKPRG", "RUNC", "TYPERR", "OUTQST", "OMERR", "STKINI"]
 IMPORTS = ["BFOUT", "BFGET", "BFIN", "BFINLN"] + EXT_HANDLER
 
 MNEM = set("""ADC AND ASL BCC BCS BEQ BIT BMI BNE BPL BRK BVC BVS CLC CLD CLI CLV CMP CPX CPY DEC DEX DEY

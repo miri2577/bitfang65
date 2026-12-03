@@ -3,7 +3,7 @@
 ; Lizenz: MIT (siehe LICENSE-SOFTWARE).
 
         .setcpu "6502"
-        .import INIT
+        .import INIT, MIRQ
         .importzp TRMPOS
         .export BFOUT, BFGET, BFIN, BFINLN
 
@@ -11,6 +11,7 @@ KBD     = $C000         ; nächstes Zeichen, 0 = keins
 KSTAT   = $C001         ; Bit 7 = Zeichen da, Bit 6 = STOP
 CHROUT  = $C002
 STATUS  = $C003
+P0      = $C004
 CMD     = $C00C
 DATA    = $C00D
 CURX    = $C00E
@@ -41,7 +42,9 @@ BFIN:   lda KSTAT
 ; Zeile eingeben über den Bildschirmeditor des Pico (Befehl INPUT $09): Cursortasten,
 ; Überschreiben, Einfügen/Löschen; RETURN liefert die logische Zeile unter dem Cursor in DATA.
 ; Ende: BUF ist mit 0 abgeschlossen, A = 0, X/Y zeigen auf BUF-1.
-BFINLN: lda #$09
+BFINLN: lda #0                  ; ab Startspalte (ohne Fragetext)
+        sta P0
+        lda #$09
         sta CMD
 @warte: lda STATUS
         bmi @warte
@@ -74,7 +77,6 @@ RESET:  sei
         jmp INIT
 
 NMI:    rti
-IRQ:    rti
 
         .segment "VECTORS"
-        .word NMI, RESET, IRQ
+        .word NMI, RESET, MIRQ

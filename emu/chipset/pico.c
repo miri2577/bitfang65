@@ -175,11 +175,11 @@ static void ed_key(bf_pico *s, uint8_t k) {
     }
 }
 
-static void ed_start(bf_pico *s) {
+static void ed_start(bf_pico *s, int whole) {
     if (s->wrap) { s->wrap = 0; s->cx = 0; newline(s); s->link[s->cy] = 1; }
     s->editing = 1;
     s->ed_row = s->cy;
-    s->ed_col = s->cx;
+    s->ed_col = whole ? 0 : s->cx;          /* whole: ganze Zeile samt Vorgabe liefern */
     s->status = 0x80;                        /* läuft, bis RETURN */
     while (s->editing && s->khead != s->ktail) {   /* schon getippte Tasten */
         uint8_t k = s->kbuf[s->ktail];
@@ -259,7 +259,7 @@ static void command(bf_pico *s, uint8_t cmd) {
     } break;
     case 0x07: circle(s, x1, y1, p[3], pcol(s, p[4])); break;
     case 0x08: p[0] = (x1 < BF_GFX_W && y1 < BF_GFX_H) ? s->gfx[y1][x1] : 0; break;
-    case 0x09: ed_start(s); s->data_fresh = 1; return;
+    case 0x09: ed_start(s, p[0] & 1); s->data_fresh = 1; return;
     case 0x10: if (h->sound) h->sound(h->user, p[0], p[1] | (p[2] << 8), p[3], p[4]); break;
     case 0x11: if (h->play) h->play(h->user, din_str(s)); break;
     case 0x12: if (h->quiet) h->quiet(h->user); break;

@@ -58,7 +58,7 @@ Ein- und Ausgabe arbeiten mit **ASCII**. Codes ab 128 sind Blockgrafik (PETSCII-
 | $06 | `BOX` | wie `LINE`, P7 = 1 gefüllt | – |
 | $07 | `CIRCLE` | P0/P1 = x, P2 = y, P3 = Radius, P4 = Farbe | – |
 | $08 | `POINT` | P0/P1 = x, P2 = y | P0 = Farbe |
-| $09 | `INPUT` | – | Zeile über den Bildschirmeditor; `STATUS` Bit 7, bis RETURN gedrückt ist. Danach steht die Zeile in `DATA` (mit 0 abgeschlossen), P0 = Länge |
+| $09 | `INPUT` | P0 Bit 0 = ganze Zeile ab Spalte 0 liefern (Monitor) | Zeile über den Bildschirmeditor; `STATUS` Bit 7, bis RETURN gedrückt ist. Danach steht die Zeile in `DATA` (mit 0 abgeschlossen), P0 = Länge |
 | $10 | `SOUND` | P0 = Stimme 0–2, P1/P2 = Frequenz Hz, P3 = Dauer in 1/60 s, P4 = Lautstärke 0–15 | – |
 | $11 | `PLAY` | Text über `DATA`, abgeschlossen mit 0 (MSX-Schreibweise) | – |
 | $12 | `QUIET` | – | Ton aus |

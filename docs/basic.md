@@ -29,6 +29,8 @@ Die Befehle reichen ihre Parameter nur an den Pico weiter (`basic/ext.s`, [Pico-
 | `SAVE "name"` | Programm speichern |
 | `DIR ["muster"]` | Inhaltsverzeichnis |
 | `KILL "name"` | Datei löschen |
+| `MON` | Maschinensprache-Monitor ([monitor.md](monitor.md)) |
+| `SYS adresse` | Maschinenprogramm aufrufen, `RTS` kehrt zurück |
 
 Ohne Farbangabe zeichnen die Grafikbefehle in der Vordergrundfarbe. Im Grafikmodus erscheinen `PRINT`-Ausgaben als Zeichen in der Grafik.
 
