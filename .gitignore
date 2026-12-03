@@ -28,3 +28,6 @@ vendor/
 __pycache__/
 hardware/cpld/*.vvp
 hardware/cpld/build/
+emu/build/
+emu/build_cfg.log
+hardware/cpld/*.vvp

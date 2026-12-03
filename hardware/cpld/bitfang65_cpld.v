@@ -32,7 +32,8 @@ module bitfang65_cpld (
 
     // ------------------------------------------------------------ Zustand
     // Eigener Modus
-    reg        fwe;        // Flash-Schreibfenster $8000–$BFFF aktiv
+    reg        fwin;       // Flashfenster $8000–$BFFF eingeblendet (lesen)
+    reg        fwe;        // Flash im Fenster beschreibbar
     reg [1:0]  obank;      // RAM-Bank für $8000–$BFFF (physisch Bank 4..7)
     reg [4:0]  fpage;      // 16-KB-Flashseite im Schreibfenster
     // Apple IIe
@@ -49,7 +50,7 @@ module bitfang65_cpld (
 
     always @(posedge nphi0 or negedge nreset) begin
         if (!nreset) begin
-            fwe <= 0; obank <= 0; fpage <= 0;
+            fwin <= 0; fwe <= 0; obank <= 0; fpage <= 0;
             store80 <= 0; ramrd <= 0; ramwrt <= 0; intcx <= 0; altzp <= 0; slotc3 <= 0;
             page2 <= 0; hires <= 0; intc8 <= 0;
             lc_ram <= 0; lc_bank1 <= 0; lc_pre <= 0; lc_wr <= 1;   // IIe-Reset: ROM lesen, RAM schreiben, Bank 2
@@ -57,7 +58,8 @@ module bitfang65_cpld (
         end else begin
             case (mode)
             M_OWN: begin
-                if (wr && a[15:4] == 12'hC0D) begin fwe <= d[0]; obank <= d[2:1]; end
+                if (wr && a[15:3] == 13'h181A) begin fwin <= d[0]; obank <= d[2:1]; end   // $C0D0–$C0D7
+                if (wr && a[15:3] == 13'h181B) fwe <= d[0];                                  // $C0D8–$C0DF
                 if (wr && a[15:5] == 11'b1100_0000_111) fpage <= a[4:0];      // $C0E0–$C0FF
             end
             M_APPLE: begin
@@ -122,7 +124,7 @@ module bitfang65_cpld (
         M_OWN: begin
             if (!a[15]) begin ram_r = 1; ram_w = 1; end
             else if (hi < 4'hC) begin
-                if (fwe) begin rom_r = 1; rom_w = 1; rpage = fpage; end
+                if (fwin) begin rom_r = 1; rom_w = 1; rpage = fpage; end
                 else begin ram_r = 1; ram_w = 1; bank = {1'b1, obank}; end
             end else if (hi == 4'hC) begin
                 if (io_c0) case (a[7:4])

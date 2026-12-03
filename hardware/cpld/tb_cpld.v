@@ -65,8 +65,10 @@ module tb;
         R(16'hC04F, "CIA1"); R(16'hC050, "CIA2"); R(16'hC065, "SID1"); R(16'hC09F, "SID2");
         R(16'hC0A0, "EXP0"); R(16'hC0C0, "EXP1"); R(16'hC200, "EXP2"); R(16'hC900, "EXP3");
         W(16'hC0D0, 3'b100, "-"); R(16'h9000, "RAM6");                 // RAM-Bank 2 → physisch 6
-        W(16'hC0E5, 0, "-");      W(16'hC0D0, 3'b001, "-");            // Flashseite 5, Schreibfenster an
-        R(16'h8000, "ROM5"); W(16'hBFFF, 0, "ROM5");
+        W(16'hC0E5, 0, "-");      W(16'hC0D0, 3'b001, "-");            // Flashseite 5, Fenster an
+        R(16'h8000, "ROM5"); W(16'hBFFF, 0, "-");                      // ohne Freigabe kein Schreiben
+        W(16'hC0D8, 3'b001, "-"); W(16'hBFFF, 0, "ROM5");              // Schreibfreigabe
+        W(16'hC0DF, 0, "-");      W(16'hBFFF, 0, "-");  R(16'hA000, "ROM5");
         W(16'hC0D0, 0, "-");      R(16'h8000, "RAM4");
         ninh = 0; R(16'h1234, "-"); W(16'h1234, 0, "RAM0"); R(16'hC010, "-"); ninh = 1;
 
