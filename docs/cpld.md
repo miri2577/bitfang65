@@ -1,6 +1,6 @@
 # Bitfang 65 – CPLD-Logik (ATF1508AS)
 
-Quelle: [`hardware/cpld/bitfang65_cpld.v`](../hardware/cpld/bitfang65_cpld.v). Die Testbench [`tb_cpld.v`](../hardware/cpld/tb_cpld.v) prüft 137 Buszyklen in allen Modi.
+Quelle: [`hardware/cpld/bitfang65_cpld.v`](../hardware/cpld/bitfang65_cpld.v). Die Testbench [`tb_cpld.v`](../hardware/cpld/tb_cpld.v) prüft 142 Buszyklen in allen Modi.
 
 ```
 export PATH=/e/Tools/oss-cad-suite/bin:/e/Tools/oss-cad-suite/lib:$PATH
@@ -27,20 +27,21 @@ cd hardware/cpld && iverilog -g2012 -o tb.vvp tb_cpld.v bitfang65_cpld.v && vvp 
 | Adresse | Inhalt |
 |---|---|
 | $0000–$7FFF | RAM Bank 0 |
-| $8000–$BFFF | RAM Bank 4–7 (Register `obank`), oder bei `fwe` = 1 Flash-Schreibfenster (16-KB-Seite `fpage`) |
+| $8000–$BFFF | RAM Bank 4–7 (Register `obank`), oder bei `fwin` = 1 Flashfenster (16-KB-Seite `fpage`), beschreibbar nur bei `fwe` = 1 |
 | $C000–$C00F | Pico (Tastatur, Bild, SD, Menü) |
 | $C010 / $C020 | VIA1 / VIA2 (YM2149) |
 | $C030 | ACIA |
 | $C040 / $C050 | CIA1 / CIA2 |
 | $C060–$C07F / $C080–$C09F | SID1 / SID2 |
 | $C0A0–$C0BF / $C0C0–$C0CF | /EXP0 / /EXP1 |
-| $C0D0 (schreiben) | D0 = `fwe` Flash-Schreibfenster, D1–D2 = `obank` |
+| $C0D0–$C0D7 (schreiben) | D0 = `fwin` Flashfenster einblenden, D1–D2 = `obank` |
+| $C0D8–$C0DF (schreiben) | D0 = `fwe` Flash im Fenster beschreibbar |
 | $C0E0–$C0FF (schreiben) | `fpage` = A4–A0 (Flashseite 0–31) |
 | $C100–$C7FF / $C800–$CFFF | /EXP2 / /EXP3 |
 | $D000–$FFFF | Flash lesen (Abbild 0), Schreiben geht ins RAM darunter |
 
 **Flash beschreiben (SST39SF040, Befehlsadressen $5555/$2AAA):** Das Programm läuft im RAM unter $8000 und sperrt die IRQs.
-1. `fwe` setzen.
+1. `fwin` und `fwe` setzen. Zum bloßen Lesen von Flashseiten (z. B. ROM-Erweiterungen) genügt `fwin`; Schreibzugriffe gehen dann ins Leere.
 2. Für jeden Befehlszyklus mit `fpage` das Flash-Bit A14 einstellen:
    - $5555: Seite mit A14 = 1, Zugriff auf $9555.
    - $2AAA: Seite mit A14 = 0, Zugriff auf $AAAA.
@@ -115,13 +116,13 @@ Gebaut mit `hardware/cpld/fit.sh`: Yosys → EDIF → Microchip-Fitter `fit1508.
 
   | Größe | Belegt | Anteil |
   |---|---|---|
-  | Makrozellen | 78 von 128 | 60 % |
-  | Flipflops | 27 | |
-  | Produktterme | 285 | |
+  | Makrozellen | 76 von 128 | 59 % |
+  | Flipflops | 28 | |
+  | Produktterme | 260 | |
   | I/O-Pins | 54 von 64 | |
   | dedizierte Eingänge | 4 von 4 | |
 
-  Zusammen mit Foldback-Logik sind 114 von 128 Zellen belegt (89 %). Für den Ausbau von PET und VIC-20 ist das knapp. Notfalls wandert deren Ein-/Ausgabe ganz in den Pico.
+  Zusammen mit Foldback-Logik sind 104 von 128 Zellen belegt (81 %). Für den Ausbau von PET und VIC-20 ist das knapp. Notfalls wandert deren Ein-/Ausgabe ganz in den Pico.
 - **Pinbelegung:** `tools/cpld_pins.py` erzeugt sie aus `design.py`, und `fit.sh` prüft sie nach dem Fit gegen den Bericht. Ergebnis: 54 von 54 Pins wie im Schaltplan.
 
 **Werkzeuge einrichten (einmalig):**

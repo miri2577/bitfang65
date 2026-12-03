@@ -1,4 +1,4 @@
-Atmel ATF1508 Fitter Version 1918 ,running Thu Dec 03 08:26:19 2026
+Atmel ATF1508 Fitter Version 1918 ,running Thu Dec 03 08:38:28 2026
 
 
 
@@ -63,10 +63,6 @@ fit1508
 ---------------------------------------------------------
  Fitter_Pass 2, Preassign = KEEP, CASCADE_LOGIC : (TRY) 
  ... 
- ## Warning : Placement fail 
----------------------------------------------------------
- Fitter_Pass 3, Preassign = KEEP, CASCADE_LOGIC : (OFF) 
- ... 
 
 Performing global Output Enable pin assignments ...
 
@@ -91,148 +87,138 @@ ninh assigned to pin  84
 
 Attempt to place floating signals ...
 ------------------------------------
-id00080QN is placed at feedback node 602 (MC 2)
 A_7 is placed at pin 12 (MC 3)
-id00387 is placed at feedback node 603 (MC 3)
-id00374 is placed at feedback node 604 (MC 4)
 A_6 is placed at pin 11 (MC 5)
 id00372 is placed at feedback node 605 (MC 5)
 A_5 is placed at pin 10 (MC 6)
-id00366 is placed at feedback node 606 (MC 6)
-id00365 is placed at feedback node 607 (MC 7)
-id00274Q is placed at foldback expander node 307 (MC 7)
+id00369 is placed at feedback node 606 (MC 6)
+id00370 is placed at feedback node 607 (MC 7)
 A_4 is placed at pin 9 (MC 8)
-id00362 is placed at feedback node 608 (MC 8)
-id00228QN is placed at foldback expander node 308 (MC 8)
-id00207Q is placed at feedback node 609 (MC 9)
-id00241QN is placed at foldback expander node 309 (MC 9)
-id00363 is placed at feedback node 610 (MC 10)
-id00051QN is placed at foldback expander node 310 (MC 10)
+id00366 is placed at feedback node 608 (MC 8)
+id00001 is placed at feedback node 609 (MC 9)
+id00242QN is placed at foldback expander node 309 (MC 9)
+id00186QN is placed at feedback node 610 (MC 10)
+id00256QN is placed at foldback expander node 310 (MC 10)
 A_3 is placed at pin 8 (MC 11)
-id00047Q is placed at feedback node 611 (MC 11)
-id00226Q is placed at foldback expander node 311 (MC 11)
-id00123Q is placed at feedback node 612 (MC 12)
-id00065Q is placed at foldback expander node 312 (MC 12)
+id00159QN is placed at feedback node 611 (MC 11)
+id00063QN is placed at foldback expander node 311 (MC 11)
+id00103Q is placed at feedback node 612 (MC 12)
+id00098Q is placed at foldback expander node 312 (MC 12)
 A_2 is placed at pin 6 (MC 13)
-id00367 is placed at feedback node 613 (MC 13)
-id00056Q is placed at foldback expander node 313 (MC 13)
+XXL_578 is placed at feedback node 613 (MC 13)
 A_1 is placed at pin 5 (MC 14)
-id00074Q is placed at feedback node 614 (MC 14)
-XXL_574 is placed at feedback node 615 (MC 15)
+XXL_573 is placed at feedback node 614 (MC 14)
+XXL_576 is placed at feedback node 615 (MC 15)
 A_0 is placed at pin 4 (MC 16)
-XXL_573 is placed at feedback node 616 (MC 16)
+XXL_575 is placed at feedback node 616 (MC 16)
 A_14 is placed at pin 22 (MC 17)
 A_13 is placed at pin 21 (MC 19)
-id00373 is placed at feedback node 619 (MC 19)
-id00060Q is placed at foldback expander node 319 (MC 19)
-id00381 is placed at feedback node 620 (MC 20)
-FB_2_id00226Q is placed at foldback expander node 320 (MC 20)
 A_12 is placed at pin 20 (MC 21)
-id00201QN is placed at feedback node 621 (MC 21)
-id00384 is placed at feedback node 622 (MC 22)
-id00383 is placed at feedback node 623 (MC 23)
+id00191QN is placed at feedback node 621 (MC 21)
+id00388 is placed at feedback node 622 (MC 22)
+id00305Q is placed at foldback expander node 322 (MC 22)
+id00374 is placed at feedback node 623 (MC 23)
+id00295Q is placed at foldback expander node 323 (MC 23)
 A_11 is placed at pin 18 (MC 24)
-id00379 is placed at feedback node 624 (MC 24)
+id00385 is placed at feedback node 624 (MC 24)
+id00286Q is placed at foldback expander node 324 (MC 24)
 A_10 is placed at pin 17 (MC 25)
-id00385 is placed at feedback node 625 (MC 25)
-id00299Q is placed at foldback expander node 325 (MC 25)
-id00369 is placed at feedback node 626 (MC 26)
-FB_2_id00274Q is placed at foldback expander node 326 (MC 26)
+id00367 is placed at feedback node 625 (MC 25)
+id00273Q is placed at foldback expander node 325 (MC 25)
+id00382 is placed at feedback node 626 (MC 26)
+id00250Q is placed at foldback expander node 326 (MC 26)
 A_9 is placed at pin 16 (MC 27)
-id00368 is placed at feedback node 627 (MC 27)
-id00262Q is placed at foldback expander node 327 (MC 27)
-id00376 is placed at feedback node 628 (MC 28)
-id00319Q is placed at foldback expander node 328 (MC 28)
+id00390 is placed at feedback node 627 (MC 27)
+id00276Q is placed at foldback expander node 327 (MC 27)
+id00379 is placed at feedback node 628 (MC 28)
+FB_2_id00256QN is placed at foldback expander node 328 (MC 28)
 A_8 is placed at pin 15 (MC 29)
-XXL_571 is placed at feedback node 631 (MC 31)
+id00373 is placed at feedback node 629 (MC 29)
+id00055Q is placed at foldback expander node 329 (MC 29)
+XXL_571 is placed at feedback node 630 (MC 30)
+XXL_577 is placed at feedback node 631 (MC 31)
 TDI is placed at pin 14 (MC 32)
-XXL_564 is placed at feedback node 632 (MC 32)
+XXL_574 is placed at feedback node 632 (MC 32)
 mode_1 is placed at pin 31 (MC 35)
 mode_0 is placed at pin 30 (MC 37)
 D_2 is placed at pin 29 (MC 38)
-id00168Q is placed at foldback expander node 338 (MC 38)
-id00068Q is placed at foldback expander node 339 (MC 39)
+SF565 is placed at feedback node 639 (MC 39)
 D_1 is placed at pin 28 (MC 40)
-XXL_563 is placed at feedback node 640 (MC 40)
-id00179Q is placed at foldback expander node 341 (MC 41)
-id00129Q is placed at feedback node 642 (MC 42)
-FB_3_id00060Q is placed at foldback expander node 342 (MC 42)
+id00377 is placed at feedback node 640 (MC 40)
+id00368 is placed at feedback node 641 (MC 41)
+id00375 is placed at feedback node 642 (MC 42)
 D_0 is placed at pin 27 (MC 43)
-FB_3_id00051QN is placed at foldback expander node 343 (MC 43)
-XXL_569 is placed at feedback node 644 (MC 44)
+id00387 is placed at feedback node 643 (MC 43)
+id00386 is placed at feedback node 644 (MC 44)
 rw is placed at pin 25 (MC 45)
-id00382 is placed at feedback node 645 (MC 45)
+id00380 is placed at feedback node 645 (MC 45)
+id00310QN is placed at foldback expander node 345 (MC 45)
 A_15 is placed at pin 24 (MC 46)
-id00380 is placed at feedback node 646 (MC 46)
-XXL_566 is placed at feedback node 647 (MC 47)
+id00378 is placed at feedback node 646 (MC 46)
+FB_3_id00250Q is placed at foldback expander node 346 (MC 46)
+id00389 is placed at feedback node 647 (MC 47)
+id00224Q is placed at foldback expander node 347 (MC 47)
 TMS is placed at pin 23 (MC 48)
-id00001 is placed at feedback node 648 (MC 48)
+id00053Q is placed at feedback node 648 (MC 48)
 ram_a_1 is placed at pin 41 (MC 49)
 ram_a_0 is placed at pin 40 (MC 51)
 ram_we_n is placed at pin 39 (MC 53)
 ram_oe_n is placed at pin 37 (MC 56)
 ram_ce_n is placed at pin 36 (MC 57)
+id00064Q is placed at foldback expander node 358 (MC 58)
 sid2_adr_1 is placed at pin 35 (MC 59)
+FB_4_id00055Q is placed at foldback expander node 359 (MC 59)
+id00041Q is placed at foldback expander node 360 (MC 60)
 sid2_adr_0 is placed at pin 34 (MC 61)
-id00052Q is placed at foldback expander node 361 (MC 61)
-id00062Q is placed at foldback expander node 362 (MC 62)
-FB_4_id00051QN is placed at foldback expander node 363 (MC 63)
+FB_4_id00063QN is placed at foldback expander node 361 (MC 61)
+SF567 is placed at feedback node 663 (MC 63)
 mode_2 is placed at pin 33 (MC 64)
-XXL_570 is placed at feedback node 664 (MC 64)
+id00079QN is placed at feedback node 664 (MC 64)
+id00061Q is placed at foldback expander node 364 (MC 64)
 ram_a_2 is placed at pin 44 (MC 65)
 rom_ce_n is placed at pin 45 (MC 67)
 rom_oe_n is placed at pin 46 (MC 69)
 rom_we_n is placed at pin 48 (MC 72)
 rom_a_0 is placed at pin 49 (MC 73)
-id00249Q is placed at foldback expander node 374 (MC 74)
 rom_a_1 is placed at pin 50 (MC 75)
-id00087Q is placed at foldback expander node 375 (MC 75)
-id00370 is placed at feedback node 676 (MC 76)
-FB_5_id00062Q is placed at foldback expander node 376 (MC 76)
+id00365 is placed at feedback node 676 (MC 76)
+id00141Q is placed at foldback expander node 376 (MC 76)
 rom_a_2 is placed at pin 51 (MC 77)
-id00070Q is placed at foldback expander node 377 (MC 77)
-XXL_562 is placed at feedback node 678 (MC 78)
-XXL_561 is placed at feedback node 679 (MC 79)
+id00101QN is placed at foldback expander node 377 (MC 77)
+XXL_568 is placed at feedback node 678 (MC 78)
+XXL_570 is placed at feedback node 679 (MC 79)
 rom_a_3 is placed at pin 52 (MC 80)
-FB_5_id00060Q is placed at foldback expander node 380 (MC 80)
+FB_5_id00055Q is placed at foldback expander node 380 (MC 80)
 rom_a_4 is placed at pin 54 (MC 83)
 cs_cia1_n is placed at pin 55 (MC 85)
 cs_cia2_n is placed at pin 56 (MC 86)
+id00384 is placed at feedback node 687 (MC 87)
 cs_via1_n is placed at pin 57 (MC 88)
-id00364 is placed at feedback node 689 (MC 89)
-id00378 is placed at feedback node 690 (MC 90)
 cs_via2_n is placed at pin 58 (MC 91)
-id00371 is placed at feedback node 692 (MC 92)
 cs_acia_n is placed at pin 60 (MC 93)
 cs_sid1_n is placed at pin 61 (MC 94)
-FB_6_id00249Q is placed at foldback expander node 394 (MC 94)
-id00386 is placed at feedback node 695 (MC 95)
-FB_6_id00060Q is placed at foldback expander node 395 (MC 95)
+id00383 is placed at feedback node 695 (MC 95)
+FB_6_id00224Q is placed at foldback expander node 395 (MC 95)
 TCK is placed at pin 62 (MC 96)
-XXL_572 is placed at feedback node 696 (MC 96)
+id00376 is placed at feedback node 696 (MC 96)
+FB_6_id00063QN is placed at foldback expander node 396 (MC 96)
 cs_sid2_n is placed at pin 63 (MC 97)
 exp_n_0 is placed at pin 64 (MC 99)
 exp_n_1 is placed at pin 65 (MC 101)
-id00377 is placed at feedback node 703 (MC 103)
+id00391 is placed at feedback node 703 (MC 103)
+FB_7_id00224Q is placed at foldback expander node 403 (MC 103)
 exp_n_2 is placed at pin 67 (MC 104)
 exp_n_3 is placed at pin 68 (MC 105)
-FB_7_id00262Q is placed at foldback expander node 405 (MC 105)
-id00156QN is placed at feedback node 706 (MC 106)
-id00142Q is placed at foldback expander node 406 (MC 106)
-FB_7_id00068Q is placed at foldback expander node 407 (MC 107)
-SF559 is placed at feedback node 708 (MC 108)
-FB_7_id00062Q is placed at foldback expander node 408 (MC 108)
-FB_7_id00060Q is placed at foldback expander node 409 (MC 109)
-XXL_567 is placed at feedback node 710 (MC 110)
-FB_7_id00056Q is placed at foldback expander node 410 (MC 110)
-XXL_568 is placed at feedback node 711 (MC 111)
+id00381 is placed at feedback node 710 (MC 110)
+FB_7_id00273Q is placed at foldback expander node 410 (MC 110)
 TDO is placed at pin 71 (MC 112)
-SF560 is placed at feedback node 712 (MC 112)
-SF558 is placed at feedback node 722 (MC 122)
-XXL_565 is placed at feedback node 724 (MC 124)
-FB_8_id00062Q is placed at foldback expander node 426 (MC 126)
-id00375 is placed at feedback node 727 (MC 127)
-FB_8_id00051QN is placed at foldback expander node 428 (MC 128)
+id00371 is placed at feedback node 712 (MC 112)
+FB_7_id00063QN is placed at foldback expander node 412 (MC 112)
+XXL_569 is placed at feedback node 716 (MC 116)
+XXL_572 is placed at feedback node 719 (MC 119)
+id00083QN is placed at feedback node 721 (MC 121)
+id00071Q is placed at feedback node 722 (MC 122)
+FB_8_id00063QN is placed at foldback expander node 428 (MC 128)
 
                                                    n                                
                                                 n  r                                
@@ -289,344 +275,349 @@ NC = Unused I/O pins which must be unconnected on the board
 
 Universal-Interconnect-Multiplexer assignments
 ------------------------------------------------
-FanIn assignment for block A [32]
+FanIn assignment for block A [33]
 {
-A_2,A_9,A_4,A_3,A_7,A_11,A_0,A_15,A_6,A_10,A_5,A_12,A_1,A_13,A_8,A_14,
+A_2,A_6,A_9,A_4,A_3,A_7,A_11,A_0,A_13,A_14,A_10,A_15,A_1,A_5,A_12,A_8,
 D_0,D_1,D_2,
-id00362,id00365,id00374,id00372,id00380,id00366,id00387,id00367,id00363,
-mode_0,mode_1,mode_2,
+id00366,id00370,id00369,id00001,id00159QN,id00372,id00071Q,
+mode_1,mode_0,mode_2,
+ninh,
 rw,
+sid2_adr_1,sid2_adr_0,
 }
 Multiplexer assignment for block A
-A_2			(MC15	P)   : MUX 0		Ref (A13p)
-mode_0			(MC26	P)   : MUX 1		Ref (C37p)
-A_9			(MC23	P)   : MUX 2		Ref (B27p)
-A_4			(MC13	P)   : MUX 3		Ref (A8p)
-id00362			(MC6	FB)  : MUX 4		Ref (A8fb)
-A_3			(MC14	P)   : MUX 6		Ref (A11p)
-A_7			(MC10	P)   : MUX 7		Ref (A3p)
-id00365			(MC5	FB)  : MUX 8		Ref (A7fb)
-A_11			(MC21	P)   : MUX 9		Ref (B24p)
-A_0			(MC17	P)   : MUX 10		Ref (A16p)
-A_15			(MC31	P)   : MUX 12		Ref (C46p)
-A_6			(MC11	P)   : MUX 13		Ref (A5p)
-A_10			(MC22	P)   : MUX 14		Ref (B25p)
-A_5			(MC12	P)   : MUX 15		Ref (A6p)
-A_12			(MC20	P)   : MUX 17		Ref (B21p)
-rw			(MC30	P)   : MUX 18		Ref (C45p)
-id00374			(MC2	FB)  : MUX 20		Ref (A4fb)
-A_1			(MC16	P)   : MUX 22		Ref (A14p)
-mode_1			(MC25	P)   : MUX 23		Ref (C35p)
-id00372			(MC3	FB)  : MUX 24		Ref (A5fb)
-id00380			(MC9	FB)  : MUX 25		Ref (C46fb)
-id00366			(MC4	FB)  : MUX 26		Ref (A6fb)
-A_13			(MC19	P)   : MUX 27		Ref (B19p)
-D_0			(MC29	P)   : MUX 28		Ref (C43p)
-D_1			(MC28	P)   : MUX 29		Ref (C40p)
-A_8			(MC24	P)   : MUX 32		Ref (B29p)
-A_14			(MC18	P)   : MUX 33		Ref (B17p)
-D_2			(MC27	P)   : MUX 35		Ref (C38p)
-id00387			(MC1	FB)  : MUX 36		Ref (A3fb)
-id00367			(MC8	FB)  : MUX 37		Ref (A13fb)
+A_2			(MC13	P)   : MUX 0		Ref (A13p)
+A_6			(MC9	P)   : MUX 1		Ref (A5p)
+A_9			(MC21	P)   : MUX 2		Ref (B27p)
+A_4			(MC11	P)   : MUX 3		Ref (A8p)
+id00366			(MC4	FB)  : MUX 4		Ref (A8fb)
+A_3			(MC12	P)   : MUX 6		Ref (A11p)
+A_7			(MC8	P)   : MUX 7		Ref (A3p)
+id00370			(MC3	FB)  : MUX 8		Ref (A7fb)
+A_11			(MC19	P)   : MUX 9		Ref (B24p)
+A_0			(MC15	P)   : MUX 10		Ref (A16p)
+A_13			(MC17	P)   : MUX 11		Ref (B19p)
+id00369			(MC2	FB)  : MUX 12		Ref (A6fb)
+A_14			(MC16	P)   : MUX 13		Ref (B17p)
+A_10			(MC20	P)   : MUX 14		Ref (B25p)
+mode_1			(MC23	P)   : MUX 15		Ref (C35p)
+id00001			(MC5	FB)  : MUX 17		Ref (A9fb)
+rw			(MC28	P)   : MUX 18		Ref (C45p)
+A_15			(MC29	P)   : MUX 20		Ref (C46p)
+mode_0			(MC24	P)   : MUX 21		Ref (C37p)
+A_1			(MC14	P)   : MUX 22		Ref (A14p)
+id00159QN		(MC6	FB)  : MUX 23		Ref (A11fb)
+id00372			(MC1	FB)  : MUX 24		Ref (A5fb)
+id00071Q		(MC7	FB)  : MUX 25		Ref (H122fb)
+A_5			(MC10	P)   : MUX 27		Ref (A6p)
+D_0			(MC27	P)   : MUX 28		Ref (C43p)
+D_1			(MC26	P)   : MUX 29		Ref (C40p)
+sid2_adr_1		(MC30	P)   : MUX 30		Ref (D59p)
+A_12			(MC18	P)   : MUX 31		Ref (B21p)
+A_8			(MC22	P)   : MUX 32		Ref (B29p)
+D_2			(MC25	P)   : MUX 35		Ref (C38p)
+sid2_adr_0		(MC31	P)   : MUX 36		Ref (D61p)
+ninh			(MC33	FB)  : MUX 37		Ref (OE1)
 mode_2			(MC32	P)   : MUX 38		Ref (D64p)
-id00363			(MC7	FB)  : MUX 39		Ref (A10fb)
 
-FanIn assignment for block B [32]
+FanIn assignment for block B [33]
 {
-A_15,A_9,A_4,A_3,A_7,A_1,A_11,A_0,A_6,A_5,A_10,A_12,A_13,A_2,A_8,A_14,
-id00379,id00368,id00373,id00381,id00385,id00384,id00369,id00375,id00376,id00383,id00363,
-mode_2,mode_0,mode_1,
-nreset,
+A_2,A_4,A_3,A_7,A_11,A_5,A_8,A_6,A_1,A_9,A_15,A_13,A_10,A_12,A_0,A_14,
+D_0,D_1,
+id00385,id00390,id00388,id00382,id00379,id00374,id00381,id00367,id00365,id00371,id00373,
+mode_0,mode_2,mode_1,
 rw,
 }
 Multiplexer assignment for block B
-A_15			(MC30	P)   : MUX 0		Ref (C46p)
-A_9			(MC25	P)   : MUX 2		Ref (B27p)
+A_2			(MC17	P)   : MUX 0		Ref (A13p)
+mode_0			(MC28	P)   : MUX 1		Ref (C37p)
+id00385			(MC3	FB)  : MUX 2		Ref (B24fb)
 A_4			(MC15	P)   : MUX 3		Ref (A8p)
-id00379			(MC6	FB)  : MUX 4		Ref (B24fb)
-id00368			(MC9	FB)  : MUX 5		Ref (B27fb)
+id00390			(MC6	FB)  : MUX 5		Ref (B27fb)
 A_3			(MC16	P)   : MUX 6		Ref (A11p)
 A_7			(MC12	P)   : MUX 7		Ref (A3p)
-A_1			(MC18	P)   : MUX 8		Ref (A14p)
+id00388			(MC1	FB)  : MUX 8		Ref (B22fb)
 A_11			(MC23	P)   : MUX 9		Ref (B24p)
-A_0			(MC19	P)   : MUX 10		Ref (A16p)
-mode_2			(MC31	P)   : MUX 12		Ref (D64p)
-A_6			(MC13	P)   : MUX 13		Ref (A5p)
+id00382			(MC5	FB)  : MUX 11		Ref (B26fb)
+mode_2			(MC33	P)   : MUX 12		Ref (D64p)
+id00379			(MC7	FB)  : MUX 13		Ref (B28fb)
+id00374			(MC2	FB)  : MUX 14		Ref (B23fb)
 A_5			(MC14	P)   : MUX 15		Ref (A6p)
-A_10			(MC24	P)   : MUX 16		Ref (B25p)
-A_12			(MC22	P)   : MUX 17		Ref (B21p)
-rw			(MC29	P)   : MUX 18		Ref (C45p)
-id00373			(MC2	FB)  : MUX 20		Ref (B19fb)
-mode_0			(MC28	P)   : MUX 21		Ref (C37p)
+A_8			(MC26	P)   : MUX 16		Ref (B29p)
+id00381			(MC10	FB)  : MUX 17		Ref (G110fb)
+D_0			(MC30	P)   : MUX 18		Ref (C43p)
+A_6			(MC13	P)   : MUX 19		Ref (A5p)
+D_1			(MC29	P)   : MUX 21		Ref (C40p)
+A_1			(MC18	P)   : MUX 22		Ref (A14p)
 mode_1			(MC27	P)   : MUX 23		Ref (C35p)
-id00381			(MC3	FB)  : MUX 24		Ref (B20fb)
-id00385			(MC7	FB)  : MUX 25		Ref (B25fb)
-id00384			(MC4	FB)  : MUX 26		Ref (B22fb)
+A_9			(MC25	P)   : MUX 24		Ref (B27p)
+id00367			(MC4	FB)  : MUX 25		Ref (B25fb)
+A_15			(MC32	P)   : MUX 26		Ref (C46p)
 A_13			(MC21	P)   : MUX 27		Ref (B19p)
-A_2			(MC17	P)   : MUX 28		Ref (A13p)
-id00369			(MC8	FB)  : MUX 29		Ref (B26fb)
-A_8			(MC26	P)   : MUX 32		Ref (B29p)
+id00365			(MC9	FB)  : MUX 29		Ref (E76fb)
+A_10			(MC24	P)   : MUX 30		Ref (B25p)
+A_12			(MC22	P)   : MUX 31		Ref (B21p)
+A_0			(MC19	P)   : MUX 32		Ref (A16p)
 A_14			(MC20	P)   : MUX 33		Ref (B17p)
-id00375			(MC11	FB)  : MUX 35		Ref (H127fb)
-nreset			(MC32	FB)  : MUX 36		Ref (GCLR)
-id00376			(MC10	FB)  : MUX 37		Ref (B28fb)
-id00383			(MC5	FB)  : MUX 38		Ref (B23fb)
-id00363			(MC1	FB)  : MUX 39		Ref (A10fb)
+rw			(MC31	P)   : MUX 34		Ref (C45p)
+id00371			(MC11	FB)  : MUX 37		Ref (G112fb)
+id00373			(MC8	FB)  : MUX 39		Ref (B29fb)
 
-FanIn assignment for block C [32]
+FanIn assignment for block C [33]
 {
-A_4,A_7,A_11,A_13,A_10,A_6,A_15,A_9,A_5,A_12,A_8,A_14,
-D_0,D_1,D_2,
-SF559,
-id00383,id00374,id00123Q,id00365,id00382,id00001,id00047Q,id00380,id00372,id00387,
+A_9,A_4,A_2,A_7,A_1,A_11,A_3,A_5,A_8,A_6,A_15,A_13,A_10,A_12,A_0,A_14,
+D_2,D_0,D_1,
+XXL_578,
+id00386,id00375,id00387,id00368,id00389,id00380,id00377,id00378,
 mode_0,mode_2,mode_1,
-ninh,
-phi2,
+nreset,
 rw,
 }
 Multiplexer assignment for block C
-id00383			(MC7	FB)  : MUX 0		Ref (B23fb)
-mode_0			(MC24	P)   : MUX 1		Ref (C37p)
-id00374			(MC2	FB)  : MUX 2		Ref (A4fb)
-A_4			(MC15	P)   : MUX 3		Ref (A8p)
-id00123Q		(MC6	FB)  : MUX 5		Ref (A12fb)
-mode_2			(MC30	P)   : MUX 6		Ref (D64p)
-A_7			(MC12	P)   : MUX 7		Ref (A3p)
-id00365			(MC4	FB)  : MUX 8		Ref (A7fb)
-A_11			(MC19	P)   : MUX 9		Ref (B24p)
-D_0			(MC27	P)   : MUX 10		Ref (C43p)
-A_13			(MC17	P)   : MUX 11		Ref (B19p)
-SF559			(MC11	FB)  : MUX 13		Ref (G108fb)
-A_10			(MC20	P)   : MUX 14		Ref (B25p)
-mode_1			(MC23	P)   : MUX 15		Ref (C35p)
-id00382			(MC8	FB)  : MUX 17		Ref (C45fb)
-rw			(MC28	P)   : MUX 18		Ref (C45p)
-A_6			(MC13	P)   : MUX 19		Ref (A5p)
-A_15			(MC29	P)   : MUX 20		Ref (C46p)
-id00001			(MC10	FB)  : MUX 21		Ref (C48fb)
-id00047Q		(MC5	FB)  : MUX 23		Ref (A11fb)
-A_9			(MC21	P)   : MUX 24		Ref (B27p)
-id00380			(MC9	FB)  : MUX 25		Ref (C46fb)
-A_5			(MC14	P)   : MUX 27		Ref (A6p)
-id00372			(MC3	FB)  : MUX 28		Ref (A5fb)
-D_1			(MC26	P)   : MUX 29		Ref (C40p)
-A_12			(MC18	P)   : MUX 31		Ref (B21p)
-A_8			(MC22	P)   : MUX 32		Ref (B29p)
-A_14			(MC16	P)   : MUX 33		Ref (B17p)
-D_2			(MC25	P)   : MUX 35		Ref (C38p)
-id00387			(MC1	FB)  : MUX 36		Ref (A3fb)
-ninh			(MC32	FB)  : MUX 37		Ref (OE1)
-phi2			(MC31	FB)  : MUX 39		Ref (GCLK)
+A_9			(MC23	P)   : MUX 0		Ref (B27p)
+mode_0			(MC26	P)   : MUX 1		Ref (C37p)
+A_4			(MC13	P)   : MUX 3		Ref (A8p)
+rw			(MC30	P)   : MUX 4		Ref (C45p)
+id00386			(MC6	FB)  : MUX 5		Ref (C44fb)
+A_2			(MC15	P)   : MUX 6		Ref (A13p)
+A_7			(MC10	P)   : MUX 7		Ref (A3p)
+A_1			(MC16	P)   : MUX 8		Ref (A14p)
+A_11			(MC21	P)   : MUX 9		Ref (B24p)
+A_3			(MC14	P)   : MUX 10		Ref (A11p)
+id00375			(MC4	FB)  : MUX 11		Ref (C42fb)
+mode_2			(MC32	P)   : MUX 12		Ref (D64p)
+id00387			(MC5	FB)  : MUX 13		Ref (C43fb)
+A_5			(MC12	P)   : MUX 15		Ref (A6p)
+A_8			(MC24	P)   : MUX 16		Ref (B29p)
+D_2			(MC27	P)   : MUX 17		Ref (C38p)
+D_0			(MC29	P)   : MUX 18		Ref (C43p)
+A_6			(MC11	P)   : MUX 19		Ref (A5p)
+D_1			(MC28	P)   : MUX 21		Ref (C40p)
+mode_1			(MC25	P)   : MUX 23		Ref (C35p)
+nreset			(MC33	FB)  : MUX 24		Ref (GCLR)
+id00368			(MC3	FB)  : MUX 25		Ref (C41fb)
+A_15			(MC31	P)   : MUX 26		Ref (C46p)
+A_13			(MC19	P)   : MUX 27		Ref (B19p)
+id00389			(MC9	FB)  : MUX 29		Ref (C47fb)
+A_10			(MC22	P)   : MUX 30		Ref (B25p)
+A_12			(MC20	P)   : MUX 31		Ref (B21p)
+A_0			(MC17	P)   : MUX 32		Ref (A16p)
+A_14			(MC18	P)   : MUX 33		Ref (B17p)
+id00380			(MC7	FB)  : MUX 35		Ref (C45fb)
+XXL_578			(MC1	FB)  : MUX 37		Ref (A13fb)
+id00377			(MC2	FB)  : MUX 38		Ref (C40fb)
+id00378			(MC8	FB)  : MUX 39		Ref (C46fb)
 
-FanIn assignment for block D [31]
+FanIn assignment for block D [32]
 {
-A_15,A_13,A_14,A_10,A_11,A_12,
-XXL_567,XXL_565,XXL_566,
-id00377,id00047Q,id00382,id00380,id00365,id00080QN,id00379,id00367,id00207Q,id00369,id00372,id00376,id00074Q,id00368,id00201QN,id00001,
-mode_2,mode_1,mode_0,
-nphi0,
+A_15,A_11,A_13,A_14,A_10,A_12,
+XXL_572,
+id00385,id00380,id00186QN,id00388,id00071Q,id00191QN,id00001,id00387,id00386,id00377,id00053Q,id00370,id00378,id00371,id00389,id00369,id00390,id00373,
+mode_0,mode_1,mode_2,
+nphi0,ninh,
 phi2,
 rw,
 }
 Multiplexer assignment for block D
 A_15			(MC28	P)   : MUX 0		Ref (C46p)
-XXL_567			(MC18	FB)  : MUX 1		Ref (G110fb)
-id00377			(MC17	FB)  : MUX 2		Ref (G103fb)
-id00047Q		(MC5	FB)  : MUX 3		Ref (A11fb)
-id00382			(MC13	FB)  : MUX 5		Ref (C45fb)
-mode_2			(MC29	P)   : MUX 6		Ref (D64p)
-id00380			(MC14	FB)  : MUX 7		Ref (C46fb)
-id00365			(MC3	FB)  : MUX 8		Ref (A7fb)
-mode_1			(MC25	P)   : MUX 9		Ref (C35p)
-id00080QN		(MC1	FB)  : MUX 10		Ref (A2fb)
+mode_0			(MC26	P)   : MUX 1		Ref (C37p)
+id00385			(MC7	FB)  : MUX 2		Ref (B24fb)
+A_11			(MC23	P)   : MUX 3		Ref (B24p)
+id00380			(MC13	FB)  : MUX 5		Ref (C45fb)
+id00186QN		(MC4	FB)  : MUX 7		Ref (A10fb)
+id00388			(MC6	FB)  : MUX 8		Ref (B22fb)
+id00071Q		(MC19	FB)  : MUX 9		Ref (H122fb)
+id00191QN		(MC5	FB)  : MUX 10		Ref (B21fb)
 A_13			(MC21	P)   : MUX 11		Ref (B19p)
-id00379			(MC9	FB)  : MUX 12		Ref (B24fb)
+XXL_572			(MC18	FB)  : MUX 12		Ref (H119fb)
 A_14			(MC20	P)   : MUX 13		Ref (B17p)
-id00367			(MC6	FB)  : MUX 15		Ref (A13fb)
+rw			(MC27	P)   : MUX 14		Ref (C45p)
+id00001			(MC3	FB)  : MUX 15		Ref (A9fb)
 A_10			(MC24	P)   : MUX 16		Ref (B25p)
-id00207Q		(MC4	FB)  : MUX 17		Ref (A9fb)
-mode_0			(MC26	P)   : MUX 19		Ref (C37p)
-id00369			(MC10	FB)  : MUX 21		Ref (B26fb)
-A_11			(MC23	P)   : MUX 23		Ref (B24p)
-id00372			(MC2	FB)  : MUX 24		Ref (A5fb)
-XXL_565			(MC19	FB)  : MUX 25		Ref (H124fb)
-id00376			(MC12	FB)  : MUX 27		Ref (B28fb)
-id00074Q		(MC7	FB)  : MUX 29		Ref (A14fb)
+id00387			(MC11	FB)  : MUX 17		Ref (C43fb)
+id00386			(MC12	FB)  : MUX 19		Ref (C44fb)
+id00377			(MC10	FB)  : MUX 20		Ref (C40fb)
+id00053Q		(MC16	FB)  : MUX 21		Ref (C48fb)
+nphi0			(MC30	FB)  : MUX 22		Ref (OE2)
+mode_1			(MC25	P)   : MUX 23		Ref (C35p)
+id00370			(MC2	FB)  : MUX 24		Ref (A7fb)
+id00378			(MC14	FB)  : MUX 25		Ref (C46fb)
+id00371			(MC17	FB)  : MUX 27		Ref (G112fb)
+id00389			(MC15	FB)  : MUX 29		Ref (C47fb)
+mode_2			(MC29	P)   : MUX 30		Ref (D64p)
 A_12			(MC22	P)   : MUX 31		Ref (B21p)
-id00368			(MC11	FB)  : MUX 33		Ref (B27fb)
-rw			(MC27	P)   : MUX 34		Ref (C45p)
-phi2			(MC31	FB)  : MUX 35		Ref (GCLK)
-id00201QN		(MC8	FB)  : MUX 36		Ref (B21fb)
-XXL_566			(MC15	FB)  : MUX 37		Ref (C47fb)
-nphi0			(MC30	FB)  : MUX 38		Ref (OE2)
-id00001			(MC16	FB)  : MUX 39		Ref (C48fb)
+id00369			(MC1	FB)  : MUX 32		Ref (A6fb)
+id00390			(MC8	FB)  : MUX 33		Ref (B27fb)
+id00373			(MC9	FB)  : MUX 35		Ref (B29fb)
+ninh			(MC32	FB)  : MUX 37		Ref (OE1)
+phi2			(MC31	FB)  : MUX 39		Ref (GCLK)
 
-FanIn assignment for block E [31]
+FanIn assignment for block E [32]
 {
-A_6,A_9,A_3,A_7,A_5,A_14,A_8,A_12,A_11,A_15,A_13,A_10,
-SF558,
-XXL_571,XXL_561,XXL_572,XXL_562,
-id00381,id00080QN,id00370,id00380,id00386,id00378,id00383,
-mode_2,mode_0,mode_1,
+A_15,A_13,A_14,A_12,A_11,A_9,A_10,A_8,
+XXL_571,XXL_570,XXL_568,XXL_569,
+id00103Q,id00378,id00370,id00379,id00384,id00368,id00382,id00071Q,id00369,id00387,id00391,id00365,id00376,
+mode_0,mode_2,mode_1,
 nphi0,ninh,
 phi2,
 rw,
 }
 Multiplexer assignment for block E
-A_6			(MC14	P)   : MUX 1		Ref (A5p)
-A_9			(MC22	P)   : MUX 2		Ref (B27p)
-XXL_571			(MC4	FB)  : MUX 3		Ref (B31fb)
-id00381			(MC2	FB)  : MUX 4		Ref (B20fb)
-XXL_561			(MC8	FB)  : MUX 5		Ref (E79fb)
-A_3			(MC16	P)   : MUX 6		Ref (A11p)
-A_7			(MC13	P)   : MUX 7		Ref (A3p)
-A_5			(MC15	P)   : MUX 9		Ref (A6p)
-id00080QN		(MC1	FB)  : MUX 10		Ref (A2fb)
-id00370			(MC6	FB)  : MUX 11		Ref (E76fb)
-mode_2			(MC28	P)   : MUX 12		Ref (D64p)
-id00380			(MC5	FB)  : MUX 13		Ref (C46fb)
-A_14			(MC17	P)   : MUX 15		Ref (B17p)
-A_8			(MC23	P)   : MUX 16		Ref (B29p)
-A_12			(MC19	P)   : MUX 17		Ref (B21p)
-mode_0			(MC25	P)   : MUX 19		Ref (C37p)
-SF558			(MC12	FB)  : MUX 21		Ref (H122fb)
-nphi0			(MC29	FB)  : MUX 22		Ref (OE2)
-A_11			(MC20	P)   : MUX 23		Ref (B24p)
-XXL_572			(MC11	FB)  : MUX 25		Ref (F96fb)
-A_15			(MC27	P)   : MUX 26		Ref (C46p)
-A_13			(MC18	P)   : MUX 27		Ref (B19p)
-id00386			(MC10	FB)  : MUX 29		Ref (F95fb)
-A_10			(MC21	P)   : MUX 30		Ref (B25p)
-XXL_562			(MC7	FB)  : MUX 31		Ref (E78fb)
-id00378			(MC9	FB)  : MUX 33		Ref (F90fb)
-rw			(MC26	P)   : MUX 34		Ref (C45p)
-mode_1			(MC24	P)   : MUX 35		Ref (C35p)
-ninh			(MC31	FB)  : MUX 37		Ref (OE1)
-id00383			(MC3	FB)  : MUX 38		Ref (B23fb)
-phi2			(MC30	FB)  : MUX 39		Ref (GCLK)
+A_15			(MC28	P)   : MUX 0		Ref (C46p)
+id00103Q		(MC3	FB)  : MUX 1		Ref (A12fb)
+mode_0			(MC26	P)   : MUX 3		Ref (C37p)
+XXL_571			(MC6	FB)  : MUX 5		Ref (B30fb)
+id00378			(MC9	FB)  : MUX 7		Ref (C46fb)
+id00370			(MC2	FB)  : MUX 8		Ref (A7fb)
+id00379			(MC5	FB)  : MUX 9		Ref (B28fb)
+id00384			(MC13	FB)  : MUX 10		Ref (F87fb)
+A_13			(MC19	P)   : MUX 11		Ref (B19p)
+mode_2			(MC29	P)   : MUX 12		Ref (D64p)
+A_14			(MC18	P)   : MUX 13		Ref (B17p)
+rw			(MC27	P)   : MUX 14		Ref (C45p)
+id00368			(MC7	FB)  : MUX 15		Ref (C41fb)
+A_12			(MC20	P)   : MUX 17		Ref (B21p)
+XXL_570			(MC12	FB)  : MUX 19		Ref (E79fb)
+id00382			(MC4	FB)  : MUX 21		Ref (B26fb)
+nphi0			(MC30	FB)  : MUX 22		Ref (OE2)
+A_11			(MC21	P)   : MUX 23		Ref (B24p)
+A_9			(MC23	P)   : MUX 24		Ref (B27p)
+id00071Q		(MC17	FB)  : MUX 25		Ref (H122fb)
+id00369			(MC1	FB)  : MUX 26		Ref (A6fb)
+id00387			(MC8	FB)  : MUX 27		Ref (C43fb)
+id00391			(MC15	FB)  : MUX 28		Ref (G103fb)
+id00365			(MC10	FB)  : MUX 29		Ref (E76fb)
+A_10			(MC22	P)   : MUX 30		Ref (B25p)
+XXL_568			(MC11	FB)  : MUX 31		Ref (E78fb)
+A_8			(MC24	P)   : MUX 32		Ref (B29p)
+id00376			(MC14	FB)  : MUX 33		Ref (F96fb)
+mode_1			(MC25	P)   : MUX 35		Ref (C35p)
+XXL_569			(MC16	FB)  : MUX 36		Ref (H116fb)
+ninh			(MC32	FB)  : MUX 37		Ref (OE1)
+phi2			(MC31	FB)  : MUX 39		Ref (GCLK)
 
 FanIn assignment for block F [31]
 {
-A_9,A_6,A_4,A_7,A_1,A_11,A_0,A_15,A_14,A_5,A_8,A_12,A_13,A_2,A_10,
-XXL_568,
-id00123Q,id00129Q,id00156QN,id00381,id00373,id00380,id00386,id00371,id00378,id00364,
+A_15,A_9,A_4,A_7,A_1,A_11,A_0,A_6,A_10,A_12,A_5,A_13,A_14,A_8,
+XXL_575,
+id00383,id00382,id00369,id00071Q,id00384,id00159QN,id00370,id00378,id00376,
 mode_2,mode_0,mode_1,
 ninh,
 rw,
+sid2_adr_0,sid2_adr_1,
 }
 Multiplexer assignment for block F
-A_9			(MC24	P)   : MUX 0		Ref (B27p)
-A_6			(MC13	P)   : MUX 1		Ref (A5p)
-A_4			(MC15	P)   : MUX 3		Ref (A8p)
-rw			(MC28	P)   : MUX 4		Ref (C45p)
-id00123Q		(MC1	FB)  : MUX 5		Ref (A12fb)
-mode_2			(MC30	P)   : MUX 6		Ref (D64p)
-A_7			(MC12	P)   : MUX 7		Ref (A3p)
-A_1			(MC17	P)   : MUX 8		Ref (A14p)
-A_11			(MC22	P)   : MUX 9		Ref (B24p)
-A_0			(MC18	P)   : MUX 10		Ref (A16p)
-id00129Q		(MC4	FB)  : MUX 11		Ref (C42fb)
-A_15			(MC29	P)   : MUX 12		Ref (C46p)
-A_14			(MC19	P)   : MUX 13		Ref (B17p)
-A_5			(MC14	P)   : MUX 15		Ref (A6p)
-A_8			(MC25	P)   : MUX 16		Ref (B29p)
-A_12			(MC21	P)   : MUX 17		Ref (B21p)
-id00156QN		(MC10	FB)  : MUX 19		Ref (G106fb)
-id00381			(MC3	FB)  : MUX 20		Ref (B20fb)
-mode_0			(MC27	P)   : MUX 21		Ref (C37p)
-id00373			(MC2	FB)  : MUX 22		Ref (B19fb)
-mode_1			(MC26	P)   : MUX 23		Ref (C35p)
-id00380			(MC5	FB)  : MUX 25		Ref (C46fb)
-A_13			(MC20	P)   : MUX 27		Ref (B19p)
-A_2			(MC16	P)   : MUX 28		Ref (A13p)
-id00386			(MC9	FB)  : MUX 29		Ref (F95fb)
-A_10			(MC23	P)   : MUX 30		Ref (B25p)
-id00371			(MC8	FB)  : MUX 31		Ref (F92fb)
-id00378			(MC7	FB)  : MUX 33		Ref (F90fb)
-XXL_568			(MC11	FB)  : MUX 35		Ref (G111fb)
-ninh			(MC31	FB)  : MUX 37		Ref (OE1)
-id00364			(MC6	FB)  : MUX 39		Ref (F89fb)
-
-FanIn assignment for block G [32]
-{
-A_15,A_9,A_4,A_7,A_11,A_13,A_6,A_5,A_12,A_3,A_14,A_8,A_10,
-SF560,
-XXL_569,XXL_563,XXL_570,
-id00368,id00080QN,id00123Q,id00377,id00047Q,id00074Q,id00156QN,
-mode_0,mode_1,mode_2,
-ninh,
-phi2,
-rw,
-sid2_adr_1,sid2_adr_0,
-}
-Multiplexer assignment for block G
 A_15			(MC27	P)   : MUX 0		Ref (C46p)
-mode_0			(MC25	P)   : MUX 1		Ref (C37p)
+XXL_575			(MC4	FB)  : MUX 1		Ref (A16fb)
 A_9			(MC22	P)   : MUX 2		Ref (B27p)
-A_4			(MC15	P)   : MUX 3		Ref (A8p)
+A_4			(MC14	P)   : MUX 3		Ref (A8p)
 rw			(MC26	P)   : MUX 4		Ref (C45p)
-id00368			(MC5	FB)  : MUX 5		Ref (B27fb)
-A_7			(MC12	P)   : MUX 7		Ref (A3p)
+id00383			(MC8	FB)  : MUX 5		Ref (F95fb)
+mode_2			(MC30	P)   : MUX 6		Ref (D64p)
+A_7			(MC11	P)   : MUX 7		Ref (A3p)
+A_1			(MC15	P)   : MUX 8		Ref (A14p)
 A_11			(MC20	P)   : MUX 9		Ref (B24p)
-id00080QN		(MC1	FB)  : MUX 10		Ref (A2fb)
-A_13			(MC18	P)   : MUX 11		Ref (B19p)
-A_6			(MC13	P)   : MUX 13		Ref (A5p)
-A_5			(MC14	P)   : MUX 15		Ref (A6p)
-sid2_adr_1		(MC28	P)   : MUX 16		Ref (D59p)
+A_0			(MC16	P)   : MUX 10		Ref (A16p)
+id00382			(MC5	FB)  : MUX 11		Ref (B26fb)
+id00369			(MC1	FB)  : MUX 12		Ref (A6fb)
+A_6			(MC12	P)   : MUX 13		Ref (A5p)
+A_10			(MC21	P)   : MUX 14		Ref (B25p)
 A_12			(MC19	P)   : MUX 17		Ref (B21p)
-XXL_569			(MC7	FB)  : MUX 19		Ref (C44fb)
+mode_0			(MC25	P)   : MUX 19		Ref (C37p)
 sid2_adr_0		(MC29	P)   : MUX 20		Ref (D61p)
-id00123Q		(MC3	FB)  : MUX 21		Ref (A12fb)
-id00377			(MC9	FB)  : MUX 22		Ref (G103fb)
-id00047Q		(MC2	FB)  : MUX 23		Ref (A11fb)
-A_3			(MC16	P)   : MUX 24		Ref (A11p)
-ninh			(MC32	FB)  : MUX 25		Ref (OE1)
-id00074Q		(MC4	FB)  : MUX 27		Ref (A14fb)
-XXL_563			(MC6	FB)  : MUX 28		Ref (C40fb)
-XXL_570			(MC8	FB)  : MUX 29		Ref (D64fb)
+id00071Q		(MC10	FB)  : MUX 21		Ref (H122fb)
+id00384			(MC7	FB)  : MUX 22		Ref (F87fb)
+id00159QN		(MC3	FB)  : MUX 23		Ref (A11fb)
+id00370			(MC2	FB)  : MUX 24		Ref (A7fb)
+id00378			(MC6	FB)  : MUX 25		Ref (C46fb)
+A_5			(MC13	P)   : MUX 27		Ref (A6p)
+A_13			(MC18	P)   : MUX 29		Ref (B19p)
+sid2_adr_1		(MC28	P)   : MUX 30		Ref (D59p)
 A_14			(MC17	P)   : MUX 31		Ref (B17p)
 A_8			(MC23	P)   : MUX 32		Ref (B29p)
-id00156QN		(MC10	FB)  : MUX 33		Ref (G106fb)
-A_10			(MC21	P)   : MUX 34		Ref (B25p)
 mode_1			(MC24	P)   : MUX 35		Ref (C35p)
-SF560			(MC11	FB)  : MUX 37		Ref (G112fb)
-mode_2			(MC30	P)   : MUX 38		Ref (D64p)
-phi2			(MC31	FB)  : MUX 39		Ref (GCLK)
+ninh			(MC31	FB)  : MUX 37		Ref (OE1)
+id00376			(MC9	FB)  : MUX 39		Ref (F96fb)
 
-FanIn assignment for block H [23]
+FanIn assignment for block G [30]
 {
-A_15,A_14,A_10,A_9,A_11,A_13,
-XXL_574,XXL_573,XXL_564,
-id00374,id00362,id00365,id00375,id00047Q,id00372,id00366,id00387,
-mode_0,mode_1,mode_2,
+A_15,A_9,A_4,A_7,A_11,A_13,A_10,A_12,A_6,A_3,A_5,A_14,A_8,
+XXL_573,XXL_574,XXL_576,XXL_577,
+id00381,id00103Q,id00370,id00371,id00391,id00159QN,id00071Q,id00369,
+mode_2,mode_1,mode_0,
+ninh,
+rw,
+}
+Multiplexer assignment for block G
+A_15			(MC28	P)   : MUX 0		Ref (C46p)
+id00381			(MC10	FB)  : MUX 1		Ref (G110fb)
+A_9			(MC23	P)   : MUX 2		Ref (B27p)
+A_4			(MC16	P)   : MUX 3		Ref (A8p)
+id00103Q		(MC4	FB)  : MUX 5		Ref (A12fb)
+A_7			(MC13	P)   : MUX 7		Ref (A3p)
+id00370			(MC2	FB)  : MUX 8		Ref (A7fb)
+A_11			(MC21	P)   : MUX 9		Ref (B24p)
+A_13			(MC19	P)   : MUX 11		Ref (B19p)
+mode_2			(MC29	P)   : MUX 12		Ref (D64p)
+id00371			(MC11	FB)  : MUX 13		Ref (G112fb)
+rw			(MC27	P)   : MUX 14		Ref (C45p)
+mode_1			(MC25	P)   : MUX 15		Ref (C35p)
+A_10			(MC22	P)   : MUX 16		Ref (B25p)
+A_12			(MC20	P)   : MUX 17		Ref (B21p)
+A_6			(MC14	P)   : MUX 19		Ref (A5p)
+mode_0			(MC26	P)   : MUX 21		Ref (C37p)
+id00391			(MC9	FB)  : MUX 22		Ref (G103fb)
+id00159QN		(MC3	FB)  : MUX 23		Ref (A11fb)
+A_3			(MC17	P)   : MUX 24		Ref (A11p)
+id00071Q		(MC12	FB)  : MUX 25		Ref (H122fb)
+id00369			(MC1	FB)  : MUX 26		Ref (A6fb)
+A_5			(MC15	P)   : MUX 27		Ref (A6p)
+XXL_573			(MC5	FB)  : MUX 29		Ref (A14fb)
+A_14			(MC18	P)   : MUX 31		Ref (B17p)
+A_8			(MC24	P)   : MUX 32		Ref (B29p)
+XXL_574			(MC8	FB)  : MUX 33		Ref (B32fb)
+ninh			(MC30	FB)  : MUX 35		Ref (OE1)
+XXL_576			(MC6	FB)  : MUX 37		Ref (A15fb)
+XXL_577			(MC7	FB)  : MUX 39		Ref (B31fb)
+
+FanIn assignment for block H [27]
+{
+A_11,A_13,A_12,A_14,A_10,A_15,
+SF567,SF565,
+id00372,id00366,id00388,id00387,id00370,id00071Q,id00369,id00053Q,id00079QN,id00083QN,id00001,id00374,id00378,
+mode_2,mode_1,mode_0,
 ninh,
 phi2,
 rw,
 }
 Multiplexer assignment for block H
-A_15			(MC20	P)   : MUX 0		Ref (C46p)
-id00374			(MC2	FB)  : MUX 2		Ref (A4fb)
-mode_0			(MC18	P)   : MUX 3		Ref (C37p)
-phi2			(MC22	FB)  : MUX 5		Ref (GCLK)
-id00362			(MC6	FB)  : MUX 6		Ref (A8fb)
-XXL_574			(MC8	FB)  : MUX 7		Ref (A15fb)
-id00365			(MC5	FB)  : MUX 8		Ref (A7fb)
-mode_1			(MC17	P)   : MUX 9		Ref (C35p)
-XXL_573			(MC9	FB)  : MUX 11		Ref (A16fb)
-A_14			(MC12	P)   : MUX 13		Ref (B17p)
-A_10			(MC15	P)   : MUX 14		Ref (B25p)
-id00375			(MC11	FB)  : MUX 17		Ref (H127fb)
-rw			(MC19	P)   : MUX 18		Ref (C45p)
-A_9			(MC16	P)   : MUX 24		Ref (B27p)
-A_11			(MC14	P)   : MUX 25		Ref (B24p)
-id00047Q		(MC7	FB)  : MUX 27		Ref (A11fb)
-id00372			(MC3	FB)  : MUX 28		Ref (A5fb)
-A_13			(MC13	P)   : MUX 29		Ref (B19p)
-id00366			(MC4	FB)  : MUX 32		Ref (A6fb)
-XXL_564			(MC10	FB)  : MUX 33		Ref (B32fb)
-id00387			(MC1	FB)  : MUX 36		Ref (A3fb)
-ninh			(MC23	FB)  : MUX 37		Ref (OE1)
-mode_2			(MC21	P)   : MUX 38		Ref (D64p)
+id00372			(MC1	FB)  : MUX 2		Ref (A5fb)
+A_11			(MC19	P)   : MUX 3		Ref (B24p)
+rw			(MC23	P)   : MUX 4		Ref (C45p)
+SF567			(MC12	FB)  : MUX 5		Ref (D63fb)
+id00366			(MC4	FB)  : MUX 6		Ref (A8fb)
+id00388			(MC6	FB)  : MUX 8		Ref (B22fb)
+A_13			(MC17	P)   : MUX 9		Ref (B19p)
+A_12			(MC18	P)   : MUX 11		Ref (B21p)
+mode_2			(MC25	P)   : MUX 12		Ref (D64p)
+A_14			(MC16	P)   : MUX 13		Ref (B17p)
+A_10			(MC20	P)   : MUX 14		Ref (B25p)
+mode_1			(MC21	P)   : MUX 15		Ref (C35p)
+id00387			(MC9	FB)  : MUX 17		Ref (C43fb)
+A_15			(MC24	P)   : MUX 20		Ref (C46p)
+mode_0			(MC22	P)   : MUX 21		Ref (C37p)
+id00370			(MC3	FB)  : MUX 24		Ref (A7fb)
+id00071Q		(MC15	FB)  : MUX 25		Ref (H122fb)
+id00369			(MC2	FB)  : MUX 26		Ref (A6fb)
+id00053Q		(MC11	FB)  : MUX 27		Ref (C48fb)
+id00079QN		(MC13	FB)  : MUX 29		Ref (D64fb)
+id00083QN		(MC14	FB)  : MUX 31		Ref (H121fb)
+SF565			(MC8	FB)  : MUX 32		Ref (C39fb)
+id00001			(MC5	FB)  : MUX 33		Ref (A9fb)
+phi2			(MC26	FB)  : MUX 35		Ref (GCLK)
+ninh			(MC27	FB)  : MUX 37		Ref (OE1)
+id00374			(MC7	FB)  : MUX 38		Ref (B23fb)
+id00378			(MC10	FB)  : MUX 39		Ref (C46fb)
 
 Creating JEDEC file bitfang65_cpld.jed ...
 
@@ -636,474 +627,453 @@ ram_oe_n = !rw;
 
 rom_oe_n = !rw;
 
-!id00056Q = (!mode_0 & mode_1 & !mode_2);
+!id00061Q = (mode_1 & !mode_0 & !mode_2);
 
-!id00060Q = (A_15 & A_14 & !A_13 & !A_12);
+!id00098Q = (!A_8 & !A_9);
 
-!id00065Q = (mode_2 & !mode_0 & !mode_1);
-
-!id00070Q = (mode_0 & mode_1 & !mode_2);
-
-!id00179Q = (A_6 & A_4 & !A_5);
-
-!id00226Q = (!A_2 & !A_3);
-
-!id00051QN = (!id00365.Q & id00372.Q);
-
-rom_a_2 = (mode_0
-	# (id00378.Q & !mode_2 & !mode_1 & id00380.Q & A_15 & !A_14));
-
-!ram_we_n = (!nphi0 & phi2 & !rw);
+!id00063QN = (!id00369.Q & id00370.Q);
 
 !rom_we_n = (!nphi0 & phi2 & !rw);
 
-!id00062Q = (mode_0 & !mode_2 & !mode_1);
+!ram_we_n = (!nphi0 & phi2 & !rw);
 
-!id00068Q = (!mode_2 & !mode_1 & !mode_0);
+rom_a_2 = (mode_0
+	# (id00378.Q & id00368.Q & !mode_2 & !mode_1 & A_15 & !A_14));
 
-id00129Q = ((A_4 & !A_5 & ninh)
-	# (!rw & A_4 & !A_5));
+!id00041Q = (!mode_2 & !mode_1 & !mode_0);
 
-!id00168Q = (A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12);
+!id00055Q = (mode_0 & !mode_2 & !mode_1);
 
-id00201QN = ((!A_15 & !A_14 & A_13 & id00363.Q & id00385.Q)
-	# (!A_15 & !A_14 & !A_13 & !A_12 & !A_11 & A_10 & id00363.Q));
+id00191QN = ((!A_15 & !A_14 & A_13 & id00381.Q & id00367.Q)
+	# (!A_15 & !A_14 & !A_13 & !A_12 & !A_11 & A_10 & id00381.Q));
 
-!id00052Q = (id00051QN & A_11 & !A_10);
+!id00064Q = (id00063QN & A_11 & !A_10);
 
-id00047Q = ((A_12 & A_15 & A_14 & !A_13 & !id00366.Q)
-	# (A_12 & A_15 & A_14 & !A_13 & !id00387.Q)
-	# (A_12 & A_15 & A_14 & !A_13 & id00362.Q)
-	# (A_12 & A_15 & A_14 & !A_13 & id00374.Q));
+id00083QN = ((A_15 & !A_14 & A_13 & !id00001.Q & !id00372.Q)
+	# (A_15 & !A_14 & A_13 & id00366.Q & id00388.Q)
+	# (A_15 & !A_14 & A_13 & !id00372.Q & id00388.Q)
+	# (A_15 & !A_14 & A_13 & !id00001.Q & id00366.Q));
 
-!rom_a_1 = ((!A_14 & id00380.Q & !id00386.Q & !mode_2 & !mode_1 & !mode_0)
-	# !A_15);
+id00079QN = ((A_15 & A_14 & A_13 & id00388.Q)
+	# (A_15 & A_14 & A_13 & !id00001.Q));
 
-id00080QN = ((A_15 & A_14 & !mode_2 & !mode_1 & !mode_0 & A_13)
-	# (A_15 & A_14 & A_12 & !mode_2 & !mode_1 & !mode_0));
+!rom_a_1 = (!A_15
+	# (!A_14 & id00378.Q & !id00384.Q & !mode_2 & !mode_1 & !mode_0));
 
-!id00087Q = (id00380.Q & A_15 & !A_14 & !mode_2 & !mode_1 & !mode_0);
+!id00101QN = (!A_11 & A_10 & !id00382.Q & !A_8 & !A_9);
 
-id00123Q = ((A_12 & A_15 & A_14 & !A_13 & id00051QN & !mode_0 & mode_1 & !mode_2 & !id00387.Q)
-	# (A_12 & A_15 & A_14 & !A_13 & id00051QN & !mode_0 & mode_1 & !mode_2 & id00362.Q)
-	# (A_12 & A_15 & A_14 & !A_13 & id00051QN & !mode_0 & mode_1 & !mode_2 & id00374.Q)
-	# (A_12 & A_15 & A_14 & !A_13 & id00051QN & !id00366.Q & !mode_0 & mode_1 & !mode_2));
+id00071Q = ((A_12 & A_15 & A_14 & !A_13 & id00388.Q)
+	# (A_12 & A_15 & A_14 & !A_13 & !id00372.Q)
+	# (A_12 & A_15 & A_14 & !A_13 & !id00001.Q)
+	# (A_12 & A_15 & A_14 & !A_13 & id00366.Q));
 
-id00207Q = ((A_15 & A_14 & A_12)
-	# (A_15 & A_14 & A_13)
-	# (!A_15 & !A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9));
+id00103Q = ((A_15 & A_14 & !A_12 & !A_13 & id00098Q)
+	# (A_15 & A_14 & !A_12 & !A_13 & A_11)
+	# (A_15 & A_14 & !A_12 & !A_13 & A_10));
 
-!id00241QN = (!rw & !A_7 & !A_6 & !A_5 & !A_4 & !A_1 & A_0 & !mode_0 & mode_1 & !mode_2 & !A_2 & !A_3 & !A_12 & !A_13 & !A_11 & !A_8 & !A_10 & !A_9 & !A_15 & !A_14);
+id00186QN = ((!A_13 & !A_14 & !A_15 & !A_12 & !A_11 & !A_10 & !A_9)
+	# (A_14 & A_15 & A_12)
+	# (A_13 & A_14 & A_15));
 
-!id00228QN = (!rw & !A_7 & !A_6 & !A_5 & !A_4 & !A_1 & !A_0 & !mode_0 & mode_1 & !mode_2 & !A_2 & !A_3 & !A_12 & !A_13 & !A_11 & !A_8 & !A_10 & !A_9 & !A_15 & !A_14);
+!id00141Q = (A_15 & A_14 & !A_12 & !A_13 & mode_0 & !mode_2 & !mode_1);
 
-!id00249Q = (A_15 & A_14 & !A_9 & !A_12 & !A_11 & !A_10 & !A_13 & A_5 & !A_8 & !rw & A_7 & A_6 & !mode_2 & !mode_1 & !mode_0);
+id00159QN = ((!sid2_adr_1 & !sid2_adr_0 & A_15 & A_14 & !A_13 & A_12 & !A_11 & A_10 & !A_9 & !A_8 & !A_7 & A_5 & !A_6)
+	# (!sid2_adr_1 & sid2_adr_0 & A_15 & A_14 & !A_13 & A_12 & !A_11 & A_10 & !A_9 & A_8 & !A_7 & !A_5 & !A_6)
+	# (sid2_adr_1 & !sid2_adr_0 & A_15 & A_14 & !A_13 & A_12 & A_11 & A_10 & A_9 & !A_8 & !A_7 & !A_5 & !A_6));
 
-!id00319Q = (A_15 & A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9 & !A_8 & !A_7 & !A_3 & A_2 & A_6 & A_4 & !A_5 & mode_0 & !mode_2 & !mode_1);
+ram_a_2 = (A_15 & !A_14 & !id00378.Q & !mode_2 & !mode_1 & !mode_0);
 
-ram_a_2 = (A_15 & !A_14 & !id00380.Q & !mode_2 & !mode_1 & !mode_0);
+ram_a_0 = ((!mode_0 & !mode_2 & !mode_1 & A_15 & !A_14 & !id00378.Q & id00380.Q)
+	# (id00186QN & mode_0 & !mode_2 & !mode_1 & id00373.Q)
+	# (!id00186QN & id00191QN & mode_0 & !mode_2 & !mode_1 & id00385.Q)
+	# (!id00186QN & !id00191QN & rw & mode_0 & !mode_2 & !mode_1 & id00371.Q)
+	# (!id00186QN & !id00191QN & !rw & id00390.Q & mode_0 & !mode_2 & !mode_1));
 
-ram_a_0 = ((!mode_0 & !mode_2 & !mode_1 & A_15 & !A_14 & !id00380.Q & id00382.Q)
-	# (!id00207Q & mode_0 & !mode_2 & !mode_1 & id00201QN & id00379.Q)
-	# (!id00207Q & mode_0 & !mode_2 & !mode_1 & rw & !id00201QN & id00369.Q)
-	# (id00207Q & mode_0 & !mode_2 & !mode_1 & id00367.Q)
-	# (!id00207Q & mode_0 & !mode_2 & !mode_1 & !rw & !id00201QN & id00376.Q));
+ram_a_1 = ((!mode_1 & mode_0 & !mode_2 & A_15 & A_14 & id00377.Q & A_12 & !A_13)
+	# (mode_1 & !mode_0 & !mode_2 & id00071Q & id00063QN & A_11 & !A_10)
+	# (!mode_1 & !mode_0 & !mode_2 & A_15 & !A_14 & id00386.Q & !id00378.Q));
 
-rom_ce_n = ((!id00080QN & id00087Q & SF558 & !A_14 & id00070Q)
-	# (!id00080QN & id00087Q & SF558 & !A_14 & !A_13 & !A_12)
-	# XXL_561
-	# XXL_562);
-
-ram_a_1 = ((mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & id00377.Q & A_12 & !A_13)
-	# (!mode_0 & !mode_2 & mode_1 & id00047Q & id00051QN & A_11 & !A_10)
-	# (!mode_0 & !mode_2 & !mode_1 & A_15 & !A_14 & id00001.Q & !id00380.Q));
-
-rom_a_0 = (XXL_571
-	# XXL_572);
-
-rom_a_4 = ((id00371.Q & id00380.Q & A_15 & !A_14 & !mode_1 & !mode_0)
-	# mode_2);
-
-rom_a_3 = ((id00370.Q & id00380.Q & A_15 & !A_14 & !mode_2 & !mode_0)
+rom_a_3 = ((id00391.Q & id00378.Q & A_15 & !A_14 & !mode_2 & !mode_0)
 	# mode_1);
 
-!exp_n_3 = ((A_11 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & !mode_0 & !rw)
-	# (A_11 & A_15 & A_14 & !A_13 & !A_12 & ninh & !mode_2 & !mode_1 & !mode_0));
-
-!cs_via2_n = ((A_15 & A_14 & !A_13 & !A_12 & !mode_0 & !mode_2 & !mode_1 & !A_11 & !A_10 & !A_9 & !A_8 & ninh & !A_7 & !A_4 & A_5 & !A_6)
-	# (A_15 & A_14 & !A_13 & !A_12 & !mode_0 & !mode_2 & !mode_1 & !A_11 & !A_10 & !A_9 & !A_8 & !rw & !A_7 & !A_4 & A_5 & !A_6)
-	# (A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1 & !A_11 & A_10 & !A_9 & !A_8 & !id00381.Q & ninh)
-	# (A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1 & !A_11 & A_10 & !A_9 & !A_8 & !id00381.Q & !rw));
-
-!cs_via1_n = (!A_7 & !A_6 & id00129Q & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & !mode_0);
-
-id00074Q = ((!A_14 & A_13 & !mode_0 & !mode_1 & mode_2)
-	# (!mode_0 & !mode_1 & !A_15)
-	# (mode_0 & mode_1 & !mode_2 & !A_15)
-	# (!A_14 & !mode_0 & !mode_1 & !mode_2 & !id00380.Q)
-	# (!A_14 & !A_13 & !A_12 & mode_0 & mode_1 & !mode_2));
-
-exp_n_2 = (id00068Q
-	# (rw & !ninh)
-	# A_11
-	# id00060Q
-	# (!A_8 & !A_10 & !A_9));
-
-!exp_n_1 = ((A_5 & A_4 & A_7 & A_6 & ninh & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1)
-	# XXL_563);
-
-id00156QN = ((!sid2_adr_1 & !sid2_adr_0 & A_15 & A_14 & !A_13 & A_12 & !A_11 & A_10 & !A_9 & !A_8 & !A_7 & !A_6 & A_5)
-	# (sid2_adr_1 & !sid2_adr_0 & A_15 & A_14 & !A_13 & A_12 & A_11 & A_10 & A_9 & !A_8 & !A_7 & !A_6 & !A_5)
-	# (!sid2_adr_1 & sid2_adr_0 & A_15 & A_14 & !A_13 & A_12 & !A_11 & A_10 & !A_9 & A_8 & !A_7 & !A_6 & !A_5));
-
-!id00142Q = (id00123Q & !A_8 & A_9 & A_11 & A_10);
-
-!id00262Q = (!A_6 & !A_5 & !A_4 & mode_0 & !mode_2 & !mode_1 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12);
-
-id00364.D = ((id00249Q & id00364.Q)
-	# (A_0 & A_15 & A_14 & !A_9 & !A_12 & !A_11 & !A_10 & !A_13 & A_5 & !A_8 & !rw & A_7 & A_6 & !mode_2 & !mode_1 & !mode_0));
-
-id00001.D = ((id00001.Q & id00179Q)
-	# (rw & id00001.Q)
-	# (id00001.Q & id00068Q)
-	# (id00001.Q & id00168Q)
-	# (!rw & D_2 & A_6 & A_4 & !A_5 & !mode_2 & !mode_1 & !mode_0 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12));
-
-id00362.D = ((D_0 & !rw & !A_7 & !A_6 & !A_5 & !A_4 & !A_1 & A_0 & !mode_0 & mode_1 & !mode_2 & !A_2 & !A_3 & !A_12 & !A_13 & !A_11 & !A_8 & !A_10 & !A_9 & !A_15 & !A_14)
-	# (id00241QN & id00362.Q));
-
-id00370.D = ((id00249Q & id00370.Q)
-	# (A_3 & A_15 & A_14 & !A_9 & !A_12 & !A_11 & !A_10 & !A_13 & A_5 & !A_8 & !rw & A_7 & A_6 & !mode_2 & !mode_1 & !mode_0));
-
-id00365.D = ((D_2 & !rw & !A_7 & !A_6 & !A_5 & !A_4 & !A_1 & A_0 & !mode_0 & mode_1 & !mode_2 & !A_2 & !A_3 & !A_12 & !A_13 & !A_11 & !A_8 & !A_10 & !A_9 & !A_15 & !A_14)
-	# (id00241QN & id00365.Q));
-
-id00366.D = ((D_0 & !rw & !A_7 & !A_6 & !A_5 & !A_4 & !A_1 & !A_0 & !mode_0 & mode_1 & !mode_2 & !A_2 & !A_3 & !A_12 & !A_13 & !A_11 & !A_8 & !A_10 & !A_9 & !A_15 & !A_14)
-	# (id00228QN & id00366.Q));
-
-id00374.D = ((D_1 & !rw & !A_7 & !A_6 & !A_5 & !A_4 & !A_1 & A_0 & !mode_0 & mode_1 & !mode_2 & !A_2 & !A_3 & !A_12 & !A_13 & !A_11 & !A_8 & !A_10 & !A_9 & !A_15 & !A_14)
-	# (id00241QN & id00374.Q));
-
-id00371.D = ((id00249Q & id00371.Q)
-	# (A_4 & A_15 & A_14 & !A_9 & !A_12 & !A_11 & !A_10 & !A_13 & A_5 & !A_8 & !rw & A_7 & A_6 & !mode_2 & !mode_1 & !mode_0));
-
-id00372.D = ((D_2 & !rw & !A_7 & !A_6 & !A_5 & !A_4 & !A_1 & !A_0 & !mode_0 & mode_1 & !mode_2 & !A_2 & !A_3 & !A_12 & !A_13 & !A_11 & !A_8 & !A_10 & !A_9 & !A_15 & !A_14)
-	# (id00228QN & id00372.Q));
-
-id00379.D = ((id00379.Q & id00319Q)
-	# (A_1 & id00379.Q)
-	# (!A_1 & A_0 & A_15 & A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9 & !A_8 & !A_7 & !A_3 & A_2 & A_6 & A_4 & !A_5 & mode_0 & !mode_2 & !mode_1));
-
-!id00375.D = ((!id00375.Q & id00062Q)
-	# (!id00375.Q & A_11)
-	# (!id00375.Q & A_10)
-	# (!id00375.Q & !A_9)
-	# XXL_564);
-
-id00378.D = ((id00249Q & id00378.Q)
-	# (A_2 & A_15 & A_14 & !A_9 & !A_12 & !A_11 & !A_10 & !A_13 & A_5 & !A_8 & !rw & A_7 & A_6 & !mode_2 & !mode_1 & !mode_0));
-
-id00385.D = ((!A_1 & id00385.Q)
-	# (id00385.Q & id00319Q)
-	# (A_1 & A_0 & A_15 & A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9 & !A_8 & !A_7 & !A_3 & A_2 & A_6 & A_4 & !A_5 & mode_0 & !mode_2 & !mode_1));
-
-id00380.D = ((id00380.Q & id00179Q)
-	# (rw & id00380.Q)
-	# (id00380.Q & id00068Q)
-	# (id00380.Q & id00168Q)
-	# (!rw & D_0 & A_6 & A_4 & !A_5 & !mode_2 & !mode_1 & !mode_0 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12));
-
-id00382.D = ((id00382.Q & id00179Q)
-	# (rw & id00382.Q)
-	# (id00382.Q & id00068Q)
-	# (id00382.Q & id00168Q)
-	# (!rw & D_1 & A_6 & A_4 & !A_5 & !mode_2 & !mode_1 & !mode_0 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12));
-
-id00386.D = ((id00249Q & id00386.Q)
-	# (A_1 & A_15 & A_14 & !A_9 & !A_12 & !A_11 & !A_10 & !A_13 & A_5 & !A_8 & !rw & A_7 & A_6 & !mode_2 & !mode_1 & !mode_0));
-
-id00387.D = ((D_1 & !rw & !A_7 & !A_6 & !A_5 & !A_4 & !A_1 & !A_0 & !mode_0 & mode_1 & !mode_2 & !A_2 & !A_3 & !A_12 & !A_13 & !A_11 & !A_8 & !A_10 & !A_9 & !A_15 & !A_14)
-	# (id00228QN & id00387.Q));
-
-!ram_ce_n = (XXL_565
-	# XXL_566
-	# XXL_567);
-
-!cs_sid2_n = ((!A_6 & !A_5 & !mode_2 & !mode_1 & !mode_0 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !rw)
-	# (ninh & id00123Q & id00156QN)
-	# (!rw & id00123Q & id00156QN)
-	# (ninh & !A_6 & !A_5 & !mode_2 & !mode_1 & !mode_0 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12));
-
-!cs_cia1_n = ((A_11 & !A_8 & A_10 & !A_9 & ninh & id00123Q)
-	# (!rw & A_11 & !A_8 & A_10 & !A_9 & id00123Q)
-	# (!A_5 & !A_4 & A_6 & !A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & !mode_0 & ninh)
-	# (!A_5 & !A_4 & !rw & A_6 & !A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & !mode_0));
-
-!cs_cia2_n = ((A_11 & A_10 & !A_9 & A_8 & id00123Q & !rw)
-	# (!A_11 & !A_10 & !A_9 & !A_8 & id00129Q & A_6 & !A_7 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & !mode_0)
-	# (ninh & A_11 & A_10 & !A_9 & A_8 & id00123Q));
-
-!cs_acia_n = ((!A_7 & !A_6 & A_5 & A_4 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & !mode_0 & !rw)
-	# XXL_568);
-
-!cs_sid1_n = ((!A_11 & A_10 & ninh & id00123Q & !id00156QN)
-	# (!rw & !A_11 & A_10 & id00123Q & !id00156QN)
-	# (A_5 & A_6 & !A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & !mode_0 & ninh)
-	# (A_5 & !rw & A_6 & !A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & !mode_0));
-
-!id00274Q = (!A_11 & !A_8 & !A_10 & !A_9 & !rw & !A_5 & !A_4 & !A_7 & !A_6 & !A_1 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1);
-
-!exp_n_0 = ((A_7 & ninh & id00123Q & !A_8 & A_9 & A_11 & A_10)
+!rom_ce_n = ((phi2 & rw & ninh & mode_1 & !mode_0 & !mode_2 & id00071Q & !id00369.Q & id00370.Q)
+	# XXL_568
 	# XXL_569);
 
-!id00299Q = (A_1 & !A_11 & !A_8 & !A_10 & !A_9 & !rw & !A_5 & !A_4 & !A_7 & !A_6 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1);
+rom_a_4 = ((id00383.Q & id00378.Q & A_15 & !A_14 & !mode_1 & !mode_0)
+	# mode_2);
 
-id00383.D = ((id00262Q & id00383.Q)
-	# (!A_0 & !A_1 & !A_6 & !A_5 & !A_4 & mode_0 & !mode_2 & !mode_1 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12)
-	# (A_0 & A_1 & !A_6 & !A_5 & !A_4 & mode_0 & !mode_2 & !mode_1 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12));
+!exp_n_3 = ((A_15 & A_14 & !A_13 & !A_12 & A_11 & !mode_2 & !mode_1 & !mode_0 & ninh)
+	# (A_15 & A_14 & !A_13 & !A_12 & A_11 & !rw & !mode_2 & !mode_1 & !mode_0));
 
-id00368.D = ((id00368.Q & id00262Q)
-	# (A_0 & id00368.Q)
-	# (A_0 & id00384.Q & rw & !A_6 & !A_5 & !A_4 & mode_0 & !mode_2 & !mode_1 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12));
-
-id00377.D = ((A_3 & !A_6 & !A_5 & !A_4 & mode_0 & !mode_2 & !mode_1 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12)
-	# (id00262Q & id00377.Q));
-
-id00384.D = ((id00262Q & id00384.Q)
-	# (A_0 & rw & !A_6 & !A_5 & !A_4 & mode_0 & !mode_2 & !mode_1 & A_7 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12));
-
-id00376.D = ((id00376.Q & A_3)
-	# (id00376.Q & id00274Q)
-	# (A_2 & !A_3 & A_0 & !A_11 & !A_8 & !A_10 & !A_9 & !rw & !A_5 & !A_4 & !A_7 & !A_6 & !A_1 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1)
-	# (!A_2 & id00376.Q));
-
-id00363.D = ((id00363.Q & id00226Q)
-	# (id00363.Q & id00274Q)
-	# (A_0 & !A_2 & !A_3 & !A_11 & !A_8 & !A_10 & !A_9 & !rw & !A_5 & !A_4 & !A_7 & !A_6 & !A_1 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1));
-
-id00369.D = ((id00369.Q & id00299Q)
-	# (A_0 & !A_2 & !A_3 & A_1 & !A_11 & !A_8 & !A_10 & !A_9 & !rw & !A_5 & !A_4 & !A_7 & !A_6 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1)
-	# (id00369.Q & id00226Q));
-
-id00381.D = ((id00381.Q & A_3)
-	# (id00381.Q & id00299Q)
-	# (A_2 & !A_3 & A_0 & A_1 & !A_11 & !A_8 & !A_10 & !A_9 & !rw & !A_5 & !A_4 & !A_7 & !A_6 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1)
-	# (!A_2 & id00381.Q));
-
-id00373.D = ((id00373.Q & id00299Q)
-	# (!A_2 & A_3 & A_0 & A_1 & !A_11 & !A_8 & !A_10 & !A_9 & !rw & !A_5 & !A_4 & !A_7 & !A_6 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1)
-	# (id00373.Q & !A_3)
-	# (id00373.Q & A_2));
-
-id00367.D = ((id00367.Q & id00274Q)
-	# (!A_2 & A_3 & A_0 & !A_11 & !A_8 & !A_10 & !A_9 & !rw & !A_5 & !A_4 & !A_7 & !A_6 & !A_1 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1)
-	# (id00367.Q & !A_3)
-	# (id00367.Q & A_2));
-
-SF558 = (XXL_573
-	# XXL_574);
-
-SF559 = ((id00056Q & !id00074Q & !id00080QN & id00062Q)
-	# (id00056Q & !id00074Q & !id00080QN & A_15 & A_14 & !id00368.Q)
-	# (id00056Q & !id00074Q & !id00080QN & A_15 & A_14 & !A_13 & !A_12)
+rom_a_0 = ((id00055Q & !mode_2 & !mode_1 & A_15 & id00376.Q & id00378.Q)
+	# (A_14 & !A_11 & A_10 & !A_8 & !A_9)
 	# XXL_570);
 
-SF560 = ((!sid2_adr_1 & sid2_adr_0 & A_15 & A_14 & !A_13 & A_12 & !A_11 & A_10 & !A_9 & A_8 & !A_6 & !A_5)
-	# (!sid2_adr_0 & A_15 & A_14 & !A_13 & A_12 & !A_11 & A_10 & !A_9 & !A_8 & !A_6 & A_5)
-	# A_7
-	# id00142Q
-	# (sid2_adr_1 & !sid2_adr_0));
+!cs_via1_n = ((!A_7 & A_4 & !A_5 & !A_6 & !mode_2 & !mode_1 & !mode_0 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9 & ninh)
+	# (!A_7 & A_4 & !A_5 & !A_6 & !mode_2 & !mode_1 & !mode_0 & !rw & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9));
 
-XXL_561 = ((!id00080QN & id00087Q & SF558 & id00070Q & id00062Q)
-	# (!id00080QN & id00087Q & SF558 & A_14 & A_13 & !A_12 & id00062Q & A_11)
-	# (!id00080QN & id00087Q & SF558 & !A_13 & !A_12 & id00070Q & !A_11 & !A_10 & !A_9 & !A_8)
-	# (!id00080QN & id00087Q & SF558 & id00070Q & id00060Q & id00383.Q)
-	# (!id00080QN & id00087Q & SF558 & A_14 & A_13 & !A_12 & A_11 & id00060Q & id00383.Q));
+!exp_n_2 = ((!A_11 & id00103Q & !mode_2 & !mode_1 & !mode_0 & ninh)
+	# (!A_11 & id00103Q & !rw & !mode_2 & !mode_1 & !mode_0));
 
-XXL_562 = (!phi2
-	# (!ninh & rw)
-	# (!id00080QN & id00087Q & SF558 & !A_13 & !A_12 & id00070Q & !A_11 & !A_9 & !A_8 & !id00381.Q)
-	# (id00087Q & !rw)
-	# (!id00080QN & id00087Q & SF558 & !A_15));
+id00053Q = ((!mode_1 & !mode_0 & !mode_2 & !A_14 & !id00378.Q)
+	# (!mode_1 & !mode_0 & mode_2 & !A_14 & A_13)
+	# (mode_1 & mode_0 & !mode_2 & !A_14 & !A_13 & !A_12)
+	# (!mode_1 & !mode_0 & !A_15)
+	# (mode_1 & mode_0 & !A_15 & !mode_2));
 
-XXL_563 = ((A_5 & A_4 & A_7 & A_6 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & mode_0 & !mode_2 & !mode_1 & !rw)
-	# (ninh & A_11 & A_8 & A_10 & A_9 & id00123Q)
-	# (A_11 & A_8 & A_10 & A_9 & !rw & id00123Q)
-	# (!A_5 & !A_4 & A_7 & A_6 & ninh & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_0 & !mode_2 & !mode_1)
-	# (!A_5 & !A_4 & A_7 & A_6 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_0 & !mode_2 & !mode_1 & !rw));
+!id00256QN = (!rw & !A_7 & !A_4 & !A_3 & !A_2 & !A_1 & A_0 & mode_1 & !mode_0 & !mode_2 & !A_5 & !A_6 & !A_12 & !A_13 & !A_11 & !A_10 & !A_15 & !A_14 & !A_8 & !A_9);
 
-XXL_564 = ((!id00375.Q & !A_8)
-	# (!id00375.Q & id00373.Q)
-	# (!id00375.Q & id00381.Q)
-	# (A_9 & A_8 & A_5 & A_4 & A_3 & A_2 & A_1 & A_0 & A_15 & A_14 & !A_13 & !A_12 & A_7 & A_6 & mode_0 & !mode_2 & !mode_1 & A_11 & A_10)
-	# (!id00375.Q & id00060Q));
+!id00224Q = (!rw & A_15 & A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9 & !A_8 & A_7 & A_6 & A_5 & !mode_2 & !mode_1 & !mode_0);
 
-XXL_565 = ((ninh & phi2 & rw & !mode_0 & mode_1 & !mode_2 & !A_15 & id00051QN & A_11 & !A_10)
-	# (ninh & phi2 & rw & !mode_0 & mode_1 & !mode_2 & !A_13 & id00051QN & A_11 & !A_10)
-	# (ninh & phi2 & rw & !id00047Q & !mode_0 & mode_1 & !mode_2 & !A_14 & !id00362.Q & id00366.Q)
-	# (ninh & phi2 & rw & !id00047Q & !mode_0 & mode_1 & !mode_2 & !id00374.Q & id00387.Q)
-	# (ninh & phi2 & rw & !mode_0 & mode_1 & !mode_2 & id00051QN & A_11 & !A_10 & !A_14 & !id00362.Q & id00366.Q));
+!id00242QN = (!rw & !A_7 & !A_4 & !A_3 & !A_2 & !A_1 & !A_0 & mode_1 & !mode_0 & !mode_2 & !A_5 & !A_6 & !A_12 & !A_13 & !A_11 & !A_10 & !A_15 & !A_14 & !A_8 & !A_9);
 
-XXL_566 = ((ninh & phi2 & rw & !mode_0 & mode_1 & !mode_2 & id00051QN & A_11 & !A_10 & !id00374.Q & id00387.Q)
-	# (ninh & phi2 & rw & mode_0 & !mode_1 & !mode_2 & !A_15 & id00060Q)
-	# (ninh & phi2 & rw & mode_0 & !mode_1 & !mode_2 & id00060Q & id00383.Q)
-	# (ninh & phi2 & rw & id00047Q & !mode_0 & mode_1 & !mode_2 & id00051QN & A_11 & !A_10 & A_14)
-	# !SF559);
+!id00276Q = (A_1 & A_2 & !A_3 & mode_0 & !mode_2 & !mode_1);
 
-XXL_567 = ((ninh & phi2 & rw & id00074Q)
-	# (ninh & phi2 & rw & mode_0 & !mode_1 & !mode_2 & !A_14 & id00060Q)
-	# (ninh & phi2 & rw & !id00047Q & !mode_0 & mode_1 & !mode_2 & !A_15)
-	# (ninh & phi2 & rw & !id00047Q & !mode_0 & mode_1 & !mode_2 & !A_13));
+!id00250Q = (!rw & A_7 & !A_8 & A_15 & A_14 & !A_11 & !A_10 & !A_9 & !A_12 & !A_13 & A_4 & A_6 & !A_5 & !mode_2 & !mode_1 & !mode_0);
 
-XXL_568 = ((A_7 & !A_6 & A_5 & !A_4 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & mode_0 & ninh & A_3)
-	# (A_7 & !A_6 & A_5 & !A_4 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & mode_0 & !rw & A_3)
-	# (ninh & !SF560)
-	# (!rw & !SF560)
-	# (!A_7 & !A_6 & A_5 & A_4 & !A_11 & !A_8 & !A_10 & !A_9 & A_15 & A_14 & !A_13 & !A_12 & !mode_2 & !mode_1 & !mode_0 & ninh));
+!id00273Q = (!rw & !A_7 & !A_4 & !A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9);
 
-XXL_569 = ((A_7 & id00123Q & !A_8 & A_9 & A_11 & A_10 & !rw)
-	# (A_7 & ninh & !A_8 & !A_9 & !A_11 & !A_10 & A_5 & !A_6 & !mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_13 & !A_12)
-	# (A_7 & !A_8 & !A_9 & !A_11 & !A_10 & !rw & A_5 & !A_6 & !mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_13 & !A_12)
-	# (A_7 & ninh & !A_8 & !A_9 & !A_11 & !A_10 & !A_5 & A_6 & mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_13 & !A_12 & A_4)
-	# (A_7 & !A_8 & !A_9 & !A_11 & !A_10 & !rw & !A_5 & A_6 & mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_13 & !A_12 & A_4));
+!id00310QN = (A_7 & !A_4 & !A_5 & !A_6 & mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9);
 
-XXL_570 = ((!id00074Q & !id00080QN & id00047Q & id00051QN & id00052Q & id00062Q)
-	# (!id00074Q & !id00080QN & A_15 & A_14 & id00047Q & id00051QN & id00052Q & !id00368.Q)
-	# (!id00074Q & !id00080QN & A_15 & A_14 & !A_13 & !A_12 & id00047Q & id00051QN & id00052Q)
+!id00286Q = (!A_1 & A_2 & !A_3 & mode_0 & !mode_2 & !mode_1);
+
+!id00295Q = (!A_7 & !A_8 & A_15 & A_14 & !A_11 & !A_10 & !A_9 & !A_12 & !A_13 & A_4 & A_6 & !A_5);
+
+!id00365.D = ((!id00365.Q & !A_9)
+	# (!id00365.Q & !A_8)
+	# (!id00365.Q & id00141Q)
+	# XXL_571);
+
+!cs_via2_n = ((!A_11 & A_10 & !id00382.Q & !A_8 & !A_9 & A_15 & A_14 & !A_12 & !A_13 & mode_0 & !mode_2 & !mode_1 & !rw)
+	# (ninh & !A_11 & !A_10 & !A_8 & !A_9 & A_15 & A_14 & !A_12 & !A_13 & !mode_0 & !mode_2 & !mode_1 & !A_4 & A_5 & !A_6 & !A_7)
+	# (!A_11 & !A_10 & !A_8 & !A_9 & A_15 & A_14 & !A_12 & !A_13 & !mode_0 & !mode_2 & !mode_1 & !rw & !A_4 & A_5 & !A_6 & !A_7)
+	# (ninh & !A_11 & A_10 & !id00382.Q & !A_8 & !A_9 & A_15 & A_14 & !A_12 & !A_13 & mode_0 & !mode_2 & !mode_1));
+
+!ram_ce_n = ((ninh & phi2 & rw & mode_0 & !mode_2 & !mode_1 & !A_15)
+	# (ninh & phi2 & rw & mode_0 & !mode_2 & !mode_1 & !A_14)
+	# (ninh & phi2 & rw & mode_0 & !mode_2 & !mode_1 & A_13 & id00387.Q)
+	# XXL_572);
+
+!exp_n_1 = ((A_7 & !A_4 & !A_5 & A_6 & ninh & !mode_2 & !mode_1 & !mode_0 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# XXL_573);
+
+!cs_sid2_n = ((!mode_2 & mode_1 & !mode_0 & ninh & id00159QN & id00063QN & id00071Q)
+	# (!rw & !mode_2 & mode_1 & !mode_0 & id00159QN & id00063QN & id00071Q)
+	# (!A_5 & !A_6 & A_7 & !mode_2 & !mode_1 & !mode_0 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9 & ninh)
+	# (!A_5 & !A_6 & !rw & A_7 & !mode_2 & !mode_1 & !mode_0 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9));
+
+!cs_sid1_n = ((!A_11 & A_10 & !id00159QN & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2 & !rw)
+	# (ninh & !A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & A_6 & A_5 & !A_7 & A_15 & A_14 & !A_12 & !A_13 & !A_8 & !A_9)
+	# (!A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & !rw & A_6 & A_5 & !A_7 & A_15 & A_14 & !A_12 & !A_13 & !A_8 & !A_9)
+	# (ninh & !A_11 & A_10 & !id00159QN & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2));
+
+!id00305Q = (A_3 & !A_2 & !rw & !A_7 & !A_4 & !A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9);
+
+id00001.D = ((D_1 & !rw & !A_7 & !A_4 & !A_3 & !A_2 & !A_1 & !A_0 & mode_1 & !mode_0 & !mode_2 & !A_5 & !A_6 & !A_12 & !A_13 & !A_11 & !A_10 & !A_15 & !A_14 & !A_8 & !A_9)
+	# (id00242QN & id00001.Q));
+
+id00368.D = ((A_2 & !rw & A_15 & A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9 & !A_8 & A_7 & A_6 & A_5 & !mode_2 & !mode_1 & !mode_0)
+	# (id00224Q & id00368.Q));
+
+id00366.D = ((D_0 & !rw & !A_7 & !A_4 & !A_3 & !A_2 & !A_1 & A_0 & mode_1 & !mode_0 & !mode_2 & !A_5 & !A_6 & !A_12 & !A_13 & !A_11 & !A_10 & !A_15 & !A_14 & !A_8 & !A_9)
+	# (id00256QN & id00366.Q));
+
+id00367.D = ((id00367.Q & id00276Q)
+	# (id00367.Q & id00295Q)
+	# (A_0 & A_1 & A_2 & !A_3 & mode_0 & !mode_2 & !mode_1 & !A_7 & !A_8 & A_15 & A_14 & !A_11 & !A_10 & !A_9 & !A_12 & !A_13 & A_4 & A_6 & !A_5));
+
+id00372.D = ((D_0 & !rw & !A_7 & !A_4 & !A_3 & !A_2 & !A_1 & !A_0 & mode_1 & !mode_0 & !mode_2 & !A_5 & !A_6 & !A_12 & !A_13 & !A_11 & !A_10 & !A_15 & !A_14 & !A_8 & !A_9)
+	# (id00242QN & id00372.Q));
+
+id00369.D = ((D_2 & !rw & !A_7 & !A_4 & !A_3 & !A_2 & !A_1 & A_0 & mode_1 & !mode_0 & !mode_2 & !A_5 & !A_6 & !A_12 & !A_13 & !A_11 & !A_10 & !A_15 & !A_14 & !A_8 & !A_9)
+	# (id00256QN & id00369.Q));
+
+id00370.D = ((D_2 & !rw & !A_7 & !A_4 & !A_3 & !A_2 & !A_1 & !A_0 & mode_1 & !mode_0 & !mode_2 & !A_5 & !A_6 & !A_12 & !A_13 & !A_11 & !A_10 & !A_15 & !A_14 & !A_8 & !A_9)
+	# (id00242QN & id00370.Q));
+
+id00376.D = ((A_0 & !rw & A_15 & A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9 & !A_8 & A_7 & A_6 & A_5 & !mode_2 & !mode_1 & !mode_0)
+	# (id00224Q & id00376.Q));
+
+id00374.D = ((!A_3 & id00374.Q)
+	# (id00374.Q & id00250Q)
+	# (A_3 & D_0 & !rw & A_7 & !A_8 & A_15 & A_14 & !A_11 & !A_10 & !A_9 & !A_12 & !A_13 & A_4 & A_6 & !A_5 & !mode_2 & !mode_1 & !mode_0));
+
+id00375.D = ((A_0 & rw & A_7 & !A_4 & !A_5 & !A_6 & mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# (id00310QN & id00375.Q));
+
+id00383.D = ((A_4 & !rw & A_15 & A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9 & !A_8 & A_7 & A_6 & A_5 & !mode_2 & !mode_1 & !mode_0)
+	# (id00224Q & id00383.Q));
+
+id00377.D = ((A_3 & A_7 & !A_4 & !A_5 & !A_6 & mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# (id00310QN & id00377.Q));
+
+id00382.D = ((A_0 & A_1 & A_2 & !A_3 & mode_0 & !mode_2 & !mode_1 & !rw & !A_7 & !A_4 & !A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# (id00382.Q & id00273Q)
+	# (id00382.Q & id00276Q));
+
+id00387.D = ((id00310QN & id00387.Q)
+	# (!A_0 & !A_1 & A_7 & !A_4 & !A_5 & !A_6 & mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# (A_0 & A_1 & A_7 & !A_4 & !A_5 & !A_6 & mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9));
+
+id00384.D = ((A_1 & !rw & A_15 & A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9 & !A_8 & A_7 & A_6 & A_5 & !mode_2 & !mode_1 & !mode_0)
+	# (id00224Q & id00384.Q));
+
+id00385.D = ((id00385.Q & id00286Q)
+	# (id00385.Q & id00295Q)
+	# (A_0 & !A_1 & A_2 & !A_3 & mode_0 & !mode_2 & !mode_1 & !A_7 & !A_8 & A_15 & A_14 & !A_11 & !A_10 & !A_9 & !A_12 & !A_13 & A_4 & A_6 & !A_5));
+
+id00390.D = ((id00390.Q & id00273Q)
+	# (id00390.Q & id00286Q)
+	# (A_0 & !A_1 & !rw & !A_7 & !A_4 & !A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9 & A_2 & !A_3 & mode_0 & !mode_2 & !mode_1));
+
+id00388.D = ((D_1 & !rw & !A_7 & !A_4 & !A_3 & !A_2 & !A_1 & A_0 & mode_1 & !mode_0 & !mode_2 & !A_5 & !A_6 & !A_12 & !A_13 & !A_11 & !A_10 & !A_15 & !A_14 & !A_8 & !A_9)
+	# (id00256QN & id00388.Q));
+
+id00389.D = ((id00389.Q & A_0)
+	# (A_0 & id00375.Q & rw & A_7 & !A_4 & !A_5 & !A_6 & mode_0 & !mode_2 & !mode_1 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# (id00310QN & id00389.Q));
+
+id00391.D = ((A_3 & !rw & A_15 & A_14 & !A_13 & !A_12 & !A_11 & !A_10 & !A_9 & !A_8 & A_7 & A_6 & A_5 & !mode_2 & !mode_1 & !mode_0)
+	# (id00224Q & id00391.Q));
+
+!cs_cia2_n = ((!A_9 & !A_8 & !A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & ninh & A_4 & A_6 & !A_5 & !A_7 & A_15 & A_14 & !A_12 & !A_13)
+	# (!A_9 & !A_8 & !rw & !A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & A_4 & A_6 & !A_5 & !A_7 & A_15 & A_14 & !A_12 & !A_13)
+	# (!A_9 & A_8 & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2 & ninh)
+	# (!A_9 & A_8 & !rw & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2));
+
+!cs_cia1_n = ((!A_8 & !A_9 & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2 & !rw)
+	# (!A_8 & !A_9 & ninh & !A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & !A_4 & A_6 & !A_5 & !A_7 & A_15 & A_14 & !A_12 & !A_13)
+	# (!A_8 & !A_9 & !A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & !rw & !A_4 & A_6 & !A_5 & !A_7 & A_15 & A_14 & !A_12 & !A_13)
+	# (!A_8 & !A_9 & ninh & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2));
+
+id00371.D = ((id00371.Q & id00273Q)
+	# XXL_574);
+
+!cs_acia_n = ((A_9 & !A_8 & !A_7 & !id00159QN & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2 & !sid2_adr_1 & ninh)
+	# (A_9 & !A_8 & !A_7 & !id00159QN & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2 & sid2_adr_0 & ninh)
+	# (A_9 & !A_8 & !A_7 & !id00159QN & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2 & !sid2_adr_1 & !rw)
+	# XXL_575);
+
+!exp_n_0 = ((A_7 & A_9 & !A_8 & !rw & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2)
+	# XXL_576);
+
+id00379.D = ((id00379.Q & id00305Q)
+	# (A_1 & A_0 & mode_0 & !mode_2 & !mode_1 & A_3 & !A_2 & !rw & !A_7 & !A_4 & !A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# (id00379.Q & !A_1)
+	# (id00379.Q & id00055Q));
+
+id00373.D = ((id00373.Q & id00055Q)
+	# (A_1 & id00373.Q)
+	# (id00373.Q & id00305Q)
+	# (!A_1 & A_0 & mode_0 & !mode_2 & !mode_1 & A_3 & !A_2 & !rw & !A_7 & !A_4 & !A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9));
+
+id00378.D = ((A_3 & id00378.Q)
+	# (id00378.Q & id00250Q)
+	# (!A_3 & D_0 & !rw & A_7 & !A_8 & A_15 & A_14 & !A_11 & !A_10 & !A_9 & !A_12 & !A_13 & A_4 & A_6 & !A_5 & !mode_2 & !mode_1 & !mode_0));
+
+id00386.D = ((A_3 & id00386.Q)
+	# (id00386.Q & id00250Q)
+	# (!A_3 & D_2 & !rw & A_7 & !A_8 & A_15 & A_14 & !A_11 & !A_10 & !A_9 & !A_12 & !A_13 & A_4 & A_6 & !A_5 & !mode_2 & !mode_1 & !mode_0));
+
+id00380.D = ((A_3 & id00380.Q)
+	# (id00380.Q & id00250Q)
+	# (!A_3 & D_1 & !rw & A_7 & !A_8 & A_15 & A_14 & !A_11 & !A_10 & !A_9 & !A_12 & !A_13 & A_4 & A_6 & !A_5 & !mode_2 & !mode_1 & !mode_0));
+
+id00381.D = ((id00381.Q & id00273Q)
+	# XXL_577);
+
+SF565 = ((!mode_2 & mode_1 & mode_0 & A_15 & A_12)
+	# XXL_578);
+
+SF567 = ((!A_14 & !id00053Q & id00055Q & id00061Q)
+	# (!A_14 & !id00053Q & id00063QN & id00064Q & id00071Q & id00055Q)
+	# (!id00053Q & id00055Q & id00061Q & id00041Q)
+	# (!id00053Q & id00063QN & id00064Q & id00071Q & id00055Q & id00041Q)
+	# (A_15 & A_14 & !id00053Q & id00061Q & id00041Q & !id00389.Q)
+	# (A_15 & A_14 & !id00053Q & id00063QN & id00064Q & id00071Q & id00041Q & !id00389.Q)
 	# !phi2
-	# rw);
+	# rw
+	# (A_15 & A_14 & !A_13 & !A_12 & !id00053Q & id00061Q)
+	# (A_15 & A_14 & !A_13 & !A_12 & !id00053Q & id00063QN & id00064Q & id00071Q));
 
-XXL_571 = ((A_14 & id00381.Q)
-	# (A_14 & mode_2)
-	# (A_14 & mode_1)
-	# (A_14 & A_11 & id00375.Q)
-	# (A_14 & !A_11 & A_10 & !A_9 & !A_8));
+XXL_568 = ((phi2 & rw & ninh & !mode_1 & !mode_0 & !mode_2 & A_15 & A_14 & A_13)
+	# (phi2 & rw & ninh & !mode_1 & !mode_0 & !mode_2 & A_15 & A_14 & A_12)
+	# (phi2 & rw & ninh & !mode_1 & !mode_2 & A_15 & A_14 & A_13 & !id00387.Q)
+	# (phi2 & rw & ninh & !mode_1 & !mode_2 & A_15 & A_14 & A_12 & !id00387.Q)
+	# (phi2 & rw & ninh & !mode_1 & mode_0 & !mode_2 & A_15 & A_14 & id00101QN & id00103Q));
 
-XXL_572 = ((A_14 & !A_11 & !A_10 & A_9 & A_8 & !id00373.Q)
-	# (A_14 & !A_11 & !A_9 & !A_8 & A_15 & !A_13 & !A_12)
-	# (A_14 & !mode_0)
-	# (!mode_2 & !mode_1 & A_15 & !mode_0 & id00364.Q & id00380.Q)
-	# (A_14 & id00060Q));
+XXL_569 = ((phi2 & !rw & !mode_1 & !mode_0 & !mode_2 & A_15 & !A_14 & id00374.Q & id00378.Q)
+	# (phi2 & rw & ninh & !mode_1 & !mode_0 & !mode_2 & A_15 & !A_14 & id00378.Q)
+	# (phi2 & rw & ninh & SF565)
+	# (phi2 & rw & ninh & mode_1 & !mode_0 & !mode_2 & id00079QN)
+	# (phi2 & rw & ninh & mode_1 & !mode_0 & !mode_2 & id00083QN));
 
-XXL_573 = (!A_15
-	# (!A_13 & !A_12 & id00065Q)
-	# (id00056Q & id00065Q)
-	# (A_13 & id00065Q & !id00374.Q & id00387.Q)
-	# (!A_13 & id00065Q & id00051QN));
+XXL_570 = ((A_14 & !id00103Q)
+	# (A_14 & id00382.Q)
+	# (A_14 & !A_11 & !A_10 & A_8 & A_9 & !id00379.Q)
+	# (A_14 & A_11 & id00365.Q)
+	# (A_14 & id00055Q));
 
-XXL_574 = ((!A_14 & A_13 & id00366.Q & !id00362.Q)
-	# (!A_14 & A_13 & !id00374.Q & id00387.Q)
-	# (id00065Q & !id00374.Q & id00387.Q & id00366.Q & !id00362.Q)
-	# (!A_14 & !A_13 & A_12)
-	# (!A_14 & id00056Q & A_13));
+XXL_571 = ((!id00365.Q & A_11)
+	# (!id00365.Q & A_10)
+	# (!id00365.Q & id00379.Q)
+	# (!id00365.Q & id00382.Q)
+	# (A_11 & A_10 & A_8 & A_9 & A_3 & A_2 & A_1 & A_0 & A_7 & A_4 & A_5 & A_6 & A_15 & A_14 & !A_12 & !A_13 & mode_0 & !mode_2 & !mode_1));
 
-id00364.C = nphi0;
+XXL_572 = ((ninh & phi2 & rw & mode_0 & !mode_2 & !mode_1 & id00387.Q & A_12)
+	# (ninh & phi2 & rw & !mode_0 & !mode_2 & mode_1 & !id00071Q & !id00079QN & !id00083QN)
+	# (ninh & phi2 & rw & !mode_0 & !mode_2 & mode_1 & id00071Q & !id00083QN & id00063QN & A_11 & !A_10)
+	# !SF567
+	# (ninh & phi2 & rw & id00053Q));
 
-id00364.AR = !nreset;
+XXL_573 = ((A_7 & !A_4 & !A_5 & A_6 & !mode_2 & !mode_1 & !mode_0 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9 & !rw)
+	# (ninh & !mode_2 & mode_1 & !mode_0 & A_11 & A_10 & A_8 & A_9 & id00063QN & id00071Q)
+	# (!mode_2 & mode_1 & !mode_0 & A_11 & A_10 & A_8 & A_9 & !rw & id00063QN & id00071Q)
+	# (A_7 & A_4 & A_5 & A_6 & ninh & !mode_2 & !mode_1 & mode_0 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# (A_7 & A_4 & A_5 & A_6 & !mode_2 & !mode_1 & mode_0 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9 & !rw));
 
-id00001.C = nphi0;
+XXL_574 = ((id00371.Q & !A_1)
+	# (id00371.Q & id00055Q)
+	# (A_1 & !A_2 & !A_3 & A_0 & mode_0 & !mode_2 & !mode_1 & !rw & !A_7 & !A_4 & !A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# (id00371.Q & A_3)
+	# (id00371.Q & A_2));
 
-id00001.AR = !nreset;
+XXL_575 = ((A_9 & !A_8 & !A_7 & !id00159QN & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2 & !rw & sid2_adr_0)
+	# (!A_9 & !A_8 & A_7 & !A_11 & !A_10 & !mode_1 & mode_0 & !mode_2 & ninh & !A_4 & A_3 & A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13)
+	# (!A_9 & !A_8 & A_7 & !A_11 & !A_10 & !mode_1 & mode_0 & !mode_2 & !rw & !A_4 & A_3 & A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13)
+	# (!A_9 & !A_8 & !A_7 & !A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & ninh & A_4 & A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13)
+	# (!A_9 & !A_8 & !A_7 & !A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & !rw & A_4 & A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13));
 
-id00362.C = nphi0;
+XXL_576 = ((A_7 & !A_9 & !A_8 & !A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & ninh & !A_6 & A_5 & A_15 & A_14 & !A_12 & !A_13)
+	# (A_7 & !A_9 & !A_8 & !rw & !A_11 & !A_10 & !mode_1 & !mode_0 & !mode_2 & !A_6 & A_5 & A_15 & A_14 & !A_12 & !A_13)
+	# (A_7 & !A_9 & !A_8 & !A_11 & !A_10 & !mode_1 & mode_0 & !mode_2 & ninh & A_6 & !A_5 & A_15 & A_14 & !A_12 & !A_13 & A_4)
+	# (A_7 & !A_9 & !A_8 & !rw & !A_11 & !A_10 & !mode_1 & mode_0 & !mode_2 & A_6 & !A_5 & A_15 & A_14 & !A_12 & !A_13 & A_4)
+	# (A_7 & A_9 & !A_8 & A_11 & A_10 & id00063QN & id00071Q & mode_1 & !mode_0 & !mode_2 & ninh));
 
-id00362.AR = !nreset;
+XXL_577 = ((id00381.Q & id00055Q)
+	# (id00381.Q & A_1)
+	# (!A_1 & !A_2 & !A_3 & A_0 & mode_0 & !mode_2 & !mode_1 & !rw & !A_7 & !A_4 & !A_5 & !A_6 & A_15 & A_14 & !A_12 & !A_13 & !A_11 & !A_10 & !A_8 & !A_9)
+	# (id00381.Q & A_3)
+	# (id00381.Q & A_2));
 
-id00370.C = nphi0;
-
-id00370.AR = !nreset;
+XXL_578 = ((!mode_2 & mode_1 & mode_0 & A_15 & !A_14 & A_13)
+	# (!mode_2 & mode_1 & mode_0 & A_15 & A_14 & !A_13)
+	# (!mode_2 & mode_1 & mode_0 & A_15 & A_14 & !A_11)
+	# (mode_2 & !mode_1 & !mode_0 & A_15 & A_14)
+	# (mode_2 & !mode_1 & !mode_0 & A_15 & !A_12 & !A_13));
 
 id00365.C = nphi0;
 
 id00365.AR = !nreset;
 
+id00001.C = nphi0;
+
+id00001.AR = !nreset;
+
+id00368.C = nphi0;
+
+id00368.AR = !nreset;
+
 id00366.C = nphi0;
 
 id00366.AR = !nreset;
 
-id00374.C = nphi0;
+id00367.C = nphi0;
 
-id00374.AR = !nreset;
-
-id00371.C = nphi0;
-
-id00371.AR = !nreset;
+id00367.AR = !nreset;
 
 id00372.C = nphi0;
 
 id00372.AR = !nreset;
 
-id00379.C = nphi0;
+id00369.C = nphi0;
 
-id00379.AR = !nreset;
+id00369.AR = !nreset;
 
-id00375.C = nphi0;
+id00370.C = nphi0;
 
-id00375.AR = !nreset;
-
-id00378.C = nphi0;
-
-id00378.AR = !nreset;
-
-id00385.C = nphi0;
-
-id00385.AR = !nreset;
-
-id00380.C = nphi0;
-
-id00380.AR = !nreset;
-
-id00382.C = nphi0;
-
-id00382.AR = !nreset;
-
-id00386.C = nphi0;
-
-id00386.AR = !nreset;
-
-id00387.C = nphi0;
-
-id00387.AR = !nreset;
-
-id00383.C = nphi0;
-
-id00383.AR = !nreset;
-
-id00368.C = nphi0;
-
-id00368.AP = !nreset;
-
-id00377.C = nphi0;
-
-id00377.AR = !nreset;
-
-id00384.C = nphi0;
-
-id00384.AR = !nreset;
+id00370.AR = !nreset;
 
 id00376.C = nphi0;
 
 id00376.AR = !nreset;
 
-id00363.C = nphi0;
+id00374.C = nphi0;
 
-id00363.AR = !nreset;
+id00374.AR = !nreset;
 
-id00369.C = nphi0;
+id00375.C = nphi0;
 
-id00369.AR = !nreset;
+id00375.AR = !nreset;
 
-id00381.C = nphi0;
+id00383.C = nphi0;
 
-id00381.AR = !nreset;
+id00383.AR = !nreset;
+
+id00377.C = nphi0;
+
+id00377.AR = !nreset;
+
+id00382.C = nphi0;
+
+id00382.AR = !nreset;
+
+id00387.C = nphi0;
+
+id00387.AR = !nreset;
+
+id00384.C = nphi0;
+
+id00384.AR = !nreset;
+
+id00385.C = nphi0;
+
+id00385.AR = !nreset;
+
+id00390.C = nphi0;
+
+id00390.AR = !nreset;
+
+id00388.C = nphi0;
+
+id00388.AR = !nreset;
+
+id00389.C = nphi0;
+
+id00389.AP = !nreset;
+
+id00391.C = nphi0;
+
+id00391.AR = !nreset;
+
+id00371.C = nphi0;
+
+id00371.AR = !nreset;
+
+id00379.C = nphi0;
+
+id00379.AR = !nreset;
 
 id00373.C = nphi0;
 
 id00373.AR = !nreset;
 
-id00367.C = nphi0;
+id00378.C = nphi0;
 
-id00367.AR = !nreset;
+id00378.AR = !nreset;
+
+id00386.C = nphi0;
+
+id00386.AR = !nreset;
+
+id00380.C = nphi0;
+
+id00380.AR = !nreset;
+
+id00381.C = nphi0;
+
+id00381.AR = !nreset;
 
 
 PLCC84 Pin/Node Placement:
@@ -1166,94 +1136,84 @@ Pin 68 = exp_n_3; /* MC 105 */
 Pin 71 = TDO; /* MC 112 */ 
 Pin 83 = phi2;
 Pin 84 = ninh;
-PINNODE 307 = id00274Q; /* MC 7 Foldback */
-PINNODE 308 = id00228QN; /* MC 8 Foldback */
-PINNODE 309 = id00241QN; /* MC 9 Foldback */
-PINNODE 310 = id00051QN; /* MC 10 Foldback */
-PINNODE 311 = id00226Q; /* MC 11 Foldback */
-PINNODE 312 = id00065Q; /* MC 12 Foldback */
-PINNODE 313 = id00056Q; /* MC 13 Foldback */
-PINNODE 319 = id00060Q; /* MC 19 Foldback */
-PINNODE 320 = FB_2_id00226Q; /* MC 20 Foldback */
-PINNODE 325 = id00299Q; /* MC 25 Foldback */
-PINNODE 326 = FB_2_id00274Q; /* MC 26 Foldback */
-PINNODE 327 = id00262Q; /* MC 27 Foldback */
-PINNODE 328 = id00319Q; /* MC 28 Foldback */
-PINNODE 338 = id00168Q; /* MC 38 Foldback */
-PINNODE 339 = id00068Q; /* MC 39 Foldback */
-PINNODE 341 = id00179Q; /* MC 41 Foldback */
-PINNODE 342 = FB_3_id00060Q; /* MC 42 Foldback */
-PINNODE 343 = FB_3_id00051QN; /* MC 43 Foldback */
-PINNODE 361 = id00052Q; /* MC 61 Foldback */
-PINNODE 362 = id00062Q; /* MC 62 Foldback */
-PINNODE 363 = FB_4_id00051QN; /* MC 63 Foldback */
-PINNODE 374 = id00249Q; /* MC 74 Foldback */
-PINNODE 375 = id00087Q; /* MC 75 Foldback */
-PINNODE 376 = FB_5_id00062Q; /* MC 76 Foldback */
-PINNODE 377 = id00070Q; /* MC 77 Foldback */
-PINNODE 380 = FB_5_id00060Q; /* MC 80 Foldback */
-PINNODE 394 = FB_6_id00249Q; /* MC 94 Foldback */
-PINNODE 395 = FB_6_id00060Q; /* MC 95 Foldback */
-PINNODE 405 = FB_7_id00262Q; /* MC 105 Foldback */
-PINNODE 406 = id00142Q; /* MC 106 Foldback */
-PINNODE 407 = FB_7_id00068Q; /* MC 107 Foldback */
-PINNODE 408 = FB_7_id00062Q; /* MC 108 Foldback */
-PINNODE 409 = FB_7_id00060Q; /* MC 109 Foldback */
-PINNODE 410 = FB_7_id00056Q; /* MC 110 Foldback */
-PINNODE 426 = FB_8_id00062Q; /* MC 126 Foldback */
-PINNODE 428 = FB_8_id00051QN; /* MC 128 Foldback */
-PINNODE 602 = id00080QN; /* MC 2 Feedback */
-PINNODE 603 = id00387; /* MC 3 Feedback */
-PINNODE 604 = id00374; /* MC 4 Feedback */
+PINNODE 309 = id00242QN; /* MC 9 Foldback */
+PINNODE 310 = id00256QN; /* MC 10 Foldback */
+PINNODE 311 = id00063QN; /* MC 11 Foldback */
+PINNODE 312 = id00098Q; /* MC 12 Foldback */
+PINNODE 322 = id00305Q; /* MC 22 Foldback */
+PINNODE 323 = id00295Q; /* MC 23 Foldback */
+PINNODE 324 = id00286Q; /* MC 24 Foldback */
+PINNODE 325 = id00273Q; /* MC 25 Foldback */
+PINNODE 326 = id00250Q; /* MC 26 Foldback */
+PINNODE 327 = id00276Q; /* MC 27 Foldback */
+PINNODE 328 = FB_2_id00256QN; /* MC 28 Foldback */
+PINNODE 329 = id00055Q; /* MC 29 Foldback */
+PINNODE 345 = id00310QN; /* MC 45 Foldback */
+PINNODE 346 = FB_3_id00250Q; /* MC 46 Foldback */
+PINNODE 347 = id00224Q; /* MC 47 Foldback */
+PINNODE 358 = id00064Q; /* MC 58 Foldback */
+PINNODE 359 = FB_4_id00055Q; /* MC 59 Foldback */
+PINNODE 360 = id00041Q; /* MC 60 Foldback */
+PINNODE 361 = FB_4_id00063QN; /* MC 61 Foldback */
+PINNODE 364 = id00061Q; /* MC 64 Foldback */
+PINNODE 376 = id00141Q; /* MC 76 Foldback */
+PINNODE 377 = id00101QN; /* MC 77 Foldback */
+PINNODE 380 = FB_5_id00055Q; /* MC 80 Foldback */
+PINNODE 395 = FB_6_id00224Q; /* MC 95 Foldback */
+PINNODE 396 = FB_6_id00063QN; /* MC 96 Foldback */
+PINNODE 403 = FB_7_id00224Q; /* MC 103 Foldback */
+PINNODE 410 = FB_7_id00273Q; /* MC 110 Foldback */
+PINNODE 412 = FB_7_id00063QN; /* MC 112 Foldback */
+PINNODE 428 = FB_8_id00063QN; /* MC 128 Foldback */
 PINNODE 605 = id00372; /* MC 5 Feedback */
-PINNODE 606 = id00366; /* MC 6 Feedback */
-PINNODE 607 = id00365; /* MC 7 Feedback */
-PINNODE 608 = id00362; /* MC 8 Feedback */
-PINNODE 609 = id00207Q; /* MC 9 Feedback */
-PINNODE 610 = id00363; /* MC 10 Feedback */
-PINNODE 611 = id00047Q; /* MC 11 Feedback */
-PINNODE 612 = id00123Q; /* MC 12 Feedback */
-PINNODE 613 = id00367; /* MC 13 Feedback */
-PINNODE 614 = id00074Q; /* MC 14 Feedback */
-PINNODE 615 = XXL_574; /* MC 15 Feedback */
-PINNODE 616 = XXL_573; /* MC 16 Feedback */
-PINNODE 619 = id00373; /* MC 19 Feedback */
-PINNODE 620 = id00381; /* MC 20 Feedback */
-PINNODE 621 = id00201QN; /* MC 21 Feedback */
-PINNODE 622 = id00384; /* MC 22 Feedback */
-PINNODE 623 = id00383; /* MC 23 Feedback */
-PINNODE 624 = id00379; /* MC 24 Feedback */
-PINNODE 625 = id00385; /* MC 25 Feedback */
-PINNODE 626 = id00369; /* MC 26 Feedback */
-PINNODE 627 = id00368; /* MC 27 Feedback */
-PINNODE 628 = id00376; /* MC 28 Feedback */
-PINNODE 631 = XXL_571; /* MC 31 Feedback */
-PINNODE 632 = XXL_564; /* MC 32 Feedback */
-PINNODE 640 = XXL_563; /* MC 40 Feedback */
-PINNODE 642 = id00129Q; /* MC 42 Feedback */
-PINNODE 644 = XXL_569; /* MC 44 Feedback */
-PINNODE 645 = id00382; /* MC 45 Feedback */
-PINNODE 646 = id00380; /* MC 46 Feedback */
-PINNODE 647 = XXL_566; /* MC 47 Feedback */
-PINNODE 648 = id00001; /* MC 48 Feedback */
-PINNODE 664 = XXL_570; /* MC 64 Feedback */
-PINNODE 676 = id00370; /* MC 76 Feedback */
-PINNODE 678 = XXL_562; /* MC 78 Feedback */
-PINNODE 679 = XXL_561; /* MC 79 Feedback */
-PINNODE 689 = id00364; /* MC 89 Feedback */
-PINNODE 690 = id00378; /* MC 90 Feedback */
-PINNODE 692 = id00371; /* MC 92 Feedback */
-PINNODE 695 = id00386; /* MC 95 Feedback */
-PINNODE 696 = XXL_572; /* MC 96 Feedback */
-PINNODE 703 = id00377; /* MC 103 Feedback */
-PINNODE 706 = id00156QN; /* MC 106 Feedback */
-PINNODE 708 = SF559; /* MC 108 Feedback */
-PINNODE 710 = XXL_567; /* MC 110 Feedback */
-PINNODE 711 = XXL_568; /* MC 111 Feedback */
-PINNODE 712 = SF560; /* MC 112 Feedback */
-PINNODE 722 = SF558; /* MC 122 Feedback */
-PINNODE 724 = XXL_565; /* MC 124 Feedback */
-PINNODE 727 = id00375; /* MC 127 Feedback */
+PINNODE 606 = id00369; /* MC 6 Feedback */
+PINNODE 607 = id00370; /* MC 7 Feedback */
+PINNODE 608 = id00366; /* MC 8 Feedback */
+PINNODE 609 = id00001; /* MC 9 Feedback */
+PINNODE 610 = id00186QN; /* MC 10 Feedback */
+PINNODE 611 = id00159QN; /* MC 11 Feedback */
+PINNODE 612 = id00103Q; /* MC 12 Feedback */
+PINNODE 613 = XXL_578; /* MC 13 Feedback */
+PINNODE 614 = XXL_573; /* MC 14 Feedback */
+PINNODE 615 = XXL_576; /* MC 15 Feedback */
+PINNODE 616 = XXL_575; /* MC 16 Feedback */
+PINNODE 621 = id00191QN; /* MC 21 Feedback */
+PINNODE 622 = id00388; /* MC 22 Feedback */
+PINNODE 623 = id00374; /* MC 23 Feedback */
+PINNODE 624 = id00385; /* MC 24 Feedback */
+PINNODE 625 = id00367; /* MC 25 Feedback */
+PINNODE 626 = id00382; /* MC 26 Feedback */
+PINNODE 627 = id00390; /* MC 27 Feedback */
+PINNODE 628 = id00379; /* MC 28 Feedback */
+PINNODE 629 = id00373; /* MC 29 Feedback */
+PINNODE 630 = XXL_571; /* MC 30 Feedback */
+PINNODE 631 = XXL_577; /* MC 31 Feedback */
+PINNODE 632 = XXL_574; /* MC 32 Feedback */
+PINNODE 639 = SF565; /* MC 39 Feedback */
+PINNODE 640 = id00377; /* MC 40 Feedback */
+PINNODE 641 = id00368; /* MC 41 Feedback */
+PINNODE 642 = id00375; /* MC 42 Feedback */
+PINNODE 643 = id00387; /* MC 43 Feedback */
+PINNODE 644 = id00386; /* MC 44 Feedback */
+PINNODE 645 = id00380; /* MC 45 Feedback */
+PINNODE 646 = id00378; /* MC 46 Feedback */
+PINNODE 647 = id00389; /* MC 47 Feedback */
+PINNODE 648 = id00053Q; /* MC 48 Feedback */
+PINNODE 663 = SF567; /* MC 63 Feedback */
+PINNODE 664 = id00079QN; /* MC 64 Feedback */
+PINNODE 676 = id00365; /* MC 76 Feedback */
+PINNODE 678 = XXL_568; /* MC 78 Feedback */
+PINNODE 679 = XXL_570; /* MC 79 Feedback */
+PINNODE 687 = id00384; /* MC 87 Feedback */
+PINNODE 695 = id00383; /* MC 95 Feedback */
+PINNODE 696 = id00376; /* MC 96 Feedback */
+PINNODE 703 = id00391; /* MC 103 Feedback */
+PINNODE 710 = id00381; /* MC 110 Feedback */
+PINNODE 712 = id00371; /* MC 112 Feedback */
+PINNODE 716 = XXL_569; /* MC 116 Feedback */
+PINNODE 719 = XXL_572; /* MC 119 Feedback */
+PINNODE 721 = id00083QN; /* MC 121 Feedback */
+PINNODE 722 = id00071Q; /* MC 122 Feedback */
 
 ** Resource Usage **
 
@@ -1282,53 +1242,53 @@ SO Pin Options Field = Summary of Allocations.
 
 MCell Pin# Oe   PinDrive   DCERP  FBDrive   DCERP  Foldback       CascadeOut     TotPT SO
 MC1   0         --                --               --             --             0     s- 
-MC2   0         --                id00080QN C----  --             --             2     s- 
-MC3   12   --   A_7        INPUT  id00387   Dg-g-  --             --             2     s- 
-MC4   0         --                id00374   Dg-g-  --             --             2     s- 
+MC2   0         --                --               --             --             0     s- 
+MC3   12   --   A_7        INPUT  --               --             --             0     s- 
+MC4   0         --                --               --             --             0     s- 
 MC5   11   --   A_6        INPUT  id00372   Dg-g-  --             --             2     s- 
-MC6   10   --   A_5        INPUT  id00366   Dg-g-  --             --             2     s- 
-MC7   0         --                id00365   Dg-g-  id00274Q       --             3     s- 
-MC8   9    --   A_4        INPUT  id00362   Dg-g-  id00228QN      --             3     s- 
-MC9   0         --                id00207Q  C----  id00241QN      --             4     s- 
-MC10  0         --                id00363   Dg-g-  id00051QN      --             4     s- 
-MC11  8    --   A_3        INPUT  id00047Q  C----  id00226Q       --             5     s- 
-MC12  0         --                id00123Q  C----  id00065Q       --             5     s- 
-MC13  6    --   A_2        INPUT  id00367   Dg-g-  id00056Q       --             5     s- 
-MC14  5    --   A_1        INPUT  id00074Q  C----  NA             --             5     s- 
-MC15  0         --                XXL_574   C----  NA             --             5     s- 
-MC16  4    --   A_0        INPUT  XXL_573   C----  NA             --             5     s- 
+MC6   10   --   A_5        INPUT  id00369   Dg-g-  --             --             2     s- 
+MC7   0         --                id00370   Dg-g-  --             --             2     s- 
+MC8   9    --   A_4        INPUT  id00366   Dg-g-  --             --             2     s- 
+MC9   0         --                id00001   Dg-g-  id00242QN      --             3     s- 
+MC10  0         --                id00186QN C----  id00256QN      --             4     s- 
+MC11  8    --   A_3        INPUT  id00159QN C----  id00063QN      --             4     s- 
+MC12  0         --                id00103Q  C----  id00098Q       --             4     s- 
+MC13  6    --   A_2        INPUT  XXL_578   C----  NA             --             5     s- 
+MC14  5    --   A_1        INPUT  XXL_573   C----  NA             --             5     s- 
+MC15  0         --                XXL_576   C----  NA             --             5     s- 
+MC16  4    --   A_0        INPUT  XXL_575   C----  NA             --             5     s- 
 MC17  22   --   A_14       INPUT  --               --             --             0     s- 
 MC18  0         --                --               --             --             0     s- 
-MC19  21   --   A_13       INPUT  id00373   Dg-g-  id00060Q       --             5     s- 
-MC20  0         --                id00381   Dg-g-  FB_2_id00226Q  --             5     s- 
-MC21  20   --   A_12       INPUT  id00201QN C----  --             --             2     s- 
-MC22  0         --                id00384   Dg-g-  --             --             2     s- 
-MC23  0         --                id00383   Dg-g-  --             --             3     s- 
-MC24  18   --   A_11       INPUT  id00379   Dg-g-  --             --             3     s- 
-MC25  17   --   A_10       INPUT  id00385   Dg-g-  id00299Q       --             4     s- 
-MC26  0         --                id00369   Dg-g-  FB_2_id00274Q  --             4     s- 
-MC27  16   --   A_9        INPUT  id00368   Dg--p  id00262Q       --             5     s- 
-MC28  0         --                id00376   Dg-g-  id00319Q       --             5     s- 
-MC29  15   --   A_8        INPUT  --               --             --             0     s- 
-MC30  0         --                --               --             --             0     s- 
-MC31  0         --                XXL_571   C----  NA             --             5     s- 
-MC32  14   --   TDI        INPUT  XXL_564   C----  NA             --             5     s- 
+MC19  21   --   A_13       INPUT  --               --             --             0     s- 
+MC20  0         --                --               --             --             0     s- 
+MC21  20   --   A_12       INPUT  id00191QN C----  --             --             2     s- 
+MC22  0         --                id00388   Dg-g-  id00305Q       --             3     s- 
+MC23  0         --                id00374   Dg-g-  id00295Q       --             4     s- 
+MC24  18   --   A_11       INPUT  id00385   Dg-g-  id00286Q       --             4     s- 
+MC25  17   --   A_10       INPUT  id00367   Dg-g-  id00273Q       --             4     s- 
+MC26  0         --                id00382   Dg-g-  id00250Q       --             4     s- 
+MC27  16   --   A_9        INPUT  id00390   Dg-g-  id00276Q       --             4     s- 
+MC28  0         --                id00379   Dg-g-  FB_2_id00256QN --             5     s- 
+MC29  15   --   A_8        INPUT  id00373   Dg-g-  id00055Q       --             5     s- 
+MC30  0         --                XXL_571   C----  NA             --             5     s- 
+MC31  0         --                XXL_577   C----  NA             --             5     s- 
+MC32  14   --   TDI        INPUT  XXL_574   C----  NA             --             5     s- 
 MC33  0         --                --               --             --             0     s- 
 MC34  0         --                --               --             --             0     s- 
 MC35  31   --   mode_1     INPUT  --               --             --             0     s- 
 MC36  0         --                --               --             --             0     s- 
 MC37  30   --   mode_0     INPUT  --               --             --             0     s- 
-MC38  29   --   D_2        INPUT  --               id00168Q       --             1     s- 
-MC39  0         --                --               id00068Q       --             1     s- 
-MC40  28   --   D_1        INPUT  XXL_563   C----  NA             --             5     s- 
-MC41  0         --                --               id00179Q       --             1     s- 
-MC42  0         --                id00129Q  C----  FB_3_id00060Q  --             3     s- 
-MC43  27   --   D_0        INPUT  --               FB_3_id00051QN --             1     s- 
-MC44  0         --                XXL_569   C----  NA             --             5     s- 
-MC45  25   --   rw         INPUT  id00382   Dg-g-  NA             --             5     s- 
-MC46  24   --   A_15       INPUT  id00380   Dg-g-  NA             --             5     s- 
-MC47  0         --                XXL_566   C----  NA             --             5     s- 
-MC48  23   --   TMS        INPUT  id00001   Dg-g-  NA             --             5     s- 
+MC38  29   --   D_2        INPUT  --               --             --             0     s- 
+MC39  0         --                SF565     C----  --             --             2     s- 
+MC40  28   --   D_1        INPUT  id00377   Dg-g-  --             --             2     s- 
+MC41  0         --                id00368   Dg-g-  --             --             2     s- 
+MC42  0         --                id00375   Dg-g-  --             --             2     s- 
+MC43  27   --   D_0        INPUT  id00387   Dg-g-  --             --             3     s- 
+MC44  0         --                id00386   Dg-g-  --             --             3     s- 
+MC45  25   --   rw         INPUT  id00380   Dg-g-  id00310QN      --             4     s- 
+MC46  24   --   A_15       INPUT  id00378   Dg-g-  FB_3_id00250Q  --             4     s- 
+MC47  0         --                id00389   Dg--p  id00224Q       --             5     s- 
+MC48  23   --   TMS        INPUT  id00053Q  C----  NA             --             5     s- 
 MC49  41   on   ram_a_1    C----  --               --             --             3     s- 
 MC50  0         --                --               --             --             0     s- 
 MC51  40   on   ram_a_0    C----  --               NA             --             5     s- 
@@ -1337,103 +1297,103 @@ MC53  39   on   ram_we_n   C----  --               --             --            
 MC54  0         --                --               --             --             0     s- 
 MC55  0         --                --               --             --             0     s- 
 MC56  37   on   ram_oe_n   C----  --               --             --             1     s- 
-MC57  36   on   ram_ce_n   C----  --               --             --             3     s- 
-MC58  0         --                --               --             --             0     s- 
-MC59  35   --   sid2_adr_1 INPUT  --               --             --             0     s- 
-MC60  0         --                --               --             --             0     s- 
-MC61  34   --   sid2_adr_0 INPUT  --               id00052Q       --             1     s- 
-MC62  0         --                --               id00062Q       --             1     s- 
-MC63  0         --                --               FB_4_id00051QN --             1     s- 
-MC64  33   --   mode_2     INPUT  XXL_570   C----  NA             --             5     s- 
+MC57  36   on   ram_ce_n   C----  --               --             --             4     s- 
+MC58  0         --                --               id00064Q       --             1     s- 
+MC59  35   --   sid2_adr_1 INPUT  --               FB_4_id00055Q  --             1     s- 
+MC60  0         --                --               id00041Q       --             1     s- 
+MC61  34   --   sid2_adr_0 INPUT  --               FB_4_id00063QN --             1     s- 
+MC62  0         --                --               NA             -> SF567       5     s- 
+MC63  0         --                SF567     C----  NA             --             5     s- 
+MC64  33   --   mode_2     INPUT  id00079QN C----  id00061Q       --             3     s- 
 MC65  44   on   ram_a_2    C----  --               --             --             1     s- 
 MC66  0         --                --               --             --             0     s- 
-MC67  45   on   rom_ce_n   C----  --               --             --             4     s- 
+MC67  45   on   rom_ce_n   C----  --               --             --             3     s- 
 MC68  0         --                --               --             --             0     s- 
 MC69  46   on   rom_oe_n   C----  --               --             --             1     s- 
 MC70  0         --                --               --             --             0     s- 
 MC71  0         --                --               --             --             0     s- 
 MC72  48   on   rom_we_n   C----  --               --             --             1     s- 
-MC73  49   on   rom_a_0    C----  --               --             --             2     s- 
-MC74  0         --                --               id00249Q       --             1     s- 
-MC75  50   on   rom_a_1    C----  --               id00087Q       --             3     s- 
-MC76  0         --                id00370   Dg-g-  FB_5_id00062Q  --             3     s- 
-MC77  51   on   rom_a_2    C----  --               id00070Q       --             3     s- 
-MC78  0         --                XXL_562   C----  NA             --             5     s- 
-MC79  0         --                XXL_561   C----  NA             --             5     s- 
-MC80  52   on   rom_a_3    C----  --               FB_5_id00060Q  --             3     s- 
+MC73  49   on   rom_a_0    C----  --               --             --             3     s- 
+MC74  0         --                --               --             --             0     s- 
+MC75  50   on   rom_a_1    C----  --               --             --             2     s- 
+MC76  0         --                id00365   Dg-g-  id00141Q       --             5     s- 
+MC77  51   on   rom_a_2    C----  --               id00101QN      --             3     s- 
+MC78  0         --                XXL_568   C----  NA             --             5     s- 
+MC79  0         --                XXL_570   C----  NA             --             5     s- 
+MC80  52   on   rom_a_3    C----  --               FB_5_id00055Q  --             3     s- 
 MC81  0         --                --               --             --             0     s- 
 MC82  0         --                --               --             --             0     s- 
 MC83  54   on   rom_a_4    C----  --               --             --             2     s- 
 MC84  0         --                --               --             --             0     s- 
 MC85  55   on   cs_cia1_n  C----  --               --             --             4     s- 
-MC86  56   on   cs_cia2_n  C----  --               --             --             3     s- 
-MC87  0         --                --               --             --             0     s- 
-MC88  57   on   cs_via1_n  C----  --               --             --             1     s- 
-MC89  0         --                id00364   Dg-g-  --             --             2     s- 
-MC90  0         --                id00378   Dg-g-  --             --             2     s- 
+MC86  56   on   cs_cia2_n  C----  --               --             --             4     s- 
+MC87  0         --                id00384   Dg-g-  --             --             2     s- 
+MC88  57   on   cs_via1_n  C----  --               --             --             2     s- 
+MC89  0         --                --               --             --             0     s- 
+MC90  0         --                --               --             --             0     s- 
 MC91  58   on   cs_via2_n  C----  --               --             --             4     s- 
-MC92  0         --                id00371   Dg-g-  --             --             2     s- 
-MC93  60   on   cs_acia_n  C----  --               --             --             2     s- 
-MC94  61   on   cs_sid1_n  C----  --               FB_6_id00249Q  --             5     s- 
-MC95  0         --                id00386   Dg-g-  FB_6_id00060Q  --             3     s- 
-MC96  62   --   TCK        INPUT  XXL_572   C----  NA             --             5     s- 
+MC92  0         --                --               --             --             0     s- 
+MC93  60   on   cs_acia_n  C----  --               --             --             4     s- 
+MC94  61   on   cs_sid1_n  C----  --               --             --             4     s- 
+MC95  0         --                id00383   Dg-g-  FB_6_id00224Q  --             3     s- 
+MC96  62   --   TCK        INPUT  id00376   Dg-g-  FB_6_id00063QN --             3     s- 
 MC97  63   on   cs_sid2_n  C----  --               --             --             4     s- 
 MC98  0         --                --               --             --             0     s- 
 MC99  64   on   exp_n_0    C----  --               --             --             2     s- 
 MC100 0         --                --               --             --             0     s- 
 MC101 65   on   exp_n_1    C----  --               --             --             2     s- 
 MC102 0         --                --               --             --             0     s- 
-MC103 0         --                id00377   Dg-g-  --             --             2     s- 
-MC104 67   on   exp_n_2    C----  --               NA             --             5     s- 
-MC105 68   on   exp_n_3    C----  --               FB_7_id00262Q  --             3     s- 
-MC106 0         --                id00156QN C----  id00142Q       --             4     s- 
-MC107 69        --                --               FB_7_id00068Q  --             1     s- 
-MC108 0         --                SF559     C----  FB_7_id00062Q  --             5     s- 
-MC109 70        --                --               FB_7_id00060Q  --             1     s- 
-MC110 0         --                XXL_567   C----  FB_7_id00056Q  --             5     s- 
-MC111 0         --                XXL_568   C----  NA             --             5     s- 
-MC112 71   --   TDO        C----  SF560     C----  NA             --             5     s- 
+MC103 0         --                id00391   Dg-g-  FB_7_id00224Q  --             3     s- 
+MC104 67   on   exp_n_2    C----  --               --             --             2     s- 
+MC105 68   on   exp_n_3    C----  --               --             --             2     s- 
+MC106 0         --                --               --             --             0     s- 
+MC107 69        --                --               --             --             0     s- 
+MC108 0         --                --               --             --             0     s- 
+MC109 70        --                --               --             --             0     s- 
+MC110 0         --                id00381   Dg-g-  FB_7_id00273Q  --             3     s- 
+MC111 0         --                --               --             --             0     s- 
+MC112 71   --   TDO        C----  id00371   Dg-g-  FB_7_id00063QN --             3     s- 
 MC113 0         --                --               --             --             0     s- 
 MC114 0         --                --               --             --             0     s- 
 MC115 73        --                --               --             --             0     s- 
-MC116 0         --                --               --             --             0     s- 
+MC116 0         --                XXL_569   C----  NA             --             5     s- 
 MC117 74        --                --               --             --             0     s- 
 MC118 75        --                --               --             --             0     s- 
-MC119 0         --                --               --             --             0     s- 
+MC119 0         --                XXL_572   C----  NA             --             5     s- 
 MC120 76        --                --               --             --             0     s- 
-MC121 0         --                --               --             --             0     s- 
-MC122 0         --                SF558     C----  --             --             2     s- 
+MC121 0         --                id00083QN C----  --             --             4     s- 
+MC122 0         --                id00071Q  C----  --             --             4     s- 
 MC123 77        --                --               --             --             0     s- 
-MC124 0         --                XXL_565   C----  NA             --             5     s- 
+MC124 0         --                --               --             --             0     s- 
 MC125 79        --                --               --             --             0     s- 
-MC126 80        --                --               FB_8_id00062Q  --             1     s- 
-MC127 0         --                id00375   Dg-g-  NA             --             5     s- 
-MC128 81        --                --               FB_8_id00051QN --             1     s- 
+MC126 80        --                --               --             --             0     s- 
+MC127 0         --                --               --             --             0     s- 
+MC128 81        --                --               FB_8_id00063QN --             1     s- 
 MC0   2         nphi0      INPUT  --               --             --             0     s- 
 MC0   1         nreset     INPUT  --               --             --             0     s- 
 MC0   84        ninh       INPUT  --               --             --             0     s- 
 MC0   83        phi2       INPUT  --               --             --             0     s- 
 
 Logic Array Block			Macro Cells	I/O Pins	Foldbacks	TotalPT	FanIN		Cascades
-A: MC1	- MC16		15/16(93%)	8/16(50%)	7/16(43%)	54/80(67%)	32/40(80%)	0
-B: MC17	- MC32		12/16(75%)	8/16(50%)	6/16(37%)	48/80(60%)	32/40(80%)	0
-C: MC33	- MC48		7/16(43%)	8/16(50%)	5/16(31%)	37/80(46%)	32/40(80%)	0
-D: MC49	- MC64		6/16(37%)	8/16(50%)	3/16(18%)	21/80(26%)	31/40(77%)	0
-E: MC65	- MC80		11/16(68%)	8/16(50%)	5/16(31%)	32/80(40%)	31/40(77%)	0
-F: MC81	- MC96		12/16(75%)	8/16(50%)	2/16(12%)	35/80(43%)	31/40(77%)	0
-G: MC97	- MC112		12/16(75%)	6/16(37%)	6/16(37%)	44/80(55%)	32/40(80%)	0
-H: MC113- MC128		3/16(18%)	0/16(0%)	2/16(12%)	14/80(17%)	23/40(57%)	0
+A: MC1	- MC16		12/16(75%)	8/16(50%)	4/16(25%)	43/80(53%)	33/40(82%)	0
+B: MC17	- MC32		12/16(75%)	8/16(50%)	8/16(50%)	50/80(62%)	33/40(82%)	0
+C: MC33	- MC48		10/16(62%)	8/16(50%)	3/16(18%)	32/80(40%)	33/40(82%)	0
+D: MC49	- MC64		7/16(43%)	8/16(50%)	5/16(31%)	31/80(38%)	32/40(80%)	1
+E: MC65	- MC80		11/16(68%)	8/16(50%)	3/16(18%)	32/80(40%)	32/40(80%)	0
+F: MC81	- MC96		10/16(62%)	8/16(50%)	2/16(12%)	32/80(40%)	31/40(77%)	0
+G: MC97	- MC112		9/16(56%)	6/16(37%)	3/16(18%)	21/80(26%)	30/40(75%)	0
+H: MC113- MC128		4/16(25%)	0/16(0%)	1/16(6%)	19/80(23%)	27/40(67%)	0
 
 Total dedicated input used:	4/4 	(100%)
 Total I/O pins used		54/64 	(84%)
-Total Macro cells used 		78/128 	(60%)
-Total Flip-Flop used 		27/128 	(21%)
-Total Foldback logic used 	36/128 	(28%)
-Total Nodes+FB/MCells 		114/128 	(89%)
-Total cascade used 		0
+Total Macro cells used 		76/128 	(59%)
+Total Flip-Flop used 		28/128 	(21%)
+Total Foldback logic used 	29/128 	(22%)
+Total Nodes+FB/MCells 		104/128 	(81%)
+Total cascade used 		1
 Total input pins 			32
 Total output pins 		26
-Total Pts 				285
+Total Pts 				260
 Creating pla file bitfang65_cpld.tt3 with 0 inputs 0 outputs, 0 pins 0 nodes and 0 pterms...
 
 ----------------  End fitter, Design FITS
