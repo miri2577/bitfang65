@@ -33,3 +33,5 @@ emu/build_cfg.log
 hardware/cpld/*.vvp
 basic/build/
 selftest/build/
+firmware/build/
+firmware/build-test/

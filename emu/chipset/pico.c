@@ -1,5 +1,5 @@
 /* Bitfang 65 – Chipsatz des eigenen Modus (siehe pico.h). Lizenz: MIT. */
-#include "pico.h"
+#include "bfpico.h"
 #include "font.h"
 #include <string.h>
 

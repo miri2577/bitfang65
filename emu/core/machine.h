@@ -3,7 +3,7 @@
 #ifndef BF_MACHINE_H
 #define BF_MACHINE_H
 #include "cpu6502.h"
-#include "../chipset/pico.h"
+#include "../chipset/bfpico.h"
 
 #define BF_RAM_SIZE (512 * 1024)
 #define BF_FLASH_SIZE (512 * 1024)

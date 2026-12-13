@@ -1,0 +1,60 @@
+; Bitfang 65 – Takt und Bus des 6502 im eigenen Modus. Lizenz: MIT.
+;
+; Ein Buszyklus hat genau 64 Schritte. Der Teiler des Zustandsautomaten legt den Takt fest:
+; teiler = clk_sys / (64 · f_cpu), z. B. 252 MHz / (64 · 1 MHz) = 3,9375.
+;
+;   Schritt  0–31  /PHI0_OUT = 1 (PHI2 low): Adresse wird gültig
+;   Schritt 28–33  A0–A7 über U14, dann A8–A15 und R/W über U15 einlesen, an Kern 1 schicken
+;   Schritt 32–63  /PHI0_OUT = 0 (PHI2 high)
+;   Lesen:     Kern 1 antwortet (Daten + Freigabe); ab Schritt 41 treibt U16 den Bus, bis Schritt 16
+;              des nächsten Zyklus (PHI2 kann bis 84 ns hinter /PHI0_OUT liegen, siehe docs/timing.md)
+;   Schreiben: U16 Bus → Pico ab Schritt 36, Daten in Schritt 62 einlesen, an Kern 1 schicken
+;
+; Antwortet Kern 1 zu spät (pull block) oder ist die RX-FIFO voll (push block), steht der Takt
+; mit PHI2 high – der Zyklus wird länger, bleibt aber richtig.
+;
+; Side-Set (3 Bit, Pins 9–11): Bit 0 /PHI0_OUT, Bit 1 OE_AL, Bit 2 OE_AH (OE: 1 = aus)
+; SET-Pins 20–21: Bit 0 OE_D, Bit 1 D_DIR (1 = Bus → Pico)
+; IN-Pins ab 0 (PD0–7, R/W an 8), OUT-Pins 0–7, JMP-Pin 8 (R/W)
+; Antwortwort von Kern 1: Bit 0–7 Daten, Bit 8–15 Pinrichtung (0xFF = treiben), Bit 16 = treiben
+
+.program bus6502
+.side_set 3
+
+.wrap_target
+public entry:
+    set y, 2            side 0b111 [3]  ;  0– 3  PHI1
+w1: jmp y-- w1          side 0b111 [3]  ;  4–15
+    set pins, 0b11      side 0b111      ; 16     Bus loslassen
+    mov osr, null       side 0b111      ; 17
+    out pindirs, 8      side 0b111 [2]  ; 18–20  PD0–7 Eingang
+    set y, 1            side 0b111 [2]  ; 21–23
+w2: jmp y-- w2          side 0b111 [1]  ; 24–27
+    nop                 side 0b101 [1]  ; 28–29  U14 an: A0–A7
+    in pins, 8          side 0b111      ; 30
+    nop                 side 0b011      ; 31     U15 an: A8–A15
+    nop                 side 0b010      ; 32     /PHI0_OUT = 0: PHI2 beginnt
+    in pins, 9          side 0b110      ; 33     A8–A15, R/W
+    push block          side 0b110      ; 34
+    jmp pin, read       side 0b110      ; 35
+write:
+    set pins, 0b10      side 0b110 [3]  ; 36–39  U16 Bus → Pico
+    set y, 4            side 0b110 [1]  ; 40–41
+w3: jmp y-- w3          side 0b110 [3]  ; 42–61
+    in pins, 8          side 0b110      ; 62     D0–D7
+    push block          side 0b110      ; 63
+.wrap
+read:
+    pull block          side 0b110      ; 36     Antwort von Kern 1
+    out pins, 8         side 0b110      ; 37
+    out pindirs, 8      side 0b110      ; 38
+    out x, 1            side 0b110      ; 39
+    jmp !x, idle        side 0b110      ; 40
+    set pins, 0b00      side 0b110      ; 41     U16 Pico → Bus
+    set y, 4            side 0b110      ; 42
+w4: jmp y-- w4          side 0b110 [3]  ; 43–62
+    jmp entry           side 0b110      ; 63
+idle:
+    set y, 4            side 0b110 [1]  ; 41–42
+w5: jmp y-- w5          side 0b110 [3]  ; 43–62
+    jmp entry           side 0b110      ; 63
