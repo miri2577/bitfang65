@@ -4,7 +4,7 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 
 **Ziel:** möglichst viele 8-Bit-Programme auf einem Gerät – eigenes BASIC, Apple IIe und C64, später PET und VIC-20.
 
-> Stand: **Konzept freigegeben (Dezember 2026)**. Als Nächstes folgt der Schaltplan in KiCad 9.
+> Stand: **Etappe 5 läuft (Dezember 2026)**. Schaltplan, CPLD, Emulator, ROM und Pico-Grundfirmware sind fertig; die Platine ist platziert, das Verlegen läuft.
 
 ## Eckdaten
 
@@ -20,7 +20,7 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 | Eingabe | USB-Tastatur/-Maus/-Gamepad, 2 Joystick-Ports (Atari-Standard), Stecker für Original-C64-Tastatur |
 | Speicher extern | SD-Karte am Pico: Disk II / ProDOS (Apple), 1541 (C64), Dateien (eigener Modus) |
 | Logik | CPLD ATF1508AS (MMU/PLA-Ersatz, Chip-Selects), 3× 74LVC245 als Pegelwandler |
-| Platine | 220 × 150 mm, 4 Lagen, Durchsteckteile, alle Chips gesockelt, 3D-Druck-Gehäuse |
+| Platine | 270 × 180 mm, 4 Lagen, Durchsteckteile, alle Chips gesockelt, 3D-Druck-Gehäuse |
 | Reserven | Erweiterungsport 2×25 (kompletter Bus, 5/3,3/12 V), MCP23017 mit 16 Zusatzpins am Pico, 3-A-Versorgung |
 | Kosten | ca. 131 € Bauteile pro Gerät ohne SID, ca. 60 € für 5 Platinen, je SID ca. 35 €, Programmer XGecu T48 einmalig ca. 50 € |
 
@@ -42,8 +42,8 @@ Ein selbst entworfener 8-Bit-Rechner auf einer Platine: echter NMOS-6502, echte 
 1. ✓ Konzept
 2. ✓ Schaltplan in KiCad 10 (erzeugt, ERC sauber), CPLD-Logik simuliert und gefittet (76/128 Makrozellen, Pins wie im Schaltplan), Timing gerechnet
 3. ✓ Emulator und eigenes ROM: Emulator (C/SDL2, `emu/`) läuft, 6502-Kern besteht Dormanns Funktionstest; Microsofts BASIC 1.1 aus dem MIT-Quelltext übersetzt (`tools/m10toca65.py`, `basic/`), startet mit 48 383 Bytes frei; dazu Bildschirmeditor wie beim C64 und eigene Befehle für Grafik, Ton und SD-Karte ([`docs/basic.md`](docs/basic.md)), Maschinensprache-Monitor mit Assembler ([`docs/monitor.md`](docs/monitor.md)).; Selbsttest-ROM für die Inbetriebnahme ([`docs/selbsttest.md`](docs/selbsttest.md))
-4. Pico-Grundfirmware (Video, USB, SD, Menü)
-5. Layout und Bestellung
+4. ✓ Pico-Grundfirmware für den RP2350B (`firmware/`): Bus-Schnittstelle per PIO auf eigenem Kern, Takt 1/2 MHz, HDMI 640×480, USB-Tastatur DE/US, SD-Karte (FatFs), Ton mit PLAY, Menü; gebaut und am PC getestet, Prüfung an der Hardware in Etappe 6 ([`docs/firmware.md`](docs/firmware.md))
+5. Layout und Bestellung – Platine aus Skripten erzeugt und platziert (270 × 180 mm, `tools/pcb/`), Verlegen mit Freerouting offen ([`docs/platine.md`](docs/platine.md))
 6. Bestücken, eigener Modus
 7. Apple-IIe-Modus
 8. C64-Modus (VIC-II-Nachbildung)
